@@ -23,6 +23,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.onInfo,
     required this.skeletonBase,
     required this.skeletonHighlight,
+    required this.signal,
   });
 
   final Color success;
@@ -34,6 +35,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color skeletonBase;
   final Color skeletonHighlight;
 
+  /// Electric blue for current/signal pulses in circuit illustrations.
+  final Color signal;
+
   static const AppColors light = AppColors(
     success: Color(0xFF1B873F),
     onSuccess: Color(0xFFFFFFFF),
@@ -43,6 +47,7 @@ class AppColors extends ThemeExtension<AppColors> {
     onInfo: Color(0xFFFFFFFF),
     skeletonBase: Color(0xFFE3E7EC),
     skeletonHighlight: Color(0xFFF4F6F8),
+    signal: Color(0xFF1E88FF),
   );
 
   static const AppColors dark = AppColors(
@@ -54,6 +59,7 @@ class AppColors extends ThemeExtension<AppColors> {
     onInfo: Color(0xFF001C3A),
     skeletonBase: Color(0xFF232A31),
     skeletonHighlight: Color(0xFF2F3740),
+    signal: Color(0xFF64B5FF),
   );
 
   @override
@@ -66,6 +72,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? onInfo,
     Color? skeletonBase,
     Color? skeletonHighlight,
+    Color? signal,
   }) {
     return AppColors(
       success: success ?? this.success,
@@ -76,6 +83,7 @@ class AppColors extends ThemeExtension<AppColors> {
       onInfo: onInfo ?? this.onInfo,
       skeletonBase: skeletonBase ?? this.skeletonBase,
       skeletonHighlight: skeletonHighlight ?? this.skeletonHighlight,
+      signal: signal ?? this.signal,
     );
   }
 
@@ -95,6 +103,7 @@ class AppColors extends ThemeExtension<AppColors> {
         other.skeletonHighlight,
         t,
       )!,
+      signal: Color.lerp(signal, other.signal, t)!,
     );
   }
 }

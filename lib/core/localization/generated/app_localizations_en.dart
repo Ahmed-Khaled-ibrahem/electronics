@@ -19,8 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTitle => 'Welcome, maker 👋';
 
   @override
-  String get welcomeSubtitle =>
-      'Your pocket toolkit for circuits, components and code.';
+  String get welcomeSubtitle => 'Make it electronic ⚡';
 
   @override
   String get featuresTitle => 'Features';

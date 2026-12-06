@@ -41,10 +41,15 @@ class DeveloperSignature extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                      AppConstants.developerName,
-                      style: nameStyle,
-                      textAlign: TextAlign.center,
+                // Script glyphs (the final "d" swash) draw past the text box;
+                // the padding reserves room for them in the layout.
+                Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12.w),
+                      child: Text(
+                        AppConstants.developerName,
+                        style: nameStyle,
+                        textAlign: TextAlign.center,
+                      ),
                     )
                     .animate(delay: _startDelay)
                     .custom(
@@ -82,15 +87,28 @@ class DeveloperSignature extends StatelessWidget {
   }
 }
 
-/// Clips to the left [progress] fraction without changing layout size.
+/// Reveals the child from left to right without changing its layout size.
+///
+/// The clip extends [_overflow] beyond every edge so glyphs that paint outside
+/// their box (script swashes, ascenders) are never cut, and at progress 1 the
+/// whole child is visible.
 class _RevealClipper extends CustomClipper<Rect> {
   const _RevealClipper(this.progress);
 
   final double progress;
 
+  static const double _overflow = 24;
+
   @override
-  Rect getClip(Size size) =>
-      Rect.fromLTWH(0, 0, size.width * progress, size.height);
+  Rect getClip(Size size) {
+    final fullWidth = size.width + _overflow * 2;
+    return Rect.fromLTRB(
+      -_overflow,
+      -_overflow,
+      -_overflow + fullWidth * progress,
+      size.height + _overflow,
+    );
+  }
 
   @override
   bool shouldReclip(_RevealClipper old) => old.progress != progress;

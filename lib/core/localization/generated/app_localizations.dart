@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Your pocket toolkit for circuits, components and code.'**
+  /// **'Make it electronic ⚡'**
   String get welcomeSubtitle;
 
   /// No description provided for @featuresTitle.

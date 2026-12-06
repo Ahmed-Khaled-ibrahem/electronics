@@ -8,9 +8,6 @@ import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/widgets/electronic_part_art.dart';
 
-/// Gradient greeting card with the animated chip as its hero art.
-///
-/// The chip is a [Hero] shared with the settings header.
 class WelcomeCard extends StatelessWidget {
   const WelcomeCard({super.key});
 
@@ -19,89 +16,127 @@ class WelcomeCard extends StatelessWidget {
     final colors = context.colors;
     final l10n = context.l10n;
     final radius = BorderRadius.circular(AppSizes.radiusXl.r);
-    final artSize = 128.r.clamp(104.0, 160.0);
+    final artSize = 168.r.clamp(136.0, 200.0);
+    // How far the chip pokes out above the card.
+    final overhang = artSize * 0.38;
+    final floatDuration = 2.seconds;
 
-    return Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            gradient: LinearGradient(
-              begin: AlignmentDirectional.topStart,
-              end: AlignmentDirectional.bottomEnd,
-              colors: [colors.primaryContainer, colors.tertiaryContainer],
+    final card = Container(
+      clipBehavior: Clip.antiAlias,
+      constraints: BoxConstraints(
+        minHeight: artSize - overhang + AppSizes.lg.r,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [colors.primaryContainer, colors.tertiaryContainer],
+        ),
+      ),
+      child: Stack(
+        children: [
+          // Soft decorative glows.
+          PositionedDirectional(
+            top: -40.r,
+            end: -30.r,
+            child: _Glow(
+              size: 160.r,
+              color: colors.primary.withValues(alpha: 0.18),
             ),
           ),
-          child: Stack(
-            children: [
-              // Soft decorative glows.
-              PositionedDirectional(
-                top: -40.r,
-                end: -30.r,
-                child: _Glow(
-                  size: 160.r,
-                  color: colors.primary.withValues(alpha: 0.18),
-                ),
-              ),
-              PositionedDirectional(
-                bottom: -50.r,
-                start: -20.r,
-                child: _Glow(
-                  size: 140.r,
-                  color: colors.tertiary.withValues(alpha: 0.14),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(AppSizes.xl.r),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.welcomeTitle,
-                            style: context.textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: colors.onPrimaryContainer,
-                            ),
-                          ).fadeSlideIn(index: 2),
-                          AppSizes.sm.verticalSpace,
-                          Text(
-                            l10n.welcomeSubtitle,
-                            style: context.textTheme.bodyMedium?.copyWith(
-                              color: colors.onPrimaryContainer.withValues(
-                                alpha: 0.8,
-                              ),
-                            ),
-                          ).fadeSlideIn(index: 3),
-                        ],
-                      ),
-                    ),
-                    AppSizes.md.horizontalSpace,
-                    Hero(
-                          tag: HeroTags.appLogo,
-                          child: ElectronicPartArt(size: artSize),
-                        )
-                        .animate(delay: AppDurations.normal)
-                        .fadeIn(duration: AppDurations.slow)
-                        .scaleXY(
-                          begin: 0.6,
-                          end: 1,
-                          duration: AppDurations.slow,
-                          curve: AppCurves.emphasized,
-                        )
-                        .animate(onPlay: (c) => c.repeat(reverse: true))
-                        .moveY(
-                          begin: -4,
-                          end: 4,
-                          duration: 2.seconds,
-                          curve: Curves.easeInOutSine,
-                        ),
-                  ],
-                ),
-              ),
-            ],
+          PositionedDirectional(
+            bottom: -50.r,
+            start: -20.r,
+            child: _Glow(
+              size: 140.r,
+              color: colors.tertiary.withValues(alpha: 0.14),
+            ),
           ),
+          // Ground shadow under the floating chip; grows as the chip sinks.
+          PositionedDirectional(
+            end: artSize * 0.18,
+            bottom: AppSizes.md.r,
+            child: _ChipShadow(width: artSize * 0.6, color: colors.shadow)
+                .animate(onPlay: (c) => c.repeat(reverse: true))
+                .scaleX(
+                  begin: 0.8,
+                  end: 1,
+                  duration: floatDuration,
+                  curve: Curves.easeInOutSine,
+                )
+                .fade(
+                  begin: 0.6,
+                  end: 1,
+                  duration: floatDuration,
+                  curve: Curves.easeInOutSine,
+                ),
+          ),
+          Padding(
+            // The end side is left free for the chip.
+            padding: EdgeInsetsDirectional.fromSTEB(
+              AppSizes.xl.r,
+              AppSizes.xl.r,
+              artSize * 0.85,
+              AppSizes.xl.r,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.welcomeTitle,
+                  style: context.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: colors.onPrimaryContainer,
+                  ),
+                ).fadeSlideIn(index: 2),
+                AppSizes.sm.verticalSpace,
+                Text(
+                  l10n.welcomeSubtitle,
+                  style: context.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: colors.onPrimaryContainer.withValues(alpha: 0.85),
+                  ),
+                ).fadeSlideIn(index: 3),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final art =
+        Hero(
+              tag: HeroTags.appLogo,
+              child: ElectronicPartArt(size: artSize),
+            )
+            .animate(delay: AppDurations.normal)
+            .fadeIn(duration: AppDurations.slow)
+            .scaleXY(
+              begin: 0.6,
+              end: 1,
+              duration: AppDurations.slow,
+              curve: AppCurves.emphasized,
+            )
+            .animate(onPlay: (c) => c.repeat(reverse: true))
+            .moveY(
+              begin: -5,
+              end: 5,
+              duration: floatDuration,
+              curve: Curves.easeInOutSine,
+            );
+
+    // The card sits [overhang] below the top so the chip can break out of it
+    // while still being inside this widget's bounds (no clipping by parents).
+    return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(top: overhang),
+              child: card,
+            ),
+            PositionedDirectional(top: 0, end: AppSizes.xs.r, child: art),
+          ],
         )
         .animate()
         .fadeIn(duration: AppDurations.slow, curve: AppCurves.standard)
@@ -117,6 +152,36 @@ class WelcomeCard extends StatelessWidget {
           duration: AppDurations.slow,
           curve: AppCurves.standard,
         );
+  }
+}
+
+/// Blurred ellipse used as a ground shadow.
+class _ChipShadow extends StatelessWidget {
+  const _ChipShadow({required this.width, required this.color});
+
+  final double width;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: width,
+        height: width * 0.16,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.all(
+            Radius.elliptical(width / 2, width * 0.08),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: color.withValues(alpha: 0.25),
+              blurRadius: width * 0.12,
+              spreadRadius: width * 0.02,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

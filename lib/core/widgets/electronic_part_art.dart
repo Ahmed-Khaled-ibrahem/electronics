@@ -3,13 +3,8 @@ import 'dart:ui' show PathMetric;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Animated chip illustration: a microcontroller with circuit traces and
-/// current pulses running along them, plus a breathing lightning bolt.
-///
-/// Performance: a single [AnimationController] drives the painter through
-/// `repaint:`, so no widget rebuilds happen per frame, and the
-/// [RepaintBoundary] keeps the repaints from spreading to the parent.
-/// Tickers stop automatically when the route is hidden (TickerMode).
+import '../theme/app_colors.dart';
+
 class ElectronicPartArt extends StatefulWidget {
   const ElectronicPartArt({super.key, required this.size, this.animate = true});
 
@@ -60,7 +55,7 @@ class _ElectronicPartArtState extends State<ElectronicPartArt>
           body: colors.primary,
           bodyHighlight: Color.lerp(colors.primary, colors.tertiary, 0.6)!,
           trace: colors.primary.withValues(alpha: 0.35),
-          pulse: colors.tertiary,
+          pulse: Theme.of(context).extension<AppColors>()!.signal,
           bolt: colors.onPrimary,
         ),
       ),
@@ -114,9 +109,14 @@ class _ChipPainter extends CustomPainter {
         final offset = (p - (_pinsPerSide - 1) / 2) * half * 0.6;
         final pinBase = c + out * half + along * offset;
         final pinTip = pinBase + out * pinLen;
-        // Trace: straight out, then a 45° bend, ending in a pad.
+        // Trace: straight out, then a 45° bend away from the middle pin so
+        // neighbouring traces fan out and never touch. The middle one runs straight.
         final bend = pinTip + out * (s * 0.06);
-        final end = bend + (out + along * (p.isEven ? 1.0 : -1.0)) * (s * 0.07);
+        final middle = (_pinsPerSide - 1) / 2;
+        final fan = (p - middle).sign;
+        final end = fan == 0
+            ? bend + out * (s * 0.07)
+            : bend + (out + along * fan) * (s * 0.07);
         final path = Path()
           ..moveTo(pinTip.dx, pinTip.dy)
           ..lineTo(bend.dx, bend.dy)
