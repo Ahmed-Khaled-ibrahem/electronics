@@ -13,42 +13,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'إلكترونيات';
 
   @override
-  String get navHome => 'الرئيسية';
+  String get settings => 'الإعدادات';
 
   @override
-  String get navSettings => 'الإعدادات';
+  String get welcomeTitle => 'أهلًا بك 👋';
 
   @override
-  String get homeGreeting => 'ماذا سنبني اليوم؟';
+  String get welcomeSubtitle => 'عدّتك المتنقلة للدوائر والمكونات والبرمجة.';
 
   @override
-  String get homeSubtitle => 'حاسبات ومراجع وأدوات للمصنّعين والهواة.';
+  String get featuresTitle => 'المميزات';
 
   @override
-  String get categoryCalculators => 'الحاسبات';
+  String get featuresEmptyTitle => 'الأدوات في الطريق';
 
   @override
-  String get categoryCalculatorsDesc =>
-      'قانون أوم، ألوان المقاومات، مؤقت 555 والمزيد';
-
-  @override
-  String get categoryReference => 'المراجع';
-
-  @override
-  String get categoryReferenceDesc =>
-      'أطراف اللوحات، الدوائر المتكاملة، الحساسات والبروتوكولات';
-
-  @override
-  String get categoryLearning => 'التعلّم';
-
-  @override
-  String get categoryLearningDesc => 'دروس خطوة بخطوة، اختبارات ومشاريع';
-
-  @override
-  String get categoryTools => 'الأدوات';
-
-  @override
-  String get categoryToolsDesc => 'طرفية بلوتوث، شاشة تسلسلية، MQTT';
+  String get featuresEmptySubtitle =>
+      'ستظهر هنا الحاسبات والمراجع والدروس قريبًا.';
 
   @override
   String get comingSoon => 'قريبًا';
@@ -60,7 +41,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsLanguage => 'اللغة';
 
   @override
-  String get themeSystem => 'النظام';
+  String get settingsAbout => 'حول التطبيق';
+
+  @override
+  String get systemDefault => 'النظام';
 
   @override
   String get themeLight => 'فاتح';
@@ -75,10 +59,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageArabic => 'العربية';
 
   @override
-  String get themeChanged => 'تم تحديث المظهر';
+  String get moreApps => 'تطبيقات أخرى للمطوّر';
 
   @override
-  String get languageChanged => 'تم تحديث اللغة';
+  String get moreAppsSubtitle => 'اكتشف تطبيقات أخرى على المتجر';
+
+  @override
+  String get contactUs => 'تواصل معنا';
+
+  @override
+  String version(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get craftedBy => 'صُنع بعناية بواسطة';
+
+  @override
+  String get couldNotOpenLink => 'تعذّر فتح الرابط';
+
+  @override
+  String get emailCopied => 'تم نسخ البريد الإلكتروني';
 
   @override
   String get errorGeneric => 'حدث خطأ ما';

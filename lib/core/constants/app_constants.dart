@@ -5,10 +5,23 @@ abstract final class AppConstants {
   /// Locales the app ships translations for (see `core/localization/arb`).
   static const String english = 'en';
   static const String arabic = 'ar';
+
+  static const String developerName = 'Ahmed Khaled';
+
+  static const String contactEmail = 'Ahmedkhaledibrahem@gmail.com';
+  static const String appStoreDeveloperUrl =
+      'https://apps.apple.com/developer/id0000000000';
+  static const String playStoreDeveloperUrl =
+      'https://play.google.com/store/apps/developer?id=Ahmed+Khaled';
 }
 
 /// Keys used for values persisted in [SharedPreferences].
 abstract final class PrefsKeys {
   static const String themeMode = 'theme_mode';
-  static const String languageCode = 'language_code';
+  static const String language = 'language';
+}
+
+/// Hero tags shared between screens.
+abstract final class HeroTags {
+  static const String appLogo = 'hero-app-logo';
 }

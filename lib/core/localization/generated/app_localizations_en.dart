@@ -13,42 +13,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Electronics';
 
   @override
-  String get navHome => 'Home';
+  String get settings => 'Settings';
 
   @override
-  String get navSettings => 'Settings';
+  String get welcomeTitle => 'Welcome, maker 👋';
 
   @override
-  String get homeGreeting => 'What are we building today?';
+  String get welcomeSubtitle =>
+      'Your pocket toolkit for circuits, components and code.';
 
   @override
-  String get homeSubtitle => 'Calculators, references and tools for makers.';
+  String get featuresTitle => 'Features';
 
   @override
-  String get categoryCalculators => 'Calculators';
+  String get featuresEmptyTitle => 'Tools are on the way';
 
   @override
-  String get categoryCalculatorsDesc =>
-      'Ohm\'s law, resistor codes, 555 timer and more';
-
-  @override
-  String get categoryReference => 'Reference';
-
-  @override
-  String get categoryReferenceDesc => 'Pinouts, ICs, sensors and protocols';
-
-  @override
-  String get categoryLearning => 'Learning';
-
-  @override
-  String get categoryLearningDesc =>
-      'Step-by-step lessons, quizzes and projects';
-
-  @override
-  String get categoryTools => 'Tools';
-
-  @override
-  String get categoryToolsDesc => 'Bluetooth terminal, serial monitor, MQTT';
+  String get featuresEmptySubtitle =>
+      'Calculators, references and lessons will appear here soon.';
 
   @override
   String get comingSoon => 'Coming soon';
@@ -60,7 +42,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
-  String get themeSystem => 'System';
+  String get settingsAbout => 'About';
+
+  @override
+  String get systemDefault => 'System';
 
   @override
   String get themeLight => 'Light';
@@ -75,10 +60,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageArabic => 'العربية';
 
   @override
-  String get themeChanged => 'Theme updated';
+  String get moreApps => 'More apps by the developer';
 
   @override
-  String get languageChanged => 'Language updated';
+  String get moreAppsSubtitle => 'Explore other apps on the store';
+
+  @override
+  String get contactUs => 'Contact us';
+
+  @override
+  String version(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get craftedBy => 'Crafted with care by';
+
+  @override
+  String get couldNotOpenLink => 'Couldn\'t open the link';
+
+  @override
+  String get emailCopied => 'Email copied to clipboard';
 
   @override
   String get errorGeneric => 'Something went wrong';

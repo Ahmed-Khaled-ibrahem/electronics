@@ -40,3 +40,14 @@ T responsiveValue<T>(
     ScreenType.mobile => mobile,
   };
 }
+
+/// Max width for page content on wide screens (tablet landscape, desktop, web).
+const double kMaxContentWidth = 1000;
+
+/// Horizontal page padding that also centers content wider than
+/// [kMaxContentWidth]. Use it in slivers/lists instead of a fixed padding.
+double pageHorizontalPadding(BuildContext context, {double min = 16}) {
+  final width = MediaQuery.sizeOf(context).width;
+  final centered = (width - kMaxContentWidth) / 2;
+  return centered > min ? centered : min;
+}

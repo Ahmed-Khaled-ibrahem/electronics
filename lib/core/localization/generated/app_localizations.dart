@@ -104,77 +104,41 @@ abstract class AppLocalizations {
   /// **'Electronics'**
   String get appTitle;
 
-  /// No description provided for @navHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Home'**
-  String get navHome;
-
-  /// No description provided for @navSettings.
+  /// No description provided for @settings.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
-  String get navSettings;
+  String get settings;
 
-  /// No description provided for @homeGreeting.
+  /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'What are we building today?'**
-  String get homeGreeting;
+  /// **'Welcome, maker 👋'**
+  String get welcomeTitle;
 
-  /// No description provided for @homeSubtitle.
+  /// No description provided for @welcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Calculators, references and tools for makers.'**
-  String get homeSubtitle;
+  /// **'Your pocket toolkit for circuits, components and code.'**
+  String get welcomeSubtitle;
 
-  /// No description provided for @categoryCalculators.
+  /// No description provided for @featuresTitle.
   ///
   /// In en, this message translates to:
-  /// **'Calculators'**
-  String get categoryCalculators;
+  /// **'Features'**
+  String get featuresTitle;
 
-  /// No description provided for @categoryCalculatorsDesc.
+  /// No description provided for @featuresEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Ohm\'s law, resistor codes, 555 timer and more'**
-  String get categoryCalculatorsDesc;
+  /// **'Tools are on the way'**
+  String get featuresEmptyTitle;
 
-  /// No description provided for @categoryReference.
+  /// No description provided for @featuresEmptySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Reference'**
-  String get categoryReference;
-
-  /// No description provided for @categoryReferenceDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Pinouts, ICs, sensors and protocols'**
-  String get categoryReferenceDesc;
-
-  /// No description provided for @categoryLearning.
-  ///
-  /// In en, this message translates to:
-  /// **'Learning'**
-  String get categoryLearning;
-
-  /// No description provided for @categoryLearningDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Step-by-step lessons, quizzes and projects'**
-  String get categoryLearningDesc;
-
-  /// No description provided for @categoryTools.
-  ///
-  /// In en, this message translates to:
-  /// **'Tools'**
-  String get categoryTools;
-
-  /// No description provided for @categoryToolsDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Bluetooth terminal, serial monitor, MQTT'**
-  String get categoryToolsDesc;
+  /// **'Calculators, references and lessons will appear here soon.'**
+  String get featuresEmptySubtitle;
 
   /// No description provided for @comingSoon.
   ///
@@ -194,11 +158,17 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get settingsLanguage;
 
-  /// No description provided for @themeSystem.
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @systemDefault.
   ///
   /// In en, this message translates to:
   /// **'System'**
-  String get themeSystem;
+  String get systemDefault;
 
   /// No description provided for @themeLight.
   ///
@@ -224,17 +194,47 @@ abstract class AppLocalizations {
   /// **'العربية'**
   String get languageArabic;
 
-  /// No description provided for @themeChanged.
+  /// No description provided for @moreApps.
   ///
   /// In en, this message translates to:
-  /// **'Theme updated'**
-  String get themeChanged;
+  /// **'More apps by the developer'**
+  String get moreApps;
 
-  /// No description provided for @languageChanged.
+  /// No description provided for @moreAppsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Language updated'**
-  String get languageChanged;
+  /// **'Explore other apps on the store'**
+  String get moreAppsSubtitle;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get contactUs;
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String version(String version);
+
+  /// No description provided for @craftedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafted with care by'**
+  String get craftedBy;
+
+  /// No description provided for @couldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link'**
+  String get couldNotOpenLink;
+
+  /// No description provided for @emailCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Email copied to clipboard'**
+  String get emailCopied;
 
   /// No description provided for @errorGeneric.
   ///

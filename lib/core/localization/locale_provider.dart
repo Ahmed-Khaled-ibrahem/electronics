@@ -4,36 +4,53 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../constants/app_constants.dart';
 import '../storage/preferences_provider.dart';
-import 'generated/app_localizations.dart';
 
-/// The active app language, persisted across launches.
-///
-/// On first launch it follows the device language when it is supported
-/// (Arabic or English) and falls back to English otherwise.
-final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
-  LocaleNotifier.new,
+/// The user's language choice. [system] follows the device language.
+enum AppLanguage {
+  system(null),
+  english(AppConstants.english),
+  arabic(AppConstants.arabic);
+
+  const AppLanguage(this.code);
+
+  final String? code;
+}
+
+/// The persisted language choice (System / English / Arabic).
+final appLanguageProvider = NotifierProvider<AppLanguageNotifier, AppLanguage>(
+  AppLanguageNotifier.new,
 );
 
-class LocaleNotifier extends Notifier<Locale> {
+class AppLanguageNotifier extends Notifier<AppLanguage> {
   @override
-  Locale build() {
+  AppLanguage build() {
     final saved = ref
         .read(sharedPreferencesProvider)
-        .getString(PrefsKeys.languageCode);
-    if (saved != null && _isSupported(saved)) return Locale(saved);
-
-    final device = PlatformDispatcher.instance.locale.languageCode;
-    return Locale(_isSupported(device) ? device : AppConstants.english);
+        .getString(PrefsKeys.language);
+    return AppLanguage.values.asNameMap()[saved] ?? AppLanguage.system;
   }
 
-  Future<void> setLocale(Locale locale) async {
-    if (locale == state || !_isSupported(locale.languageCode)) return;
-    state = locale;
+  Future<void> setLanguage(AppLanguage language) async {
+    if (language == state) return;
+    state = language;
     await ref
         .read(sharedPreferencesProvider)
-        .setString(PrefsKeys.languageCode, locale.languageCode);
+        .setString(PrefsKeys.language, language.name);
   }
-
-  static bool _isSupported(String code) =>
-      AppLocalizations.supportedLocales.any((l) => l.languageCode == code);
 }
+
+/// The locale actually in use. For [AppLanguage.system] it resolves the device
+/// language (Arabic or English, else English). `ElectronicsApp` invalidates
+/// this when the device language changes.
+final localeProvider = Provider<Locale>((ref) {
+  final code = ref.watch(appLanguageProvider).code;
+  if (code != null) return Locale(code);
+
+  for (final device in PlatformDispatcher.instance.locales) {
+    if (device.languageCode == AppConstants.arabic ||
+        device.languageCode == AppConstants.english) {
+      return Locale(device.languageCode);
+    }
+  }
+  return const Locale(AppConstants.english);
+});

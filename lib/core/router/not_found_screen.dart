@@ -31,7 +31,7 @@ class NotFoundScreen extends StatelessWidget {
             ),
             AppSizes.xl.verticalSpace,
             FilledButton(
-              onPressed: () => context.go(AppRoutes.home),
+              onPressed: () => context.goNamed(AppRoutes.home),
               child: Text(context.l10n.goHome),
             ),
           ],

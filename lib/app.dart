@@ -1,6 +1,7 @@
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/localization/generated/app_localizations.dart';
@@ -18,15 +19,32 @@ class ElectronicsApp extends ConsumerStatefulWidget {
   ConsumerState<ElectronicsApp> createState() => _ElectronicsAppState();
 }
 
-class _ElectronicsAppState extends ConsumerState<ElectronicsApp> {
+class _ElectronicsAppState extends ConsumerState<ElectronicsApp>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    // The native splash is held in main() until the first Flutter frame.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => FlutterNativeSplash.remove(),
-    );
+    WidgetsBinding.instance.addObserver(this);
+    // The native splash is held in main(). After the first frame has requested
+    // the theme fonts, wait briefly for them so text doesn't swap fonts on screen.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      GoogleFonts.pendingFonts()
+          .timeout(const Duration(milliseconds: 600))
+          .catchError((_) => <void>[])
+          .whenComplete(FlutterNativeSplash.remove);
+    });
   }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Re-resolve the "System" language when the device language changes.
+  @override
+  void didChangeLocales(List<Locale>? locales) =>
+      ref.invalidate(localeProvider);
 
   @override
   Widget build(BuildContext context) {

@@ -23,9 +23,10 @@ abstract final class AppCurves {
 /// for (final (i, item) in items.indexed) ItemTile(item).fadeSlideIn(index: i);
 /// ```
 extension AppAnimateX on Widget {
-  /// Fade in while sliding up slightly. Pass [index] for a staggered list.
+  /// Fade in while sliding up slightly. Pass [index] for a staggered list;
+  /// the stagger is capped so items deep in long lists don't wait forever.
   Widget fadeSlideIn({int index = 0, Duration? delay}) {
-    return animate(delay: delay ?? AppDurations.stagger * index)
+    return animate(delay: delay ?? AppDurations.stagger * index.clamp(0, 8))
         .fadeIn(duration: AppDurations.normal, curve: AppCurves.standard)
         .slideY(
           begin: 0.15,
