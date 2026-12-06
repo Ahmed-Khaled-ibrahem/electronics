@@ -1,0 +1,21 @@
+# Native splash screen (no Flutter code involved). After editing, regenerate with:
+#   dart run flutter_native_splash:create
+# Colors must match AppPalette.splashLight / splashDark in lib/core/theme/app_colors.dart.
+# The logos are 1152x1152 with the artwork inside the central 768px circle,
+# as required by the Android 12+ splash API.
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/splash/splash_logo.png
+  color_dark: "#101418"
+  image_dark: assets/splash/splash_logo_dark.png
+
+  android_12:
+    color: "#FFFFFF"
+    image: assets/splash/splash_logo.png
+    color_dark: "#101418"
+    image_dark: assets/splash/splash_logo_dark.png
+
+  android: true
+  ios: true
+  web: true
+  fullscreen: false
