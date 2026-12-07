@@ -18,33 +18,39 @@ abstract final class AppCurves {
 
 /// Reusable flutter_animate presets.
 ///
+/// Entrances never hide content: widgets are fully visible from the first
+/// frame and only move/scale into place (no fade from transparent).
+///
 /// ```dart
-/// Text('Hi').fadeSlideIn();
-/// for (final (i, item) in items.indexed) ItemTile(item).fadeSlideIn(index: i);
+/// Text('Hi').slideIn();
+/// for (final (i, item) in items.indexed) ItemTile(item).slideIn(index: i);
 /// ```
 extension AppAnimateX on Widget {
-  /// Fade in while sliding up slightly. Pass [index] for a staggered list;
-  /// the stagger is capped so items deep in long lists don't wait forever.
-  Widget fadeSlideIn({int index = 0, Duration? delay}) {
+  /// Slide up slightly while settling from a small scale. Pass [index] for a
+  /// staggered list; the stagger is capped so deep items don't wait forever.
+  Widget slideIn({int index = 0, Duration? delay}) {
     return animate(delay: delay ?? AppDurations.stagger * index.clamp(0, 8))
-        .fadeIn(duration: AppDurations.normal, curve: AppCurves.standard)
         .slideY(
-          begin: 0.15,
+          begin: 0.12,
           end: 0,
-          duration: AppDurations.normal,
+          duration: AppDurations.slow,
+          curve: AppCurves.standard,
+        )
+        .scaleXY(
+          begin: 0.97,
+          end: 1,
+          duration: AppDurations.slow,
           curve: AppCurves.standard,
         );
   }
 
   /// Pop in with a slight overshoot (badges, icons, empty states).
   Widget popIn({Duration delay = Duration.zero}) {
-    return animate(delay: delay)
-        .fadeIn(duration: AppDurations.fast)
-        .scaleXY(
-          begin: 0.8,
-          end: 1,
-          duration: AppDurations.normal,
-          curve: AppCurves.emphasized,
-        );
+    return animate(delay: delay).scaleXY(
+      begin: 0.85,
+      end: 1,
+      duration: AppDurations.normal,
+      curve: AppCurves.emphasized,
+    );
   }
 }

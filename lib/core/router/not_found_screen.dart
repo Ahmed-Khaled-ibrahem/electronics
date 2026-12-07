@@ -35,7 +35,7 @@ class NotFoundScreen extends StatelessWidget {
               child: Text(context.l10n.goHome),
             ),
           ],
-        ).fadeSlideIn(),
+        ).slideIn(),
       ),
     );
   }

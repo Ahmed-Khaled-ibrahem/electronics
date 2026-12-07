@@ -49,6 +49,9 @@ dependencies:
   flutter_native_splash: ^2.4.8
   url_launcher: ^6.3.3
   package_info_plus: ^10.2.2
+  markdown: ^7.3.1
+  yaml: ^3.1.4
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -70,6 +73,11 @@ flutter:
 
   assets:
     - assets/images/
+    # Reference content (see assets/reference/README.md). Items are discovered
+    # at runtime, so adding/removing .md files needs no change here.
+    - assets/reference/
+    - assets/reference/items/
+    - assets/reference/images/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

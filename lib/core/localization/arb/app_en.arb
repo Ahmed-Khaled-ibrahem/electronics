@@ -20,12 +20,221 @@
   "moreAppsSubtitle": "Explore other apps on the store",
   "contactUs": "Contact us",
   "version": "Version {version}",
-  "@version": { "placeholders": { "version": { "type": "String" } } },
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "craftedBy": "Crafted with care by",
   "couldNotOpenLink": "Couldn't open the link",
   "emailCopied": "Email copied to clipboard",
   "errorGeneric": "Something went wrong",
   "retry": "Retry",
   "pageNotFound": "Page not found",
-  "goHome": "Go home"
+  "goHome": "Go home",
+  "calculators": "Calculators",
+  "enterValues": "Enter values to calculate",
+  "invalidInput": "Invalid value",
+  "copied": "Copied",
+  "formula": "Formula",
+  "calcOhmsLaw": "Ohm's Law",
+  "calcOhmsLawDesc": "Find V, I, R and P from any two",
+  "calcResistorColor": "Resistor Colors",
+  "calcResistorColorDesc": "Color bands to value and back",
+  "calcSmd": "SMD Resistor",
+  "calcSmdDesc": "Decode 103, 4R7 and EIA-96",
+  "calcCapacitor": "Capacitor Code",
+  "calcCapacitorDesc": "Turn 104 into 100 nF",
+  "calcDivider": "Voltage Divider",
+  "calcDividerDesc": "Output voltage of two resistors",
+  "calcLed": "LED Resistor",
+  "calcLedDesc": "Series resistor for your LEDs",
+  "calcSeriesParallel": "Series & Parallel",
+  "calcSeriesParallelDesc": "Combine resistors or capacitors",
+  "calcTimeConstant": "RC / RL",
+  "calcTimeConstantDesc": "Time constant and cutoff frequency",
+  "calc555": "555 Timer",
+  "calc555Desc": "Astable and monostable timing",
+  "calcOpAmp": "Op-Amp Gain",
+  "calcOpAmpDesc": "Inverting and non-inverting",
+  "calcBattery": "Battery Life",
+  "calcBatteryDesc": "How long will it run?",
+  "calcWire": "Wire Gauge",
+  "calcWireDesc": "AWG size and voltage drop",
+  "calcUnits": "Unit Converter",
+  "calcUnitsDesc": "mA ↔ A, µF ↔ nF, dB",
+  "calcBase": "Number Base",
+  "calcBaseDesc": "Binary, hex, octal, decimal",
+  "voltage": "Voltage",
+  "current": "Current",
+  "resistance": "Resistance",
+  "power": "Power",
+  "capacitance": "Capacitance",
+  "inductance": "Inductance",
+  "frequency": "Frequency",
+  "ohmsHint": "Type any two values — the other two are calculated instantly.",
+  "colorsToValue": "Colors → Value",
+  "valueToColors": "Value → Colors",
+  "bandsCount": "{count} bands",
+  "@bandsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tolerance": "Tolerance",
+  "tempco": "Temperature coefficient",
+  "tapBandHint": "Tap a band, then pick its color",
+  "outOfRange": "Can't be encoded with color bands",
+  "roundedTo": "Rounded to {value}",
+  "@roundedTo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "colorBlack": "Black",
+  "colorBrown": "Brown",
+  "colorRed": "Red",
+  "colorOrange": "Orange",
+  "colorYellow": "Yellow",
+  "colorGreen": "Green",
+  "colorBlue": "Blue",
+  "colorViolet": "Violet",
+  "colorGrey": "Grey",
+  "colorWhite": "White",
+  "colorGold": "Gold",
+  "colorSilver": "Silver",
+  "marking": "Marking",
+  "codeType": "Code type",
+  "typicalTolerance": "Typical tolerance",
+  "unknownCode": "Unrecognized code",
+  "smdThreeDigit": "3-digit",
+  "smdFourDigit": "4-digit",
+  "smdEia96": "EIA-96",
+  "smdRNotation": "R = decimal point",
+  "smdJumper": "Zero-ohm jumper",
+  "inputVoltage": "Input voltage",
+  "outputVoltage": "Output voltage",
+  "dividerRatio": "Ratio",
+  "powerIn": "Power in {name}",
+  "@powerIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ledColor": "LED color",
+  "supplyVoltage": "Supply voltage",
+  "forwardVoltage": "LED forward voltage",
+  "ledCurrent": "LED current",
+  "ledCount": "LEDs in series",
+  "nearestStandard": "Standard resistor (E12)",
+  "exactValue": "Exact",
+  "recommendedRating": "Recommended rating",
+  "ledVoltageTooLow": "Supply voltage must be higher than the LEDs' total forward voltage",
+  "resistors": "Resistors",
+  "capacitors": "Capacitors",
+  "addComponent": "Add",
+  "series": "Series",
+  "parallel": "Parallel",
+  "timeConstant": "Time constant (τ)",
+  "settlingTime": "Settling time (5τ)",
+  "cutoffFrequency": "Cutoff frequency",
+  "astable": "Astable",
+  "monostable": "Monostable",
+  "period": "Period",
+  "highTime": "High time",
+  "lowTime": "Low time",
+  "dutyCycle": "Duty cycle",
+  "pulseWidth": "Pulse width",
+  "trigger": "Trigger",
+  "output": "Output",
+  "input": "Input",
+  "inverting": "Inverting",
+  "nonInverting": "Non-inverting",
+  "gain": "Gain",
+  "gainDb": "Gain (dB)",
+  "batteryCapacity": "Battery capacity",
+  "loadCurrent": "Load current",
+  "usableCapacity": "Usable capacity",
+  "batteryLife": "Battery life",
+  "totalHours": "Total hours",
+  "effectiveCapacity": "Effective capacity",
+  "unitDay": "d",
+  "unitHour": "h",
+  "unitMinute": "m",
+  "copper": "Copper",
+  "aluminum": "Aluminum",
+  "diameter": "Diameter",
+  "crossSection": "Cross-section",
+  "resistancePerKm": "Resistance per km",
+  "voltageDrop": "Voltage drop",
+  "wireLength": "Length (one way)",
+  "dropOfSupply": "{percent}% of supply voltage",
+  "@dropOfSupply": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "wireResistance": "Wire resistance (round trip)",
+  "powerLoss": "Power loss",
+  "decibels": "Decibels",
+  "ratio": "Ratio",
+  "decimal": "Decimal",
+  "hexadecimal": "Hexadecimal",
+  "binary": "Binary",
+  "octal": "Octal",
+  "signedValue": "Signed (two's complement)",
+  "tapBitsHint": "Tap bits to flip them",
+  "tooLargeForBits": "Too large for {bits} bits",
+  "@tooLargeForBits": {
+    "placeholders": {
+      "bits": {
+        "type": "int"
+      }
+    }
+  },
+  "reference": "Reference",
+  "referenceSearchHint": "Search pinouts, ICs, sensors…",
+  "favorites": "Favorites",
+  "folders": "Folders",
+  "itemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchResults": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noResultsHint": "Try another word, like a part number or a tag.",
+  "emptyFolder": "This folder is empty for now.",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "copyCode": "Copy code",
+  "codeCopied": "Code copied",
+  "calloutNote": "Note",
+  "calloutTip": "Tip",
+  "calloutWarning": "Warning",
+  "pinColumn": "Pin",
+  "functionColumn": "Function",
+  "truthTable": "Truth table",
+  "invalidBlock": "This part of the page could not be shown",
+  "notFound": "Not found",
+  "clearSearch": "Clear search"
 }

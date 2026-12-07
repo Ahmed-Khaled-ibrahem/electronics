@@ -1,23 +1,5 @@
 # electronics
 
-# calculator feature
-a screen with ui selector , when changes it show the tab or the page related to it
-Ohm's law (V, I, R, P)
-Resistor color code: colors to value and value to colors (4, 5 and 6 band)
-SMD resistor code (103, 4R7, EIA-96)
-Capacitor code (104 → 100nF)
-Voltage divider
-LED series resistor
-Series/parallel resistors and capacitors
-RC / RL time constant, plus filter cutoff frequency
-555 timer (astable/monostable)
-Op-amp gain (inverting/non-inverting)
-Battery life (mAh ÷ load current)
-Wire gauge (AWG) and voltage drop
-Unit converter (mA↔A, µF↔nF, dB)
-Number base converter (bin/hex/dec)
-
-
 
 📚 Reference
 Pinouts: Arduino Uno/Nano/Mega, ESP32, ESP8266, Raspberry Pi, common ICs

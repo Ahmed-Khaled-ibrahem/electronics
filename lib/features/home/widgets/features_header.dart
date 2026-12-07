@@ -34,6 +34,6 @@ class FeaturesHeader extends StatelessWidget {
                 ),
               ),
             ).popIn(delay: AppDurations.normal),
-    ).fadeSlideIn(index: 4);
+    ).slideIn(index: 4);
   }
 }

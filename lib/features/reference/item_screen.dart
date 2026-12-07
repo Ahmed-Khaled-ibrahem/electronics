@@ -1,0 +1,153 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/animations/app_animations.dart';
+import '../../core/constants/app_sizes.dart';
+import '../../core/extensions/context_extensions.dart';
+import '../../core/utils/responsive.dart';
+import '../../core/widgets/app_skeleton.dart';
+import '../../core/widgets/error_view.dart';
+import 'reference_providers.dart';
+import 'widgets/favorite_button.dart';
+import 'widgets/ref_block_view.dart';
+import 'widgets/reference_message.dart';
+import 'widgets/tag_chip.dart';
+
+/// One reference article: title, folder, tags, then its content blocks.
+class ItemScreen extends ConsumerWidget {
+  const ItemScreen({super.key, required this.itemId});
+
+  final String itemId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final index = ref.watch(referenceIndexProvider).value;
+    final meta = index?.items[itemId];
+    final content = ref.watch(referenceItemProvider(itemId));
+    final padding = pageHorizontalPadding(context);
+
+    if (index != null && meta == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: ReferenceMessage(
+          icon: Symbols.find_in_page_rounded,
+          text: context.l10n.notFound,
+        ),
+      );
+    }
+
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar.large(
+            title: Text(meta?.title.resolve(lang) ?? ''),
+            actions: [
+              FavoriteButton(itemId: itemId),
+              const SizedBox(width: 4),
+            ],
+          ),
+          if (meta != null)
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: padding),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (index?.folder(meta.folder) case final folder?)
+                      Text(
+                        folder.title.resolve(lang),
+                        style: context.textTheme.labelLarge?.copyWith(
+                          color: context.colors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    if (meta.summary.resolve(lang) case final s
+                        when s.isNotEmpty) ...[
+                      AppSizes.xs.verticalSpace,
+                      Text(
+                        s,
+                        style: context.textTheme.bodyLarge?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                    if (meta.tags.isNotEmpty) ...[
+                      AppSizes.sm.verticalSpace,
+                      Wrap(
+                        spacing: AppSizes.xs.w,
+                        runSpacing: AppSizes.xs.h,
+                        children: [
+                          for (final t in meta.tags) TagChip(label: t),
+                        ],
+                      ),
+                    ],
+                    const Divider(height: 32),
+                  ],
+                ).slideIn(),
+              ),
+            ),
+          ...switch (content) {
+            AsyncData(:final value) => [
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  padding,
+                  0,
+                  padding,
+                  AppSizes.xxxl.h,
+                ),
+                sliver: SliverList.separated(
+                  itemCount: value.length,
+                  separatorBuilder: (_, _) => AppSizes.lg.verticalSpace,
+                  itemBuilder: (context, i) => RepaintBoundary(
+                    child: RefBlockView(block: value[i]).slideIn(index: i),
+                  ),
+                ),
+              ),
+            ],
+            AsyncError() => [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: ErrorView(
+                  onRetry: () => ref.invalidate(referenceItemProvider(itemId)),
+                ),
+              ),
+            ],
+            _ => [
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: padding),
+                sliver: SliverToBoxAdapter(
+                  child: AppSkeleton(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (var i = 0; i < 4; i++) ...[
+                          Text(
+                            'Loading the reference article content line',
+                            style: context.textTheme.bodyLarge,
+                          ),
+                          AppSizes.sm.verticalSpace,
+                        ],
+                        Container(
+                          height: 160.h,
+                          decoration: BoxDecoration(
+                            color: context.colors.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.radiusLg.r,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          },
+        ],
+      ),
+    );
+  }
+}

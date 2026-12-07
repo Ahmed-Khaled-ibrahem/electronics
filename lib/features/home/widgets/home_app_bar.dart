@@ -20,7 +20,7 @@ class HomeAppBar extends StatelessWidget {
         style: context.textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w800,
         ),
-      ).fadeSlideIn(),
+      ).slideIn(),
       actions: const [_SettingsButton(), SizedBox(width: 8)],
     );
   }
@@ -45,22 +45,19 @@ class _SettingsButtonState extends State<_SettingsButton> {
   @override
   Widget build(BuildContext context) {
     return IconButton.filledTonal(
-          tooltip: context.l10n.settings,
-          onPressed: _open,
-          icon: AnimatedRotation(
-            turns: _turns,
-            duration: AppDurations.slow,
-            curve: AppCurves.emphasized,
-            child: const Icon(Symbols.settings_rounded),
-          ),
-        )
-        .animate()
-        .fadeIn(duration: AppDurations.normal)
-        .rotate(
-          begin: -0.25,
-          end: 0,
-          duration: AppDurations.slow,
-          curve: AppCurves.standard,
-        );
+      tooltip: context.l10n.settings,
+      onPressed: _open,
+      icon: AnimatedRotation(
+        turns: _turns,
+        duration: AppDurations.slow,
+        curve: AppCurves.emphasized,
+        child: const Icon(Symbols.settings_rounded),
+      ),
+    ).animate().rotate(
+      begin: -0.25,
+      end: 0,
+      duration: AppDurations.slow,
+      curve: AppCurves.standard,
+    );
   }
 }

@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/calculators/calculators_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/reference/folder_screen.dart';
+import '../../features/reference/item_screen.dart';
+import '../../features/reference/reference_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import 'app_routes.dart';
 import 'not_found_screen.dart';
@@ -27,6 +31,36 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: AppRoutes.home,
         builder: (context, state) => const HomeScreen(),
         routes: [
+          GoRoute(
+            path: AppRoutes.calculatorsPath,
+            name: AppRoutes.calculators,
+            pageBuilder: (context, state) =>
+                fadeSlidePage(state, const CalculatorsScreen()),
+          ),
+          GoRoute(
+            path: AppRoutes.referencePath,
+            name: AppRoutes.reference,
+            pageBuilder: (context, state) =>
+                fadeSlidePage(state, const ReferenceScreen()),
+            routes: [
+              GoRoute(
+                path: AppRoutes.referenceFolderPath,
+                name: AppRoutes.referenceFolder,
+                pageBuilder: (context, state) => fadeSlidePage(
+                  state,
+                  FolderScreen(folderId: state.pathParameters['folderId']!),
+                ),
+              ),
+              GoRoute(
+                path: AppRoutes.referenceItemPath,
+                name: AppRoutes.referenceItem,
+                pageBuilder: (context, state) => fadeSlidePage(
+                  state,
+                  ItemScreen(itemId: state.pathParameters['itemId']!),
+                ),
+              ),
+            ],
+          ),
           GoRoute(
             path: AppRoutes.settingsPath,
             name: AppRoutes.settings,

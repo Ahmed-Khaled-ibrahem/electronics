@@ -1,0 +1,59 @@
+# Reference folders, shown in this order (by `order`).
+# Remove an entry to hide a folder; its items are hidden too.
+# `icon` is a key from lib/features/reference/widgets/ref_icons.dart.
+
+- id: pinouts
+  icon: developer_board
+  order: 1
+  title: {en: Pinouts, ar: مخططات الأطراف}
+  description:
+    en: Arduino, ESP32, ESP8266 and Raspberry Pi headers
+    ar: أطراف لوحات Arduino وESP32 وESP8266 وRaspberry Pi
+
+- id: components
+  icon: category
+  order: 2
+  title: {en: Component library, ar: مكتبة المكونات}
+  description:
+    en: What it is, symbol, pins and typical use
+    ar: ما هو، رمزه، أطرافه واستخداماته الشائعة
+
+- id: sensors
+  icon: sensors
+  order: 3
+  title: {en: Sensor guides, ar: أدلة الحساسات}
+  description:
+    en: Wiring and ready-to-run code
+    ar: التوصيل وكود جاهز للتشغيل
+
+- id: symbols
+  icon: schema
+  order: 4
+  title: {en: Schematic symbols, ar: رموز المخططات}
+  description:
+    en: A dictionary of circuit diagram symbols
+    ar: قاموس رموز المخططات الكهربائية
+
+- id: logic
+  icon: logic
+  order: 5
+  title: {en: Logic gates, ar: البوابات المنطقية}
+  description:
+    en: Symbols, expressions and truth tables
+    ar: الرموز والتعابير وجداول الحقيقة
+
+- id: ics
+  icon: chip
+  order: 6
+  title: {en: Common ICs, ar: دوائر متكاملة شائعة}
+  description:
+    en: 555, 741, LM317, 74HC595, ULN2003
+    ar: 555 و741 وLM317 و74HC595 وULN2003
+
+- id: protocols
+  icon: protocol
+  order: 7
+  title: {en: Communication protocols, ar: بروتوكولات الاتصال}
+  description:
+    en: I2C, SPI and UART explained simply
+    ar: شرح مبسّط لـ I2C وSPI وUART

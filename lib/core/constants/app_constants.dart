@@ -19,6 +19,7 @@ abstract final class AppConstants {
 abstract final class PrefsKeys {
   static const String themeMode = 'theme_mode';
   static const String language = 'language';
+  static const String referenceFavorites = 'reference_favorites';
 }
 
 /// Hero tags shared between screens.

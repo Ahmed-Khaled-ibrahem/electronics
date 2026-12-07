@@ -259,6 +259,930 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go home'**
   String get goHome;
+
+  /// No description provided for @calculators.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators'**
+  String get calculators;
+
+  /// No description provided for @enterValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter values to calculate'**
+  String get enterValues;
+
+  /// No description provided for @invalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid value'**
+  String get invalidInput;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @formula.
+  ///
+  /// In en, this message translates to:
+  /// **'Formula'**
+  String get formula;
+
+  /// No description provided for @calcOhmsLaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Ohm\'s Law'**
+  String get calcOhmsLaw;
+
+  /// No description provided for @calcOhmsLawDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Find V, I, R and P from any two'**
+  String get calcOhmsLawDesc;
+
+  /// No description provided for @calcResistorColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistor Colors'**
+  String get calcResistorColor;
+
+  /// No description provided for @calcResistorColorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Color bands to value and back'**
+  String get calcResistorColorDesc;
+
+  /// No description provided for @calcSmd.
+  ///
+  /// In en, this message translates to:
+  /// **'SMD Resistor'**
+  String get calcSmd;
+
+  /// No description provided for @calcSmdDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Decode 103, 4R7 and EIA-96'**
+  String get calcSmdDesc;
+
+  /// No description provided for @calcCapacitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacitor Code'**
+  String get calcCapacitor;
+
+  /// No description provided for @calcCapacitorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn 104 into 100 nF'**
+  String get calcCapacitorDesc;
+
+  /// No description provided for @calcDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage Divider'**
+  String get calcDivider;
+
+  /// No description provided for @calcDividerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Output voltage of two resistors'**
+  String get calcDividerDesc;
+
+  /// No description provided for @calcLed.
+  ///
+  /// In en, this message translates to:
+  /// **'LED Resistor'**
+  String get calcLed;
+
+  /// No description provided for @calcLedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Series resistor for your LEDs'**
+  String get calcLedDesc;
+
+  /// No description provided for @calcSeriesParallel.
+  ///
+  /// In en, this message translates to:
+  /// **'Series & Parallel'**
+  String get calcSeriesParallel;
+
+  /// No description provided for @calcSeriesParallelDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Combine resistors or capacitors'**
+  String get calcSeriesParallelDesc;
+
+  /// No description provided for @calcTimeConstant.
+  ///
+  /// In en, this message translates to:
+  /// **'RC / RL'**
+  String get calcTimeConstant;
+
+  /// No description provided for @calcTimeConstantDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Time constant and cutoff frequency'**
+  String get calcTimeConstantDesc;
+
+  /// No description provided for @calc555.
+  ///
+  /// In en, this message translates to:
+  /// **'555 Timer'**
+  String get calc555;
+
+  /// No description provided for @calc555Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Astable and monostable timing'**
+  String get calc555Desc;
+
+  /// No description provided for @calcOpAmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Op-Amp Gain'**
+  String get calcOpAmp;
+
+  /// No description provided for @calcOpAmpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Inverting and non-inverting'**
+  String get calcOpAmpDesc;
+
+  /// No description provided for @calcBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery Life'**
+  String get calcBattery;
+
+  /// No description provided for @calcBatteryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'How long will it run?'**
+  String get calcBatteryDesc;
+
+  /// No description provided for @calcWire.
+  ///
+  /// In en, this message translates to:
+  /// **'Wire Gauge'**
+  String get calcWire;
+
+  /// No description provided for @calcWireDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'AWG size and voltage drop'**
+  String get calcWireDesc;
+
+  /// No description provided for @calcUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit Converter'**
+  String get calcUnits;
+
+  /// No description provided for @calcUnitsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'mA ↔ A, µF ↔ nF, dB'**
+  String get calcUnitsDesc;
+
+  /// No description provided for @calcBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Base'**
+  String get calcBase;
+
+  /// No description provided for @calcBaseDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Binary, hex, octal, decimal'**
+  String get calcBaseDesc;
+
+  /// No description provided for @voltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage'**
+  String get voltage;
+
+  /// No description provided for @current.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get current;
+
+  /// No description provided for @resistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistance'**
+  String get resistance;
+
+  /// No description provided for @power.
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get power;
+
+  /// No description provided for @capacitance.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacitance'**
+  String get capacitance;
+
+  /// No description provided for @inductance.
+  ///
+  /// In en, this message translates to:
+  /// **'Inductance'**
+  String get inductance;
+
+  /// No description provided for @frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get frequency;
+
+  /// No description provided for @ohmsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type any two values — the other two are calculated instantly.'**
+  String get ohmsHint;
+
+  /// No description provided for @colorsToValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors → Value'**
+  String get colorsToValue;
+
+  /// No description provided for @valueToColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Value → Colors'**
+  String get valueToColors;
+
+  /// No description provided for @bandsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} bands'**
+  String bandsCount(int count);
+
+  /// No description provided for @tolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolerance'**
+  String get tolerance;
+
+  /// No description provided for @tempco.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature coefficient'**
+  String get tempco;
+
+  /// No description provided for @tapBandHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a band, then pick its color'**
+  String get tapBandHint;
+
+  /// No description provided for @outOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be encoded with color bands'**
+  String get outOfRange;
+
+  /// No description provided for @roundedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded to {value}'**
+  String roundedTo(String value);
+
+  /// No description provided for @colorBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get colorBlack;
+
+  /// No description provided for @colorBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown'**
+  String get colorBrown;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get colorOrange;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get colorYellow;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// No description provided for @colorViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get colorViolet;
+
+  /// No description provided for @colorGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey'**
+  String get colorGrey;
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get colorWhite;
+
+  /// No description provided for @colorGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get colorGold;
+
+  /// No description provided for @colorSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get colorSilver;
+
+  /// No description provided for @marking.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking'**
+  String get marking;
+
+  /// No description provided for @codeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Code type'**
+  String get codeType;
+
+  /// No description provided for @typicalTolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical tolerance'**
+  String get typicalTolerance;
+
+  /// No description provided for @unknownCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrecognized code'**
+  String get unknownCode;
+
+  /// No description provided for @smdThreeDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'3-digit'**
+  String get smdThreeDigit;
+
+  /// No description provided for @smdFourDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'4-digit'**
+  String get smdFourDigit;
+
+  /// No description provided for @smdEia96.
+  ///
+  /// In en, this message translates to:
+  /// **'EIA-96'**
+  String get smdEia96;
+
+  /// No description provided for @smdRNotation.
+  ///
+  /// In en, this message translates to:
+  /// **'R = decimal point'**
+  String get smdRNotation;
+
+  /// No description provided for @smdJumper.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero-ohm jumper'**
+  String get smdJumper;
+
+  /// No description provided for @inputVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Input voltage'**
+  String get inputVoltage;
+
+  /// No description provided for @outputVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Output voltage'**
+  String get outputVoltage;
+
+  /// No description provided for @dividerRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratio'**
+  String get dividerRatio;
+
+  /// No description provided for @powerIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Power in {name}'**
+  String powerIn(String name);
+
+  /// No description provided for @ledColor.
+  ///
+  /// In en, this message translates to:
+  /// **'LED color'**
+  String get ledColor;
+
+  /// No description provided for @supplyVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply voltage'**
+  String get supplyVoltage;
+
+  /// No description provided for @forwardVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'LED forward voltage'**
+  String get forwardVoltage;
+
+  /// No description provided for @ledCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'LED current'**
+  String get ledCurrent;
+
+  /// No description provided for @ledCount.
+  ///
+  /// In en, this message translates to:
+  /// **'LEDs in series'**
+  String get ledCount;
+
+  /// No description provided for @nearestStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard resistor (E12)'**
+  String get nearestStandard;
+
+  /// No description provided for @exactValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact'**
+  String get exactValue;
+
+  /// No description provided for @recommendedRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended rating'**
+  String get recommendedRating;
+
+  /// No description provided for @ledVoltageTooLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply voltage must be higher than the LEDs\' total forward voltage'**
+  String get ledVoltageTooLow;
+
+  /// No description provided for @resistors.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistors'**
+  String get resistors;
+
+  /// No description provided for @capacitors.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacitors'**
+  String get capacitors;
+
+  /// No description provided for @addComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addComponent;
+
+  /// No description provided for @series.
+  ///
+  /// In en, this message translates to:
+  /// **'Series'**
+  String get series;
+
+  /// No description provided for @parallel.
+  ///
+  /// In en, this message translates to:
+  /// **'Parallel'**
+  String get parallel;
+
+  /// No description provided for @timeConstant.
+  ///
+  /// In en, this message translates to:
+  /// **'Time constant (τ)'**
+  String get timeConstant;
+
+  /// No description provided for @settlingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Settling time (5τ)'**
+  String get settlingTime;
+
+  /// No description provided for @cutoffFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Cutoff frequency'**
+  String get cutoffFrequency;
+
+  /// No description provided for @astable.
+  ///
+  /// In en, this message translates to:
+  /// **'Astable'**
+  String get astable;
+
+  /// No description provided for @monostable.
+  ///
+  /// In en, this message translates to:
+  /// **'Monostable'**
+  String get monostable;
+
+  /// No description provided for @period.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get period;
+
+  /// No description provided for @highTime.
+  ///
+  /// In en, this message translates to:
+  /// **'High time'**
+  String get highTime;
+
+  /// No description provided for @lowTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Low time'**
+  String get lowTime;
+
+  /// No description provided for @dutyCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty cycle'**
+  String get dutyCycle;
+
+  /// No description provided for @pulseWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse width'**
+  String get pulseWidth;
+
+  /// No description provided for @trigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Trigger'**
+  String get trigger;
+
+  /// No description provided for @output.
+  ///
+  /// In en, this message translates to:
+  /// **'Output'**
+  String get output;
+
+  /// No description provided for @input.
+  ///
+  /// In en, this message translates to:
+  /// **'Input'**
+  String get input;
+
+  /// No description provided for @inverting.
+  ///
+  /// In en, this message translates to:
+  /// **'Inverting'**
+  String get inverting;
+
+  /// No description provided for @nonInverting.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-inverting'**
+  String get nonInverting;
+
+  /// No description provided for @gain.
+  ///
+  /// In en, this message translates to:
+  /// **'Gain'**
+  String get gain;
+
+  /// No description provided for @gainDb.
+  ///
+  /// In en, this message translates to:
+  /// **'Gain (dB)'**
+  String get gainDb;
+
+  /// No description provided for @batteryCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery capacity'**
+  String get batteryCapacity;
+
+  /// No description provided for @loadCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Load current'**
+  String get loadCurrent;
+
+  /// No description provided for @usableCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Usable capacity'**
+  String get usableCapacity;
+
+  /// No description provided for @batteryLife.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery life'**
+  String get batteryLife;
+
+  /// No description provided for @totalHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Total hours'**
+  String get totalHours;
+
+  /// No description provided for @effectiveCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective capacity'**
+  String get effectiveCapacity;
+
+  /// No description provided for @unitDay.
+  ///
+  /// In en, this message translates to:
+  /// **'d'**
+  String get unitDay;
+
+  /// No description provided for @unitHour.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get unitHour;
+
+  /// No description provided for @unitMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get unitMinute;
+
+  /// No description provided for @copper.
+  ///
+  /// In en, this message translates to:
+  /// **'Copper'**
+  String get copper;
+
+  /// No description provided for @aluminum.
+  ///
+  /// In en, this message translates to:
+  /// **'Aluminum'**
+  String get aluminum;
+
+  /// No description provided for @diameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Diameter'**
+  String get diameter;
+
+  /// No description provided for @crossSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-section'**
+  String get crossSection;
+
+  /// No description provided for @resistancePerKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistance per km'**
+  String get resistancePerKm;
+
+  /// No description provided for @voltageDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage drop'**
+  String get voltageDrop;
+
+  /// No description provided for @wireLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length (one way)'**
+  String get wireLength;
+
+  /// No description provided for @dropOfSupply.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of supply voltage'**
+  String dropOfSupply(String percent);
+
+  /// No description provided for @wireResistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Wire resistance (round trip)'**
+  String get wireResistance;
+
+  /// No description provided for @powerLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Power loss'**
+  String get powerLoss;
+
+  /// No description provided for @decibels.
+  ///
+  /// In en, this message translates to:
+  /// **'Decibels'**
+  String get decibels;
+
+  /// No description provided for @ratio.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratio'**
+  String get ratio;
+
+  /// No description provided for @decimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal'**
+  String get decimal;
+
+  /// No description provided for @hexadecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Hexadecimal'**
+  String get hexadecimal;
+
+  /// No description provided for @binary.
+  ///
+  /// In en, this message translates to:
+  /// **'Binary'**
+  String get binary;
+
+  /// No description provided for @octal.
+  ///
+  /// In en, this message translates to:
+  /// **'Octal'**
+  String get octal;
+
+  /// No description provided for @signedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed (two\'s complement)'**
+  String get signedValue;
+
+  /// No description provided for @tapBitsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap bits to flip them'**
+  String get tapBitsHint;
+
+  /// No description provided for @tooLargeForBits.
+  ///
+  /// In en, this message translates to:
+  /// **'Too large for {bits} bits'**
+  String tooLargeForBits(int bits);
+
+  /// No description provided for @reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get reference;
+
+  /// No description provided for @referenceSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pinouts, ICs, sensors…'**
+  String get referenceSearchHint;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @folders.
+  ///
+  /// In en, this message translates to:
+  /// **'Folders'**
+  String get folders;
+
+  /// No description provided for @itemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String itemsCount(int count);
+
+  /// No description provided for @searchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String searchResults(int count);
+
+  /// No description provided for @noResultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word, like a part number or a tag.'**
+  String get noResultsHint;
+
+  /// No description provided for @emptyFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is empty for now.'**
+  String get emptyFolder;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFavorite;
+
+  /// No description provided for @copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// No description provided for @calloutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get calloutNote;
+
+  /// No description provided for @calloutTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip'**
+  String get calloutTip;
+
+  /// No description provided for @calloutWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get calloutWarning;
+
+  /// No description provided for @pinColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get pinColumn;
+
+  /// No description provided for @functionColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Function'**
+  String get functionColumn;
+
+  /// No description provided for @truthTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth table'**
+  String get truthTable;
+
+  /// No description provided for @invalidBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'This part of the page could not be shown'**
+  String get invalidBlock;
+
+  /// No description provided for @notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get notFound;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
 }
 
 class _AppLocalizationsDelegate

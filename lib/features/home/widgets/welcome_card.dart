@@ -89,7 +89,7 @@ class WelcomeCard extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                     color: colors.onPrimaryContainer,
                   ),
-                ).fadeSlideIn(index: 2),
+                ).slideIn(index: 2),
                 AppSizes.sm.verticalSpace,
                 Text(
                   l10n.welcomeSubtitle,
@@ -97,7 +97,7 @@ class WelcomeCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     color: colors.onPrimaryContainer.withValues(alpha: 0.85),
                   ),
-                ).fadeSlideIn(index: 3),
+                ).slideIn(index: 3),
               ],
             ),
           ),
@@ -111,9 +111,8 @@ class WelcomeCard extends StatelessWidget {
               child: ElectronicPartArt(size: artSize),
             )
             .animate(delay: AppDurations.normal)
-            .fadeIn(duration: AppDurations.slow)
             .scaleXY(
-              begin: 0.6,
+              begin: 0.85,
               end: 1,
               duration: AppDurations.slow,
               curve: AppCurves.emphasized,
@@ -139,7 +138,6 @@ class WelcomeCard extends StatelessWidget {
           ],
         )
         .animate()
-        .fadeIn(duration: AppDurations.slow, curve: AppCurves.standard)
         .scaleXY(
           begin: 0.96,
           end: 1,

@@ -31,7 +31,7 @@ class FeaturesGrid extends StatelessWidget {
       itemBuilder: (context, i) => FeatureTile(
         key: ValueKey(features[i].id),
         feature: features[i],
-      ).fadeSlideIn(index: i + 5),
+      ).slideIn(index: i + 5),
     );
   }
 }

@@ -32,7 +32,7 @@ class DeveloperSignature extends StatelessWidget {
           style: context.textTheme.labelMedium?.copyWith(
             color: colors.onSurfaceVariant,
           ),
-        ).animate(delay: _startDelay).fadeIn(duration: AppDurations.normal),
+        ),
         AppSizes.xs.verticalSpace,
         // A Latin signature always writes left-to-right, even in Arabic.
         Directionality(

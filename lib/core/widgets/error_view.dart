@@ -41,7 +41,7 @@ class ErrorView extends StatelessWidget {
               ),
             ],
           ],
-        ).fadeSlideIn(),
+        ).slideIn(),
       ),
     );
   }

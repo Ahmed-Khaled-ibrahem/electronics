@@ -92,4 +92,500 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get goHome => 'العودة للرئيسية';
+
+  @override
+  String get calculators => 'الحاسبات';
+
+  @override
+  String get enterValues => 'أدخل القيم للحساب';
+
+  @override
+  String get invalidInput => 'قيمة غير صالحة';
+
+  @override
+  String get copied => 'تم النسخ';
+
+  @override
+  String get formula => 'المعادلة';
+
+  @override
+  String get calcOhmsLaw => 'قانون أوم';
+
+  @override
+  String get calcOhmsLawDesc =>
+      'احسب الجهد والتيار والمقاومة والقدرة من أي قيمتين';
+
+  @override
+  String get calcResistorColor => 'ألوان المقاومة';
+
+  @override
+  String get calcResistorColorDesc => 'من حلقات الألوان إلى القيمة والعكس';
+
+  @override
+  String get calcSmd => 'مقاومة SMD';
+
+  @override
+  String get calcSmdDesc => 'فك أكواد 103 و4R7 وEIA-96';
+
+  @override
+  String get calcCapacitor => 'كود المكثف';
+
+  @override
+  String get calcCapacitorDesc => 'حوّل 104 إلى 100 نانوفاراد';
+
+  @override
+  String get calcDivider => 'مقسّم الجهد';
+
+  @override
+  String get calcDividerDesc => 'جهد الخرج لمقاومتين';
+
+  @override
+  String get calcLed => 'مقاومة الليد';
+
+  @override
+  String get calcLedDesc => 'المقاومة المناسبة لليد';
+
+  @override
+  String get calcSeriesParallel => 'توالي وتوازي';
+
+  @override
+  String get calcSeriesParallelDesc => 'اجمع المقاومات أو المكثفات';
+
+  @override
+  String get calcTimeConstant => 'ثابت الزمن RC / RL';
+
+  @override
+  String get calcTimeConstantDesc => 'ثابت الزمن وتردد القطع';
+
+  @override
+  String get calc555 => 'مؤقت 555';
+
+  @override
+  String get calc555Desc => 'توقيت غير مستقر وأحادي الاستقرار';
+
+  @override
+  String get calcOpAmp => 'كسب مكبر العمليات';
+
+  @override
+  String get calcOpAmpDesc => 'عاكس وغير عاكس';
+
+  @override
+  String get calcBattery => 'عمر البطارية';
+
+  @override
+  String get calcBatteryDesc => 'كم ستعمل البطارية؟';
+
+  @override
+  String get calcWire => 'مقاس السلك';
+
+  @override
+  String get calcWireDesc => 'مقاس AWG وهبوط الجهد';
+
+  @override
+  String get calcUnits => 'محوّل الوحدات';
+
+  @override
+  String get calcUnitsDesc => 'mA ↔ A و µF ↔ nF و dB';
+
+  @override
+  String get calcBase => 'أنظمة العد';
+
+  @override
+  String get calcBaseDesc => 'ثنائي، سداسي عشري، ثماني، عشري';
+
+  @override
+  String get voltage => 'الجهد';
+
+  @override
+  String get current => 'التيار';
+
+  @override
+  String get resistance => 'المقاومة';
+
+  @override
+  String get power => 'القدرة';
+
+  @override
+  String get capacitance => 'السعة';
+
+  @override
+  String get inductance => 'الحث';
+
+  @override
+  String get frequency => 'التردد';
+
+  @override
+  String get ohmsHint => 'اكتب أي قيمتين وسيتم حساب الباقي فورًا.';
+
+  @override
+  String get colorsToValue => 'الألوان ← القيمة';
+
+  @override
+  String get valueToColors => 'القيمة ← الألوان';
+
+  @override
+  String bandsCount(int count) {
+    return '$count حلقات';
+  }
+
+  @override
+  String get tolerance => 'السماحية';
+
+  @override
+  String get tempco => 'المعامل الحراري';
+
+  @override
+  String get tapBandHint => 'اختر حلقة ثم اختر لونها';
+
+  @override
+  String get outOfRange => 'لا يمكن تمثيلها بحلقات الألوان';
+
+  @override
+  String roundedTo(String value) {
+    return 'تم التقريب إلى $value';
+  }
+
+  @override
+  String get colorBlack => 'أسود';
+
+  @override
+  String get colorBrown => 'بني';
+
+  @override
+  String get colorRed => 'أحمر';
+
+  @override
+  String get colorOrange => 'برتقالي';
+
+  @override
+  String get colorYellow => 'أصفر';
+
+  @override
+  String get colorGreen => 'أخضر';
+
+  @override
+  String get colorBlue => 'أزرق';
+
+  @override
+  String get colorViolet => 'بنفسجي';
+
+  @override
+  String get colorGrey => 'رمادي';
+
+  @override
+  String get colorWhite => 'أبيض';
+
+  @override
+  String get colorGold => 'ذهبي';
+
+  @override
+  String get colorSilver => 'فضي';
+
+  @override
+  String get marking => 'الكود المطبوع';
+
+  @override
+  String get codeType => 'نوع الكود';
+
+  @override
+  String get typicalTolerance => 'السماحية المعتادة';
+
+  @override
+  String get unknownCode => 'كود غير معروف';
+
+  @override
+  String get smdThreeDigit => '3 أرقام';
+
+  @override
+  String get smdFourDigit => '4 أرقام';
+
+  @override
+  String get smdEia96 => 'EIA-96';
+
+  @override
+  String get smdRNotation => 'R = فاصلة عشرية';
+
+  @override
+  String get smdJumper => 'وصلة صفر أوم';
+
+  @override
+  String get inputVoltage => 'جهد الدخل';
+
+  @override
+  String get outputVoltage => 'جهد الخرج';
+
+  @override
+  String get dividerRatio => 'النسبة';
+
+  @override
+  String powerIn(String name) {
+    return 'القدرة في $name';
+  }
+
+  @override
+  String get ledColor => 'لون الليد';
+
+  @override
+  String get supplyVoltage => 'جهد المصدر';
+
+  @override
+  String get forwardVoltage => 'جهد الليد الأمامي';
+
+  @override
+  String get ledCurrent => 'تيار الليد';
+
+  @override
+  String get ledCount => 'عدد الليدات على التوالي';
+
+  @override
+  String get nearestStandard => 'المقاومة القياسية (E12)';
+
+  @override
+  String get exactValue => 'القيمة الدقيقة';
+
+  @override
+  String get recommendedRating => 'القدرة المقترحة';
+
+  @override
+  String get ledVoltageTooLow =>
+      'يجب أن يكون جهد المصدر أعلى من مجموع جهود الليدات';
+
+  @override
+  String get resistors => 'مقاومات';
+
+  @override
+  String get capacitors => 'مكثفات';
+
+  @override
+  String get addComponent => 'إضافة';
+
+  @override
+  String get series => 'توالي';
+
+  @override
+  String get parallel => 'توازي';
+
+  @override
+  String get timeConstant => 'ثابت الزمن (τ)';
+
+  @override
+  String get settlingTime => 'زمن الاستقرار (5τ)';
+
+  @override
+  String get cutoffFrequency => 'تردد القطع';
+
+  @override
+  String get astable => 'غير مستقر';
+
+  @override
+  String get monostable => 'أحادي الاستقرار';
+
+  @override
+  String get period => 'الدورة';
+
+  @override
+  String get highTime => 'زمن المستوى العالي';
+
+  @override
+  String get lowTime => 'زمن المستوى المنخفض';
+
+  @override
+  String get dutyCycle => 'دورة العمل';
+
+  @override
+  String get pulseWidth => 'عرض النبضة';
+
+  @override
+  String get trigger => 'القدح';
+
+  @override
+  String get output => 'الخرج';
+
+  @override
+  String get input => 'الدخل';
+
+  @override
+  String get inverting => 'عاكس';
+
+  @override
+  String get nonInverting => 'غير عاكس';
+
+  @override
+  String get gain => 'الكسب';
+
+  @override
+  String get gainDb => 'الكسب (dB)';
+
+  @override
+  String get batteryCapacity => 'سعة البطارية';
+
+  @override
+  String get loadCurrent => 'تيار الحمل';
+
+  @override
+  String get usableCapacity => 'السعة القابلة للاستخدام';
+
+  @override
+  String get batteryLife => 'عمر البطارية';
+
+  @override
+  String get totalHours => 'إجمالي الساعات';
+
+  @override
+  String get effectiveCapacity => 'السعة الفعلية';
+
+  @override
+  String get unitDay => 'ي';
+
+  @override
+  String get unitHour => 'س';
+
+  @override
+  String get unitMinute => 'د';
+
+  @override
+  String get copper => 'نحاس';
+
+  @override
+  String get aluminum => 'ألومنيوم';
+
+  @override
+  String get diameter => 'القطر';
+
+  @override
+  String get crossSection => 'مساحة المقطع';
+
+  @override
+  String get resistancePerKm => 'المقاومة لكل كم';
+
+  @override
+  String get voltageDrop => 'هبوط الجهد';
+
+  @override
+  String get wireLength => 'الطول (اتجاه واحد)';
+
+  @override
+  String dropOfSupply(String percent) {
+    return '$percent% من جهد المصدر';
+  }
+
+  @override
+  String get wireResistance => 'مقاومة السلك (ذهابًا وإيابًا)';
+
+  @override
+  String get powerLoss => 'فقد القدرة';
+
+  @override
+  String get decibels => 'الديسيبل';
+
+  @override
+  String get ratio => 'النسبة';
+
+  @override
+  String get decimal => 'عشري';
+
+  @override
+  String get hexadecimal => 'سداسي عشري';
+
+  @override
+  String get binary => 'ثنائي';
+
+  @override
+  String get octal => 'ثماني';
+
+  @override
+  String get signedValue => 'بإشارة (المتمم الثنائي)';
+
+  @override
+  String get tapBitsHint => 'اضغط على البت لقلبه';
+
+  @override
+  String tooLargeForBits(int bits) {
+    return 'أكبر من $bits بت';
+  }
+
+  @override
+  String get reference => 'المراجع';
+
+  @override
+  String get referenceSearchHint => 'ابحث عن أطراف، دوائر متكاملة، حساسات…';
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String get folders => 'المجلدات';
+
+  @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة',
+      few: '$count نتائج',
+      two: 'نتيجتان',
+      one: 'نتيجة واحدة',
+      zero: 'لا نتائج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noResultsHint => 'جرّب كلمة أخرى، مثل رقم القطعة أو وسم.';
+
+  @override
+  String get emptyFolder => 'هذا المجلد فارغ حاليًا.';
+
+  @override
+  String get addFavorite => 'إضافة إلى المفضلة';
+
+  @override
+  String get removeFavorite => 'إزالة من المفضلة';
+
+  @override
+  String get copyCode => 'نسخ الكود';
+
+  @override
+  String get codeCopied => 'تم نسخ الكود';
+
+  @override
+  String get calloutNote => 'ملاحظة';
+
+  @override
+  String get calloutTip => 'نصيحة';
+
+  @override
+  String get calloutWarning => 'تحذير';
+
+  @override
+  String get pinColumn => 'الطرف';
+
+  @override
+  String get functionColumn => 'الوظيفة';
+
+  @override
+  String get truthTable => 'جدول الحقيقة';
+
+  @override
+  String get invalidBlock => 'تعذّر عرض هذا الجزء من الصفحة';
+
+  @override
+  String get notFound => 'غير موجود';
+
+  @override
+  String get clearSearch => 'مسح البحث';
 }

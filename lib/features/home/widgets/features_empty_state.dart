@@ -65,6 +65,6 @@ class FeaturesEmptyState extends StatelessWidget {
           ),
         ],
       ),
-    ).fadeSlideIn(index: 5);
+    ).slideIn(index: 5);
   }
 }

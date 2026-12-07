@@ -31,7 +31,7 @@ class SettingsHeader extends ConsumerWidget {
           style: context.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
           ),
-        ).fadeSlideIn(index: 1),
+        ).slideIn(index: 1),
         AppSizes.xxs.verticalSpace,
         Skeletonizer(
           enabled: version.isLoading,
@@ -41,7 +41,7 @@ class SettingsHeader extends ConsumerWidget {
               color: context.colors.onSurfaceVariant,
             ),
           ),
-        ).fadeSlideIn(index: 1),
+        ).slideIn(index: 1),
       ],
     );
   }
