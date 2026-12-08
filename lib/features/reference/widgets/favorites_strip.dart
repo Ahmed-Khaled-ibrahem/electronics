@@ -1,8 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -67,7 +66,7 @@ class FavoritesStrip extends ConsumerWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Symbols.star_rounded,
+                                  CupertinoIcons.star,
                                   fill: 1,
                                   size: AppSizes.iconSm.r,
                                   color: context.colors.primary,
@@ -75,7 +74,7 @@ class FavoritesStrip extends ConsumerWidget {
                                 AppSizes.xs.horizontalSpace,
                                 Text(
                                   item.title.resolve(lang),
-                                  style: context.textTheme.labelLarge,
+                                  style: context.textTheme.labelMedium,
                                 ),
                               ],
                             ),

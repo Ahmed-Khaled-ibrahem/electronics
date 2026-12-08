@@ -1,6 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -19,17 +18,17 @@ class CalloutCard extends StatelessWidget {
     final l10n = context.l10n;
     final (icon, label, color) = switch (block.kind) {
       CalloutKind.note => (
-        Symbols.info_rounded,
+        CupertinoIcons.info_circle_fill,
         l10n.calloutNote,
         context.colors.primary,
       ),
       CalloutKind.tip => (
-        Symbols.lightbulb_rounded,
+        CupertinoIcons.lightbulb,
         l10n.calloutTip,
         context.colors.primary,
       ),
       CalloutKind.warning => (
-        Symbols.warning_rounded,
+        CupertinoIcons.exclamationmark_triangle_fill,
         l10n.calloutWarning,
         context.appColors.warning,
       ),
@@ -51,7 +50,7 @@ class CalloutCard extends StatelessWidget {
               AppSizes.sm.horizontalSpace,
               Text(
                 label,
-                style: context.textTheme.labelLarge?.copyWith(
+                style: context.textTheme.labelLarge.copyWith(
                   color: color,
                   fontWeight: FontWeight.w700,
                 ),

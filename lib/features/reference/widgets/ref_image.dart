@@ -1,7 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -26,7 +25,7 @@ class RefImage extends StatelessWidget {
     final color = context.colors.onSurface;
     final h = height ?? 160.h;
     Widget error(BuildContext _, Object _, StackTrace? _) =>
-        Icon(Symbols.broken_image_rounded, color: context.colors.outline);
+        Icon(CupertinoIcons.photo, color: context.colors.outline);
 
     final Widget image = path.toLowerCase().endsWith('.svg')
         ? (isNetwork

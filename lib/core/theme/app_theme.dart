@@ -1,139 +1,97 @@
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
-import '../constants/app_sizes.dart';
 import 'app_colors.dart';
 import 'app_typography.dart';
 
-/// Light and dark [ThemeData] built from one place.
+/// Everything visual for one brightness + language: iOS color roles, text
+/// styles, semantic colors, and the matching [CupertinoThemeData].
 ///
-/// Must be built inside `ScreenUtilInit` (it uses `.r`/`.w`/`.h`), and per
-/// language because the font family differs between Arabic and English.
-abstract final class AppTheme {
-  static ThemeData light(String languageCode) =>
-      _build(Brightness.light, languageCode);
+/// Must be built inside `ScreenUtilInit` (text sizes use ScreenUtil).
+@immutable
+class AppThemeData {
+  const AppThemeData._(
+    this.colors,
+    this.textTheme,
+    this.appColors,
+    this.cupertino,
+  );
 
-  static ThemeData dark(String languageCode) =>
-      _build(Brightness.dark, languageCode);
-
-  static ThemeData _build(Brightness brightness, String languageCode) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppPalette.seed,
+  factory AppThemeData.build(Brightness brightness, String languageCode) {
+    final colors = brightness == Brightness.dark
+        ? AppScheme.dark
+        : AppScheme.light;
+    final text = AppTextTheme.build(
+      languageCode: languageCode,
+      color: colors.onSurface,
+    );
+    final cupertino = CupertinoThemeData(
       brightness: brightness,
+      primaryColor: colors.primary,
+      primaryContrastingColor: colors.onPrimary,
+      scaffoldBackgroundColor: colors.surface,
+      barBackgroundColor: colors.bar,
+      textTheme: CupertinoTextThemeData(
+        primaryColor: colors.primary,
+        textStyle: text.bodyLarge,
+        actionTextStyle: text.bodyLarge.copyWith(color: colors.primary),
+        actionSmallTextStyle: text.bodyMedium.copyWith(color: colors.primary),
+        navTitleTextStyle: text.titleMedium,
+        navLargeTitleTextStyle: text.largeTitle,
+        navActionTextStyle: text.bodyLarge.copyWith(color: colors.primary),
+        tabLabelTextStyle: text.labelSmall.copyWith(fontSize: 10),
+        pickerTextStyle: text.bodyLarge.copyWith(fontSize: 21),
+        dateTimePickerTextStyle: text.bodyLarge.copyWith(fontSize: 21),
+      ),
     );
-    final base = ThemeData(colorScheme: scheme, brightness: brightness);
-    final textTheme = AppTypography.textTheme(
-      languageCode,
-      base.textTheme,
-    ).apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+    return AppThemeData._(
+      colors,
+      text,
+      brightness == Brightness.dark ? AppColors.dark : AppColors.light,
+      cupertino,
+    );
+  }
 
-    final radiusMd = BorderRadius.circular(AppSizes.radiusMd.r);
-    final radiusLg = BorderRadius.circular(AppSizes.radiusLg.r);
-    final buttonPadding = EdgeInsets.symmetric(
-      horizontal: AppSizes.xl.w,
-      vertical: AppSizes.md.h,
-    );
-    final buttonShape = RoundedRectangleBorder(borderRadius: radiusMd);
-    final buttonText = textTheme.labelLarge?.copyWith(
-      fontWeight: FontWeight.w600,
-    );
+  final AppScheme colors;
+  final AppTextTheme textTheme;
+  final AppColors appColors;
+  final CupertinoThemeData cupertino;
+}
 
-    return base.copyWith(
-      textTheme: textTheme,
-      scaffoldBackgroundColor: scheme.surface,
-      extensions: [
-        brightness == Brightness.light ? AppColors.light : AppColors.dark,
-      ],
-      appBarTheme: AppBarTheme(
-        centerTitle: true,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
-        surfaceTintColor: Colors.transparent,
-        titleTextStyle: textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w600,
+/// Installs [AppThemeData] (and the matching [CupertinoTheme]) for the
+/// subtree. Read it through `context.colors`, `context.textTheme`,
+/// `context.appColors`.
+class AppTheme extends StatelessWidget {
+  const AppTheme({super.key, required this.data, required this.child});
+
+  final AppThemeData data;
+  final Widget child;
+
+  static AppThemeData of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_AppThemeScope>()!.data;
+
+  @override
+  Widget build(BuildContext context) {
+    return _AppThemeScope(
+      data: data,
+      child: CupertinoTheme(
+        data: data.cupertino,
+        child: DefaultTextStyle(
+          style: data.textTheme.bodyLarge,
+          child: IconTheme(
+            data: IconThemeData(color: data.colors.primary, size: 24),
+            child: child,
+          ),
         ),
-      ),
-      cardTheme: CardThemeData(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        color: scheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: radiusLg,
-          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
-        ),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          padding: buttonPadding,
-          shape: buttonShape,
-          textStyle: buttonText,
-        ),
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          padding: buttonPadding,
-          shape: buttonShape,
-          textStyle: buttonText,
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          padding: buttonPadding,
-          shape: buttonShape,
-          textStyle: buttonText,
-        ),
-      ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(shape: buttonShape, textStyle: buttonText),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: AppSizes.lg.w,
-          vertical: AppSizes.md.h,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: radiusMd,
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: radiusMd,
-          borderSide: BorderSide(color: scheme.outlineVariant),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: radiusMd,
-          borderSide: BorderSide(color: scheme.primary, width: 1.5),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: radiusMd,
-          borderSide: BorderSide(color: scheme.error),
-        ),
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        elevation: 0,
-        backgroundColor: scheme.surfaceContainer,
-        indicatorColor: scheme.primaryContainer,
-        labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
-      ),
-      navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: scheme.surfaceContainer,
-        indicatorColor: scheme.primaryContainer,
-      ),
-      dividerTheme: DividerThemeData(
-        color: scheme.outlineVariant,
-        space: 1,
-        thickness: 1,
-      ),
-      listTileTheme: ListTileThemeData(
-        shape: RoundedRectangleBorder(borderRadius: radiusMd),
-        contentPadding: EdgeInsets.symmetric(horizontal: AppSizes.lg.w),
-      ),
-      segmentedButtonTheme: SegmentedButtonThemeData(
-        style: SegmentedButton.styleFrom(textStyle: textTheme.labelLarge),
       ),
     );
   }
+}
+
+class _AppThemeScope extends InheritedWidget {
+  const _AppThemeScope({required this.data, required super.child});
+
+  final AppThemeData data;
+
+  @override
+  bool updateShouldNotify(_AppThemeScope oldWidget) => oldWidget.data != data;
 }

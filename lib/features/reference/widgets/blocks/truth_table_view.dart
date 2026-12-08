@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -52,7 +52,7 @@ class _TruthTableViewState extends State<TruthTableView> {
                   decoration: BoxDecoration(
                     color: on
                         ? colors.primary.withValues(alpha: output ? 1 : 0.15)
-                        : Colors.transparent,
+                        : const Color(0x00000000),
                     borderRadius: BorderRadius.circular(AppSizes.radiusSm.r),
                   ),
                   child: Text(
@@ -106,7 +106,7 @@ class _TruthTableViewState extends State<TruthTableView> {
                       duration: AppDurations.fast,
                       color: _selected == i
                           ? colors.primary.withValues(alpha: 0.1)
-                          : Colors.transparent,
+                          : const Color(0x00000000),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [

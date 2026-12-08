@@ -1,7 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../animations/app_animations.dart';
 import '../constants/app_sizes.dart';
@@ -13,14 +12,14 @@ class NotFoundScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(),
-      body: Center(
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(),
+      child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Symbols.link_off_rounded,
+              CupertinoIcons.link,
               size: 64.r,
               color: context.colors.outline,
             ).popIn(),
@@ -30,7 +29,7 @@ class NotFoundScreen extends StatelessWidget {
               style: context.textTheme.titleLarge,
             ),
             AppSizes.xl.verticalSpace,
-            FilledButton(
+            CupertinoButton.filled(
               onPressed: () => context.goNamed(AppRoutes.home),
               child: Text(context.l10n.goHome),
             ),

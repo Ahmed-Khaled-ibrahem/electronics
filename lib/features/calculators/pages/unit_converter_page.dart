@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -238,7 +238,7 @@ class _UnitConverterPageState extends State<UnitConverterPage> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppSizes.sm.w),
                 child: Icon(
-                  Icons.sync_alt_rounded,
+                  CupertinoIcons.arrow_right_arrow_left,
                   color: CalcAccent.of(context),
                 ),
               ),
@@ -340,7 +340,7 @@ class _ConversionRow extends StatelessWidget {
                 ),
                 child: Text(
                   unit,
-                  style: context.textTheme.labelLarge?.copyWith(
+                  style: context.textTheme.labelLarge.copyWith(
                     color: accent,
                     fontWeight: FontWeight.w700,
                   ),

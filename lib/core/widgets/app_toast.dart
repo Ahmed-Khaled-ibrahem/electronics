@@ -2,12 +2,15 @@ import 'dart:async';
 
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+
+import 'dart:ui' show ImageFilter;
+
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../animations/app_animations.dart';
 import '../constants/app_sizes.dart';
 import '../extensions/context_extensions.dart';
+import 'app_icon_button.dart';
 import '../router/app_router.dart';
 
 enum ToastType { success, error, warning, info }
@@ -126,14 +129,20 @@ class _ToastViewState extends State<_ToastView> {
     return switch (widget.type) {
       ToastType.success => (
         color: app.success,
-        icon: Symbols.check_circle_rounded,
+        icon: CupertinoIcons.checkmark_circle_fill,
       ),
       ToastType.error => (
         color: context.colors.error,
-        icon: Symbols.error_rounded,
+        icon: CupertinoIcons.exclamationmark_circle_fill,
       ),
-      ToastType.warning => (color: app.warning, icon: Symbols.warning_rounded),
-      ToastType.info => (color: app.info, icon: Symbols.info_rounded),
+      ToastType.warning => (
+        color: app.warning,
+        icon: CupertinoIcons.exclamationmark_triangle_fill,
+      ),
+      ToastType.info => (
+        color: app.info,
+        icon: CupertinoIcons.info_circle_fill,
+      ),
     };
   }
 
@@ -142,59 +151,64 @@ class _ToastViewState extends State<_ToastView> {
     final style = _style(context);
     final colors = context.colors;
 
-    final card = Material(
-      color: colors.surfaceContainerHigh,
-      elevation: 6,
-      shadowColor: Colors.black26,
-      borderRadius: BorderRadius.circular(AppSizes.radiusLg.r),
-      clipBehavior: Clip.antiAlias,
-      child: Container(
-        decoration: BoxDecoration(
-          border: BorderDirectional(
-            start: BorderSide(color: style.color, width: 4.w),
+    // iOS banner: frosted, rounded, soft shadow (like a notification).
+    final card = Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppSizes.radiusLg.r),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x26000000),
+            blurRadius: 24,
+            offset: Offset(0, 8),
           ),
-        ),
-        padding: EdgeInsetsDirectional.fromSTEB(
-          AppSizes.md.w,
-          AppSizes.md.h,
-          AppSizes.xs.w,
-          AppSizes.md.h,
-        ),
-        child: Row(
-          children: [
-            Icon(
-              style.icon,
-              color: style.color,
-              fill: 1,
-              size: AppSizes.iconMd.r,
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppSizes.radiusLg.r),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          child: Container(
+            color: colors.bar,
+            padding: EdgeInsetsDirectional.fromSTEB(
+              AppSizes.md.w,
+              AppSizes.md.h,
+              AppSizes.xs.w,
+              AppSizes.md.h,
             ),
-            AppSizes.md.horizontalSpace,
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (widget.title != null)
-                    Text(
-                      widget.title!,
-                      style: context.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  Text(widget.message, style: context.textTheme.bodyMedium),
-                ],
-              ),
+            child: Row(
+              children: [
+                Icon(
+                  style.icon,
+                  color: style.color,
+                  fill: 1,
+                  size: AppSizes.iconMd.r,
+                ),
+                AppSizes.md.horizontalSpace,
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (widget.title != null)
+                        Text(
+                          widget.title!,
+                          style: context.textTheme.titleSmall.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      Text(widget.message, style: context.textTheme.bodyMedium),
+                    ],
+                  ),
+                ),
+                AppIconButton(
+                  onPressed: dismiss,
+                  size: AppSizes.iconSm.r,
+                  color: colors.onSurfaceVariant,
+                  icon: const Icon(CupertinoIcons.xmark),
+                ),
+              ],
             ),
-            IconButton(
-              onPressed: dismiss,
-              visualDensity: VisualDensity.compact,
-              icon: Icon(
-                Symbols.close_rounded,
-                size: AppSizes.iconSm.r,
-                color: colors.onSurfaceVariant,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

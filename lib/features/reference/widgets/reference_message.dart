@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -25,7 +25,7 @@ class ReferenceMessage extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: context.textTheme.titleMedium?.copyWith(
+              style: context.textTheme.titleMedium.copyWith(
                 color: context.colors.onSurfaceVariant,
               ),
             ),

@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -53,7 +53,7 @@ class CalcSection extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title!,
-                    style: context.textTheme.titleSmall?.copyWith(
+                    style: context.textTheme.titleSmall.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),

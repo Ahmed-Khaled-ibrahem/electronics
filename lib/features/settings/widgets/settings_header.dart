@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../core/animations/app_animations.dart';
@@ -28,7 +28,7 @@ class SettingsHeader extends ConsumerWidget {
         AppSizes.sm.verticalSpace,
         Text(
           context.l10n.appTitle,
-          style: context.textTheme.titleLarge?.copyWith(
+          style: context.textTheme.titleLarge.copyWith(
             fontWeight: FontWeight.w800,
           ),
         ).slideIn(index: 1),
@@ -37,7 +37,7 @@ class SettingsHeader extends ConsumerWidget {
           enabled: version.isLoading,
           child: Text(
             context.l10n.version(version.value ?? '0.0.0 (0)'),
-            style: context.textTheme.bodySmall?.copyWith(
+            style: context.textTheme.bodySmall.copyWith(
               color: context.colors.onSurfaceVariant,
             ),
           ),

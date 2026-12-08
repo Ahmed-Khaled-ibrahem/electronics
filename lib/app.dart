@@ -2,7 +2,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import 'core/localization/generated/app_localizations.dart';
 import 'core/localization/locale_provider.dart';
@@ -57,22 +57,37 @@ class _ElectronicsAppState extends ConsumerState<ElectronicsApp>
       designSize: screenType.designSize,
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (context, _) => MaterialApp.router(
+      builder: (context, _) => CupertinoApp.router(
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         debugShowCheckedModeBanner: false,
         routerConfig: router,
-        theme: AppTheme.light(locale.languageCode),
-        darkTheme: AppTheme.dark(locale.languageCode),
-        themeMode: themeMode,
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
-        // material_ui's delegates (not flutter_localizations') cover Widgets,
-        // Material and Cupertino strings, including RTL for Arabic.
+        // cupertino_ui's delegates cover Widgets and Cupertino strings,
+        // including RTL for Arabic.
         localizationsDelegates: const [
           AppLocalizations.delegate,
-          ...GlobalMaterialLocalizations.delegates,
+          ...GlobalCupertinoLocalizations.delegates,
         ],
-        builder: (context, child) => AppSkeletonConfig(child: child!),
+        // The theme is installed here (not via `theme:`) because it also
+        // carries our own color/text roles and must follow the system
+        // brightness when the mode is "System".
+        builder: (context, child) {
+          final brightness = switch (themeMode) {
+            AppThemeMode.light => Brightness.light,
+            AppThemeMode.dark => Brightness.dark,
+            AppThemeMode.system => MediaQuery.platformBrightnessOf(context),
+          };
+          return AppTheme(
+            data: AppThemeData.build(brightness, locale.languageCode),
+            // Honor the user's larger-text setting, but cap it so layouts
+            // built for iOS sizes stay intact.
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.3,
+              child: AppSkeletonConfig(child: child!),
+            ),
+          );
+        },
       ),
     );
   }

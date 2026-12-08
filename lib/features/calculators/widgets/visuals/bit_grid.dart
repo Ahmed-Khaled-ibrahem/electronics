@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -93,7 +93,10 @@ class _Bit extends StatelessWidget {
               gradient: on
                   ? RadialGradient(
                       center: const Alignment(-0.3, -0.3),
-                      colors: [Color.lerp(color, Colors.white, 0.5)!, color],
+                      colors: [
+                        Color.lerp(color, CupertinoColors.white, 0.5)!,
+                        color,
+                      ],
                     )
                   : null,
               color: on ? null : context.colors.surfaceContainerHighest,
@@ -114,7 +117,9 @@ class _Bit extends StatelessWidget {
               style: TextStyle(
                 fontSize: size * 0.42,
                 fontWeight: FontWeight.w800,
-                color: on ? Colors.white : context.colors.onSurfaceVariant,
+                color: on
+                    ? CupertinoColors.white
+                    : context.colors.onSurfaceVariant,
               ),
             ),
           ),

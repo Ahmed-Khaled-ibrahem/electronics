@@ -1,6 +1,6 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_constants.dart';
@@ -85,7 +85,7 @@ class WelcomeCard extends StatelessWidget {
               children: [
                 Text(
                   l10n.welcomeTitle,
-                  style: context.textTheme.headlineSmall?.copyWith(
+                  style: context.textTheme.headlineSmall.copyWith(
                     fontWeight: FontWeight.w800,
                     color: colors.onPrimaryContainer,
                   ),
@@ -93,7 +93,7 @@ class WelcomeCard extends StatelessWidget {
                 AppSizes.sm.verticalSpace,
                 Text(
                   l10n.welcomeSubtitle,
-                  style: context.textTheme.titleMedium?.copyWith(
+                  style: context.textTheme.titleMedium.copyWith(
                     fontWeight: FontWeight.w600,
                     color: colors.onPrimaryContainer.withValues(alpha: 0.85),
                   ),

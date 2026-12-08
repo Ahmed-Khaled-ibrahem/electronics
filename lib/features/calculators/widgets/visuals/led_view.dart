@@ -1,5 +1,5 @@
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 /// A row of glowing LEDs. Glow strength follows [brightness] (0..1).
 class LedView extends StatelessWidget {
@@ -78,7 +78,7 @@ class _Led extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: lit
-              ? [Color.lerp(color, Colors.white, 0.6)!, color]
+              ? [Color.lerp(color, CupertinoColors.white, 0.6)!, color]
               : [color.withValues(alpha: 0.35), color.withValues(alpha: 0.15)],
         ),
         boxShadow: lit

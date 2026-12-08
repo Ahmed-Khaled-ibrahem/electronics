@@ -4,15 +4,15 @@
 # The logos are 1152x1152 with the artwork inside the central 768px circle,
 # as required by the Android 12+ splash API.
 flutter_native_splash:
-  color: "#FFFFFF"
+  color: "#F2F2F7"
   image: assets/splash/splash_logo.png
-  color_dark: "#101418"
+  color_dark: "#000000"
   image_dark: assets/splash/splash_logo_dark.png
 
   android_12:
-    color: "#FFFFFF"
+    color: "#F2F2F7"
     image: assets/splash/splash_logo.png
-    color_dark: "#101418"
+    color_dark: "#000000"
     image_dark: assets/splash/splash_logo_dark.png
 
   android: true

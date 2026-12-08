@@ -1,6 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -50,14 +50,14 @@ class ItemTile extends StatelessWidget {
                   if (folderLabel != null)
                     Text(
                       folderLabel!,
-                      style: context.textTheme.labelSmall?.copyWith(
+                      style: context.textTheme.labelSmall.copyWith(
                         color: colors.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   Text(
                     item.title.resolve(lang),
-                    style: context.textTheme.titleMedium?.copyWith(
+                    style: context.textTheme.titleSmall.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -67,7 +67,7 @@ class ItemTile extends StatelessWidget {
                       summary,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.bodySmall?.copyWith(
+                      style: context.textTheme.bodySmall.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
                     ),

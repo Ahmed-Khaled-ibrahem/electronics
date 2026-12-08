@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/extensions/context_extensions.dart';
 import '../logic/si.dart';
@@ -92,7 +92,8 @@ class _Timer555PageState extends State<Timer555Page>
           ),
           legend: ScopeLegend(
             items: [
-              if (!isAstable) (color: Colors.white70, label: l10n.trigger),
+              if (!isAstable)
+                (color: const Color(0xB3FFFFFF), label: l10n.trigger),
               (color: accent, label: l10n.output),
             ],
           ),

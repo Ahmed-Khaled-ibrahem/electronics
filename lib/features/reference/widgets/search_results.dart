@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -28,20 +27,20 @@ class SearchResults extends ConsumerWidget {
           child: Column(
             children: [
               Icon(
-                Symbols.search_off_rounded,
+                CupertinoIcons.zoom_out,
                 size: 56.r,
                 color: context.colors.outline,
               ).popIn(),
               AppSizes.md.verticalSpace,
               Text(
                 context.l10n.searchResults(0),
-                style: context.textTheme.titleMedium,
+                style: context.textTheme.titleSmall,
               ),
               AppSizes.xs.verticalSpace,
               Text(
                 context.l10n.noResultsHint,
                 textAlign: TextAlign.center,
-                style: context.textTheme.bodySmall?.copyWith(
+                style: context.textTheme.bodySmall.copyWith(
                   color: context.colors.onSurfaceVariant,
                 ),
               ),
@@ -58,7 +57,7 @@ class SearchResults extends ConsumerWidget {
         if (i == 0) {
           return Text(
             context.l10n.searchResults(results.length),
-            style: context.textTheme.labelLarge?.copyWith(
+            style: context.textTheme.labelLarge.copyWith(
               color: context.colors.onSurfaceVariant,
             ),
           );

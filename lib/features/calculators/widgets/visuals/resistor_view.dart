@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../logic/resistor_color.dart';
+import '../../../../core/extensions/context_extensions.dart';
 
 /// A through-hole resistor drawing whose band colors cross-fade on change.
 /// Tapping a band reports its index through [onBandTap].
@@ -85,7 +86,7 @@ class _ResistorViewState extends State<ResistorView>
                   to: _colors(widget.bands),
                   selected: widget.selectedBand,
                   precision: widget.bands.length > 4,
-                  highlight: Theme.of(context).colorScheme.primary,
+                  highlight: context.colors.primary,
                 ),
               ),
             ),
@@ -199,7 +200,7 @@ class _ResistorPainter extends CustomPainter {
           body.height,
         ),
       );
-    canvas.drawShadow(bodyPath, Colors.black, 6, false);
+    canvas.drawShadow(bodyPath, CupertinoColors.black, 6, false);
     canvas.drawPath(bodyPath, Paint()..color = bodyColor);
 
     canvas.save();
@@ -218,9 +219,9 @@ class _ResistorPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Colors.white.withValues(alpha: 0.45),
-            Colors.transparent,
-            Colors.black.withValues(alpha: 0.28),
+            CupertinoColors.white.withValues(alpha: 0.45),
+            const Color(0x00000000),
+            CupertinoColors.black.withValues(alpha: 0.28),
           ],
           stops: const [0, 0.45, 1],
         ).createShader(body),

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../core/extensions/context_extensions.dart';
 import 'models/calculator_type.dart';
@@ -25,13 +25,18 @@ class _CalculatorsScreenState extends State<CalculatorsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.calculators)),
-      body: Column(
-        children: [
-          CalculatorSelector(selected: _selected, onSelected: _select),
-          Expanded(child: CalculatorStack(selected: _selected)),
-        ],
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        middle: Text(context.l10n.calculators),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            CalculatorSelector(selected: _selected, onSelected: _select),
+            Expanded(child: CalculatorStack(selected: _selected)),
+          ],
+        ),
       ),
     );
   }

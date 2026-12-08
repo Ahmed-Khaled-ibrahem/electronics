@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../constants/app_sizes.dart';

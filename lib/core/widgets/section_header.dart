@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../constants/app_sizes.dart';
 import '../extensions/context_extensions.dart';
@@ -23,7 +23,7 @@ class SectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: context.textTheme.titleMedium?.copyWith(
+              style: context.textTheme.titleMedium.copyWith(
                 fontWeight: FontWeight.w700,
               ),
             ),

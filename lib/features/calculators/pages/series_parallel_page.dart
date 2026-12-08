@@ -1,6 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -15,6 +14,7 @@ import '../widgets/common/mode_switch.dart';
 import '../widgets/common/result_panel.dart';
 import '../widgets/common/si_controller.dart';
 import '../widgets/common/value_field.dart';
+import '../../../core/widgets/app_icon_button.dart';
 
 enum _Kind { resistors, capacitors }
 
@@ -131,19 +131,27 @@ class _SeriesParallelPageState extends State<SeriesParallelPage> {
                             onChanged: () => setState(() {}),
                           ),
                         ),
-                        IconButton(
+                        AppIconButton(
+                          color: context.colors.error,
+                          size: 20,
                           onPressed: list.length > 2 ? () => _remove(id) : null,
-                          icon: const Icon(Symbols.delete_rounded),
+                          icon: const Icon(CupertinoIcons.trash),
                         ),
                       ],
                     ).slideIn(),
                   ),
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton.tonalIcon(
+                  child: CupertinoButton.tinted(
                     onPressed: list.length < 12 ? _add : null,
-                    icon: const Icon(Symbols.add_rounded),
-                    label: Text(l10n.addComponent),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(CupertinoIcons.add, size: 18),
+                        AppSizes.sm.horizontalSpace,
+                        Text(l10n.addComponent),
+                      ],
+                    ),
                   ),
                 ),
               ],

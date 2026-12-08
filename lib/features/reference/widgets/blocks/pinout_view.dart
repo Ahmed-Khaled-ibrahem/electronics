@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -115,7 +115,9 @@ class _PinoutViewState extends State<PinoutView> {
                           overflow: TextOverflow.ellipsis,
                           style: monoStyle(
                             size: 16.sp,
-                            color: Colors.white.withValues(alpha: 0.85),
+                            color: CupertinoColors.white.withValues(
+                              alpha: 0.85,
+                            ),
                           ),
                         ),
                       ),
@@ -192,7 +194,9 @@ class _PinRow extends StatelessWidget {
         duration: AppDurations.fast,
         padding: EdgeInsets.symmetric(horizontal: AppSizes.xs.w, vertical: 1),
         decoration: BoxDecoration(
-          color: selected ? color.withValues(alpha: 0.15) : Colors.transparent,
+          color: selected
+              ? color.withValues(alpha: 0.15)
+              : const Color(0x00000000),
           borderRadius: BorderRadius.circular(AppSizes.radiusSm.r),
         ),
         child: Text(

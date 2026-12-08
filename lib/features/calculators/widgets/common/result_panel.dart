@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -70,7 +70,7 @@ class ResultPanel extends StatelessWidget {
               children: [
                 Text(
                   label.toUpperCase(),
-                  style: context.textTheme.labelMedium?.copyWith(
+                  style: context.textTheme.labelMedium.copyWith(
                     color: onColor.withValues(alpha: 0.85),
                     letterSpacing: 1.4,
                     fontWeight: FontWeight.w700,
@@ -122,7 +122,7 @@ class ResultPanel extends StatelessWidget {
                   AppSizes.xs.verticalSpace,
                   Text(
                     sub,
-                    style: context.textTheme.bodySmall?.copyWith(
+                    style: context.textTheme.bodySmall.copyWith(
                       color: onColor.withValues(alpha: 0.85),
                     ),
                   ),
@@ -144,10 +144,10 @@ class _CircuitPatternPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.08)
+      ..color = CupertinoColors.white.withValues(alpha: 0.08)
       ..strokeWidth = 1.5
       ..style = PaintingStyle.stroke;
-    final dot = Paint()..color = Colors.white.withValues(alpha: 0.12);
+    final dot = Paint()..color = CupertinoColors.white.withValues(alpha: 0.12);
     const step = 46.0;
     var row = 0;
     for (var y = 18.0; y < size.height; y += step, row++) {

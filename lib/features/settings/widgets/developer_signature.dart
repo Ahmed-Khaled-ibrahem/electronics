@@ -1,7 +1,7 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_constants.dart';
@@ -29,7 +29,7 @@ class DeveloperSignature extends StatelessWidget {
       children: [
         Text(
           context.l10n.craftedBy,
-          style: context.textTheme.labelMedium?.copyWith(
+          style: context.textTheme.labelMedium.copyWith(
             color: colors.onSurfaceVariant,
           ),
         ),

@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/extensions/context_extensions.dart';
 import '../logic/awg.dart';
@@ -79,13 +79,12 @@ class _WireGaugePageState extends State<WireGaugePage> {
                   style: digitalStyle(size: 26.sp, color: accent),
                 ),
               ),
-              Slider(
+              CupertinoSlider(
                 value: (Awg.max - _gauge).toDouble(),
                 min: 0,
                 max: (Awg.max - Awg.min).toDouble(),
                 divisions: Awg.max - Awg.min,
                 activeColor: accent,
-                label: Awg.label(_gauge),
                 onChanged: (v) => setState(() => _gauge = Awg.max - v.round()),
               ),
               ModeSwitch(

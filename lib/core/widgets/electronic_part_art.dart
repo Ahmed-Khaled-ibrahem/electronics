@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
-import '../theme/app_colors.dart';
+import '../extensions/context_extensions.dart';
 
 class ElectronicPartArt extends StatefulWidget {
   const ElectronicPartArt({super.key, required this.size, this.animate = true});
@@ -46,7 +46,7 @@ class _ElectronicPartArtState extends State<ElectronicPartArt>
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final colors = context.colors;
     return RepaintBoundary(
       child: CustomPaint(
         size: Size.square(widget.size),
@@ -55,7 +55,7 @@ class _ElectronicPartArtState extends State<ElectronicPartArt>
           body: colors.primary,
           bodyHighlight: Color.lerp(colors.primary, colors.tertiary, 0.6)!,
           trace: colors.primary.withValues(alpha: 0.35),
-          pulse: Theme.of(context).extension<AppColors>()!.signal,
+          pulse: context.appColors.signal,
           bolt: colors.onPrimary,
         ),
       ),

@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -153,7 +152,7 @@ class _NumberBasePageState extends State<NumberBasePage> {
                 SizedBox(height: AppSizes.xs.h),
                 Text(
                   l10n.tooLargeForBits(_bits),
-                  style: context.textTheme.labelSmall?.copyWith(
+                  style: context.textTheme.labelSmall.copyWith(
                     color: context.colors.error,
                   ),
                 ),
@@ -250,7 +249,7 @@ class _BaseRow extends StatelessWidget {
               ),
               child: Text(
                 short,
-                style: context.textTheme.labelSmall?.copyWith(
+                style: context.textTheme.labelSmall.copyWith(
                   color: accent,
                   fontWeight: FontWeight.w800,
                 ),
@@ -263,7 +262,7 @@ class _BaseRow extends StatelessWidget {
                 children: [
                   Text(
                     name,
-                    style: context.textTheme.labelSmall?.copyWith(
+                    style: context.textTheme.labelSmall.copyWith(
                       color: context.colors.onSurfaceVariant,
                     ),
                   ),
@@ -287,7 +286,7 @@ class _BaseRow extends StatelessWidget {
               ),
             ),
             Icon(
-              Symbols.content_copy_rounded,
+              CupertinoIcons.doc_on_doc,
               size: 18.r,
               color: context.colors.outline,
             ),

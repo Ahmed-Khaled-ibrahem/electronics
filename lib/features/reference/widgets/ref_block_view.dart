@@ -1,6 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -46,12 +45,15 @@ class _InvalidBlockCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Symbols.error_rounded, color: colors.onErrorContainer),
+          Icon(
+            CupertinoIcons.exclamationmark_circle_fill,
+            color: colors.onErrorContainer,
+          ),
           AppSizes.sm.horizontalSpace,
           Expanded(
             child: Text(
               '${context.l10n.invalidBlock} (${block.kind})',
-              style: context.textTheme.bodySmall?.copyWith(
+              style: context.textTheme.bodySmall.copyWith(
                 color: colors.onErrorContainer,
               ),
             ),

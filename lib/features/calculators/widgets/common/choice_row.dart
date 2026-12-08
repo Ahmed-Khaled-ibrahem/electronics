@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -49,7 +49,9 @@ class ChoiceRow<T> extends StatelessWidget {
                       : colors.surfaceContainerHighest.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(AppSizes.radiusFull),
                   border: Border.all(
-                    color: c.value == selected ? accent : Colors.transparent,
+                    color: c.value == selected
+                        ? accent
+                        : const Color(0x00000000),
                     width: 1.5,
                   ),
                 ),
@@ -81,7 +83,7 @@ class ChoiceRow<T> extends StatelessWidget {
                     ],
                     Text(
                       c.label,
-                      style: context.textTheme.labelLarge?.copyWith(
+                      style: context.textTheme.labelLarge.copyWith(
                         color: c.value == selected
                             ? accent
                             : colors.onSurfaceVariant,

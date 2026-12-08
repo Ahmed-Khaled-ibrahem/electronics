@@ -1,4 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+
+import '../../../../core/extensions/context_extensions.dart';
 
 /// Battery that continuously drains and refills, with color shifting from
 /// green to red as it empties. Runs only while [active].
@@ -47,7 +49,7 @@ class _BatteryViewState extends State<BatteryView>
           size: Size.infinite,
           painter: _BatteryPainter(
             drain: _drain,
-            outline: Theme.of(context).colorScheme.onSurface,
+            outline: context.colors.onSurface,
             label: widget.label,
           ),
         ),
@@ -100,7 +102,7 @@ class _BatteryPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color.lerp(color, Colors.white, 0.35)!, color],
+          colors: [Color.lerp(color, CupertinoColors.white, 0.35)!, color],
         ).createShader(fill),
     );
     canvas.drawRRect(

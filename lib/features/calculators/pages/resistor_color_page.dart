@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -146,7 +146,7 @@ class _ResistorColorPageState extends State<ResistorColorPage> {
               Text(
                 shownBands.map((b) => bandColorName(l10n, b)).join('  ·  '),
                 textAlign: TextAlign.center,
-                style: context.textTheme.labelMedium?.copyWith(
+                style: context.textTheme.labelMedium.copyWith(
                   color: context.colors.onSurfaceVariant,
                 ),
               ),

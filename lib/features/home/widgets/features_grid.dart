@@ -1,8 +1,9 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
+import '../../../core/widgets/sliver_auto_grid.dart';
 import '../models/app_feature.dart';
 import 'feature_tile.dart';
 import 'features_empty_state.dart';
@@ -20,14 +21,10 @@ class FeaturesGrid extends StatelessWidget {
       return const SliverToBoxAdapter(child: FeaturesEmptyState());
     }
 
-    return SliverGrid.builder(
+    return SliverAutoGrid(
       itemCount: features.length,
-      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 180,
-        mainAxisSpacing: AppSizes.md.h,
-        crossAxisSpacing: AppSizes.md.w,
-        childAspectRatio: 1,
-      ),
+      maxItemWidth: 180,
+      spacing: AppSizes.md.r,
       itemBuilder: (context, i) => FeatureTile(
         key: ValueKey(features[i].id),
         feature: features[i],

@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../core/animations/app_animations.dart';
 import '../../core/constants/app_sizes.dart';
@@ -10,9 +9,7 @@ import '../../core/utils/responsive.dart';
 import '../../core/widgets/async_value_view.dart';
 import 'models/reference_index.dart';
 import 'reference_providers.dart';
-import 'widgets/folder_card.dart';
 import 'widgets/item_tile.dart';
-import 'widgets/ref_icons.dart';
 import 'widgets/reference_message.dart';
 
 /// The items of one folder.
@@ -26,8 +23,8 @@ class FolderScreen extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final padding = pageHorizontalPadding(context);
 
-    return Scaffold(
-      body: AsyncValueView<ReferenceIndex>(
+    return CupertinoPageScaffold(
+      child: AsyncValueView<ReferenceIndex>(
         value: ref.watch(referenceIndexProvider),
         skeletonData: ReferenceIndex.placeholder,
         onRetry: () => ref.invalidate(referenceIndexProvider),
@@ -38,10 +35,10 @@ class FolderScreen extends ConsumerWidget {
                   ? index.folders.first
                   : null);
           if (folder == null) {
-            return Scaffold(
-              appBar: AppBar(),
-              body: ReferenceMessage(
-                icon: Symbols.folder_off_rounded,
+            return CupertinoPageScaffold(
+              navigationBar: const CupertinoNavigationBar(),
+              child: ReferenceMessage(
+                icon: CupertinoIcons.folder,
                 text: context.l10n.notFound,
               ),
             );
@@ -52,42 +49,15 @@ class FolderScreen extends ConsumerWidget {
 
           return CustomScrollView(
             slivers: [
-              SliverAppBar.medium(
-                title: Row(
-                  children: [
-                    Hero(
-                      tag: FolderCard.heroTag(folder.id),
-                      child: Container(
-                        padding: EdgeInsets.all(AppSizes.xs.r),
-                        decoration: BoxDecoration(
-                          color: context.colors.primaryContainer,
-                          borderRadius: BorderRadius.circular(
-                            AppSizes.radiusSm.r,
-                          ),
-                        ),
-                        child: Icon(
-                          refIcon(folder.icon),
-                          fill: 1,
-                          size: AppSizes.iconSm.r,
-                          color: context.colors.onPrimaryContainer,
-                        ),
-                      ),
-                    ),
-                    AppSizes.sm.horizontalSpace,
-                    Flexible(
-                      child: Text(
-                        folder.title.resolve(lang),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
+              CupertinoSliverNavigationBar(
+                border: null,
+                largeTitle: Text(folder.title.resolve(lang)),
               ),
               if (items.isEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
                   child: ReferenceMessage(
-                    icon: Symbols.folder_open_rounded,
+                    icon: CupertinoIcons.folder,
                     text: context.l10n.emptyFolder,
                   ),
                 )
@@ -106,7 +76,7 @@ class FolderScreen extends ConsumerWidget {
                       if (i == 0) {
                         return Text(
                           folder.description.resolve(lang),
-                          style: context.textTheme.bodyMedium?.copyWith(
+                          style: context.textTheme.bodyMedium.copyWith(
                             color: context.colors.onSurfaceVariant,
                           ),
                         ).slideIn();

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../features/calculators/calculators_screen.dart';
 import '../../features/home/home_screen.dart';
@@ -35,18 +35,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.calculatorsPath,
             name: AppRoutes.calculators,
             pageBuilder: (context, state) =>
-                fadeSlidePage(state, const CalculatorsScreen()),
+                iosPage(state, const CalculatorsScreen()),
           ),
           GoRoute(
             path: AppRoutes.referencePath,
             name: AppRoutes.reference,
             pageBuilder: (context, state) =>
-                fadeSlidePage(state, const ReferenceScreen()),
+                iosPage(state, const ReferenceScreen()),
             routes: [
               GoRoute(
                 path: AppRoutes.referenceFolderPath,
                 name: AppRoutes.referenceFolder,
-                pageBuilder: (context, state) => fadeSlidePage(
+                pageBuilder: (context, state) => iosPage(
                   state,
                   FolderScreen(folderId: state.pathParameters['folderId']!),
                 ),
@@ -54,7 +54,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.referenceItemPath,
                 name: AppRoutes.referenceItem,
-                pageBuilder: (context, state) => fadeSlidePage(
+                pageBuilder: (context, state) => iosPage(
                   state,
                   ItemScreen(itemId: state.pathParameters['itemId']!),
                 ),
@@ -65,7 +65,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.settingsPath,
             name: AppRoutes.settings,
             pageBuilder: (context, state) =>
-                fadeSlidePage(state, const SettingsScreen()),
+                iosPage(state, const SettingsScreen()),
           ),
         ],
       ),

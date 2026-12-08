@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -68,7 +67,7 @@ class ValueField extends StatelessWidget {
                           label!,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: context.textTheme.labelMedium?.copyWith(
+                          style: context.textTheme.labelMedium.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
                         ),
@@ -84,7 +83,7 @@ class ValueField extends StatelessWidget {
                                 start: AppSizes.xs.w,
                               ),
                               child: Icon(
-                                Symbols.auto_awesome_rounded,
+                                CupertinoIcons.sparkles,
                                 size: 14.r,
                                 color: accent,
                                 fill: 1,
@@ -119,7 +118,7 @@ class ValueField extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: TextField(
+                    child: CupertinoTextField(
                       controller: controller.text,
                       onChanged: (_) => onChanged?.call(),
                       keyboardType: TextInputType.numberWithOptions(
@@ -137,19 +136,18 @@ class ValueField extends StatelessWidget {
                         weight: FontWeight.w600,
                       ),
                       cursorColor: accent,
-                      decoration: InputDecoration(
-                        isDense: true,
-                        filled: false,
-                        hintText: '0',
-                        border: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                        contentPadding: EdgeInsetsDirectional.fromSTEB(
-                          AppSizes.lg.w,
-                          AppSizes.md.h,
-                          AppSizes.sm.w,
-                          AppSizes.md.h,
-                        ),
+                      placeholder: '0',
+                      placeholderStyle: digitalStyle(
+                        size: 17.sp,
+                        color: colors.outline,
+                        weight: FontWeight.w400,
+                      ),
+                      decoration: null,
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        AppSizes.lg.w,
+                        AppSizes.md.h,
+                        AppSizes.sm.w,
+                        AppSizes.md.h,
                       ),
                     ),
                   ),
@@ -172,7 +170,7 @@ class ValueField extends StatelessWidget {
                       ),
                       child: Text(
                         l10n.invalidInput,
-                        style: context.textTheme.labelSmall?.copyWith(
+                        style: context.textTheme.labelSmall.copyWith(
                           color: colors.error,
                         ),
                       ),
@@ -231,14 +229,18 @@ class _PrefixButton extends StatelessWidget {
               child: Text(
                 '${controller.prefix.symbol}$unit',
                 key: ValueKey(controller.prefix),
-                style: context.textTheme.labelLarge?.copyWith(
+                style: context.textTheme.labelLarge.copyWith(
                   color: accent,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ),
             if (controller.prefixes.length > 1)
-              Icon(Symbols.unfold_more_rounded, size: 16.r, color: accent),
+              Icon(
+                CupertinoIcons.chevron_up_chevron_down,
+                size: 16.r,
+                color: accent,
+              ),
           ],
         ),
       ),
@@ -246,32 +248,35 @@ class _PrefixButton extends StatelessWidget {
 
     if (controller.prefixes.length <= 1) return pill;
 
-    return PopupMenuButton<int>(
-      tooltip: '',
-      position: PopupMenuPosition.under,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSizes.radiusLg.r),
-      ),
-      onSelected: (i) {
-        controller.prefix = controller.prefixes[i];
-        onChanged?.call();
-      },
-      itemBuilder: (context) => [
-        for (final (i, p) in controller.prefixes.indexed)
-          PopupMenuItem(
-            value: i,
+    // Native iOS pull-down menu with the available SI prefixes.
+    return CupertinoMenuAnchor(
+      menuChildren: [
+        for (final p in controller.prefixes)
+          CupertinoMenuItem(
+            onPressed: () {
+              controller.prefix = p;
+              onChanged?.call();
+            },
+            trailing: p == controller.prefix
+                ? Icon(CupertinoIcons.checkmark_alt, size: 18, color: accent)
+                : null,
             child: Text(
               '${p.symbol}$unit',
+              textDirection: TextDirection.ltr,
               style: TextStyle(
                 fontWeight: p == controller.prefix
-                    ? FontWeight.w800
-                    : FontWeight.w500,
+                    ? FontWeight.w700
+                    : FontWeight.w400,
                 color: p == controller.prefix ? accent : null,
               ),
             ),
           ),
       ],
-      child: pill,
+      builder: (context, menu, _) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => menu.isOpen ? menu.close() : menu.open(),
+        child: pill,
+      ),
     );
   }
 }

@@ -1,6 +1,8 @@
 import 'dart:ui' show PathMetric;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+
+import '../../../../core/extensions/context_extensions.dart';
 
 /// Animated voltage-divider schematic: current dots flow from Vin through
 /// R1 and R2 to ground; a level bar shows Vout / Vin.
@@ -36,7 +38,7 @@ class _DividerSchematicState extends State<DividerSchematic>
 
   @override
   Widget build(BuildContext context) {
-    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final onSurface = context.colors.onSurface;
     return SizedBox(
       height: 230,
       child: Row(

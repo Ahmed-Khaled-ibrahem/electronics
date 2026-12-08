@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -26,7 +26,7 @@ class SmdChipView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
                 boxShadow: const [
                   BoxShadow(
-                    color: Colors.black38,
+                    color: Color(0x61000000),
                     blurRadius: 16,
                     offset: Offset(0, 8),
                   ),
@@ -69,7 +69,7 @@ class SmdChipView extends StatelessWidget {
                                   letterSpacing: 3,
                                   shadows: const [
                                     Shadow(
-                                      color: Colors.white24,
+                                      color: Color(0x3DFFFFFF),
                                       blurRadius: 6,
                                     ),
                                   ],

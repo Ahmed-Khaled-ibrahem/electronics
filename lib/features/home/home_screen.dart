@@ -1,12 +1,11 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../core/constants/app_sizes.dart';
 import '../../core/utils/responsive.dart';
 import 'app_features.dart';
 import 'widgets/features_grid.dart';
 import 'widgets/features_header.dart';
-import 'widgets/home_app_bar.dart';
 import 'widgets/welcome_card.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -16,14 +15,14 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final horizontal = pageHorizontalPadding(context, min: AppSizes.lg.w);
 
-    return Scaffold(
-      body: CustomScrollView(
+    return CupertinoPageScaffold(
+      child: CustomScrollView(
         slivers: [
-          const HomeAppBar(),
           SliverPadding(
+            // No app bar: the welcome card starts right below the status bar.
             padding: EdgeInsets.fromLTRB(
               horizontal,
-              AppSizes.sm.h,
+              MediaQuery.paddingOf(context).top + AppSizes.md.h,
               horizontal,
               0,
             ),
@@ -36,9 +35,7 @@ class HomeScreen extends StatelessWidget {
               horizontal,
               0,
             ),
-            sliver: SliverToBoxAdapter(
-              child: FeaturesHeader(count: appFeatures.length),
-            ),
+            sliver: const SliverToBoxAdapter(child: FeaturesHeader()),
           ),
           SliverPadding(
             padding: EdgeInsets.fromLTRB(

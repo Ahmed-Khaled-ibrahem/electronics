@@ -1,25 +1,24 @@
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/localization/generated/app_localizations.dart';
 
 /// Every calculator, in selector order, with its icon. All calculators share
 /// the theme's primary color so the UI stays calm and consistent.
 enum CalculatorType {
-  ohmsLaw(Symbols.electric_bolt_rounded),
-  resistorColor(Symbols.palette_rounded),
-  smdCode(Symbols.memory_rounded),
-  capacitorCode(Symbols.adjust_rounded),
-  voltageDivider(Symbols.call_split_rounded),
-  ledResistor(Symbols.lightbulb_rounded),
-  seriesParallel(Symbols.account_tree_rounded),
-  timeConstant(Symbols.show_chart_rounded),
-  timer555(Symbols.timelapse_rounded),
-  opAmp(Symbols.change_history_rounded),
-  batteryLife(Symbols.battery_charging_full_rounded),
-  wireGauge(Symbols.cable_rounded),
-  unitConverter(Symbols.swap_horiz_rounded),
-  numberBase(Symbols.data_array_rounded);
+  ohmsLaw(CupertinoIcons.bolt),
+  resistorColor(CupertinoIcons.paintbrush),
+  smdCode(CupertinoIcons.square_grid_3x2),
+  capacitorCode(CupertinoIcons.smallcircle_circle),
+  voltageDivider(CupertinoIcons.arrow_branch),
+  ledResistor(CupertinoIcons.lightbulb),
+  seriesParallel(CupertinoIcons.square_split_1x2),
+  timeConstant(CupertinoIcons.waveform_path_ecg),
+  timer555(CupertinoIcons.timer),
+  opAmp(CupertinoIcons.triangle),
+  batteryLife(CupertinoIcons.battery_charging),
+  wireGauge(CupertinoIcons.link),
+  unitConverter(CupertinoIcons.arrow_right_arrow_left),
+  numberBase(CupertinoIcons.number);
 
   const CalculatorType(this.icon);
 

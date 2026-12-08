@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../core/animations/app_animations.dart';
 import '../../core/constants/app_sizes.dart';
@@ -14,6 +13,7 @@ import 'widgets/favorite_button.dart';
 import 'widgets/ref_block_view.dart';
 import 'widgets/reference_message.dart';
 import 'widgets/tag_chip.dart';
+import '../../core/widgets/app_divider.dart';
 
 /// One reference article: title, folder, tags, then its content blocks.
 class ItemScreen extends ConsumerWidget {
@@ -30,24 +30,22 @@ class ItemScreen extends ConsumerWidget {
     final padding = pageHorizontalPadding(context);
 
     if (index != null && meta == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: ReferenceMessage(
-          icon: Symbols.find_in_page_rounded,
+      return CupertinoPageScaffold(
+        navigationBar: const CupertinoNavigationBar(),
+        child: ReferenceMessage(
+          icon: CupertinoIcons.doc_text_search,
           text: context.l10n.notFound,
         ),
       );
     }
 
-    return Scaffold(
-      body: CustomScrollView(
+    return CupertinoPageScaffold(
+      child: CustomScrollView(
         slivers: [
-          SliverAppBar.large(
-            title: Text(meta?.title.resolve(lang) ?? ''),
-            actions: [
-              FavoriteButton(itemId: itemId),
-              const SizedBox(width: 4),
-            ],
+          CupertinoSliverNavigationBar(
+            border: null,
+            largeTitle: Text(meta?.title.resolve(lang) ?? ''),
+            trailing: FavoriteButton(itemId: itemId),
           ),
           if (meta != null)
             SliverPadding(
@@ -59,7 +57,7 @@ class ItemScreen extends ConsumerWidget {
                     if (index?.folder(meta.folder) case final folder?)
                       Text(
                         folder.title.resolve(lang),
-                        style: context.textTheme.labelLarge?.copyWith(
+                        style: context.textTheme.labelLarge.copyWith(
                           color: context.colors.primary,
                           fontWeight: FontWeight.w600,
                         ),
@@ -69,7 +67,7 @@ class ItemScreen extends ConsumerWidget {
                       AppSizes.xs.verticalSpace,
                       Text(
                         s,
-                        style: context.textTheme.bodyLarge?.copyWith(
+                        style: context.textTheme.bodyLarge.copyWith(
                           color: context.colors.onSurfaceVariant,
                         ),
                       ),
@@ -84,7 +82,7 @@ class ItemScreen extends ConsumerWidget {
                         ],
                       ),
                     ],
-                    const Divider(height: 32),
+                    const AppDivider(height: 32),
                   ],
                 ).slideIn(),
               ),

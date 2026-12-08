@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -20,7 +20,7 @@ class TagChip extends StatelessWidget {
       ),
       child: Text(
         '#$label',
-        style: context.textTheme.labelSmall?.copyWith(
+        style: context.textTheme.labelSmall.copyWith(
           color: context.colors.onSurfaceVariant,
         ),
       ),

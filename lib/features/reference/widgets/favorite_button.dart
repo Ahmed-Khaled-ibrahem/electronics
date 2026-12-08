@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../reference_providers.dart';
+import '../../../core/widgets/app_icon_button.dart';
 
 /// Star toggle for a reference item; pops when it changes.
 class FavoriteButton extends ConsumerWidget {
@@ -17,8 +17,8 @@ class FavoriteButton extends ConsumerWidget {
     final isFavorite = ref.watch(
       referenceFavoritesProvider.select((ids) => ids.contains(itemId)),
     );
-    return IconButton(
-      tooltip: isFavorite
+    return AppIconButton(
+      semanticLabel: isFavorite
           ? context.l10n.removeFavorite
           : context.l10n.addFavorite,
       onPressed: () =>
@@ -30,10 +30,9 @@ class FavoriteButton extends ConsumerWidget {
           child: child,
         ),
         child: Icon(
-          Symbols.star_rounded,
+          isFavorite ? CupertinoIcons.star_fill : CupertinoIcons.star,
           key: ValueKey(isFavorite),
-          fill: isFavorite ? 1 : 0,
-          color: isFavorite ? context.colors.primary : null,
+          color: context.colors.primary,
         ),
       ),
     );

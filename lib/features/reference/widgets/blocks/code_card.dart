@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/app_toast.dart';
+import '../../../../core/widgets/app_icon_button.dart';
 
 /// Code snippet card: language label, copy button, horizontally scrollable
 /// monospaced code with line numbers. Always left-to-right.
@@ -44,7 +44,7 @@ class CodeCard extends StatelessWidget {
           children: [
             Container(
               padding: EdgeInsetsDirectional.only(start: AppSizes.md.w),
-              color: Colors.white.withValues(alpha: 0.05),
+              color: CupertinoColors.white.withValues(alpha: 0.05),
               child: Row(
                 children: [
                   Text(
@@ -52,10 +52,10 @@ class CodeCard extends StatelessWidget {
                     style: monoStyle(size: 12.sp, color: _muted),
                   ),
                   const Spacer(),
-                  IconButton(
-                    tooltip: context.l10n.copyCode,
-                    visualDensity: VisualDensity.compact,
-                    icon: const Icon(Symbols.content_copy_rounded, size: 18),
+                  AppIconButton(
+                    semanticLabel: context.l10n.copyCode,
+                    icon: const Icon(CupertinoIcons.doc_on_doc),
+                    size: 18,
                     color: _foreground,
                     onPressed: () async {
                       final message = context.l10n.codeCopied;
@@ -78,7 +78,7 @@ class CodeCard extends StatelessWidget {
                     style: numberStyle,
                   ),
                   AppSizes.md.horizontalSpace,
-                  SelectableText(code, style: lineStyle),
+                  Text(code, style: lineStyle),
                 ],
               ),
             ),

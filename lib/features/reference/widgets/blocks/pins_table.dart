@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -16,7 +16,7 @@ class PinsTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
-    final headerStyle = context.textTheme.labelMedium?.copyWith(
+    final headerStyle = context.textTheme.labelMedium.copyWith(
       color: colors.onSurfaceVariant,
       fontWeight: FontWeight.w700,
     );

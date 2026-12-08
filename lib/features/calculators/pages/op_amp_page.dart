@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/extensions/context_extensions.dart';
 import '../logic/si.dart';
@@ -81,13 +81,13 @@ class _OpAmpPageState extends State<OpAmpPage>
           painter: SineWavesPainter(
             phase: _phase,
             gain: gain ?? 1,
-            inputColor: Colors.white70,
+            inputColor: const Color(0xB3FFFFFF),
             outputColor: accent,
             active: valid,
           ),
           legend: ScopeLegend(
             items: [
-              (color: Colors.white70, label: l10n.input),
+              (color: const Color(0xB3FFFFFF), label: l10n.input),
               (color: accent, label: l10n.output),
             ],
           ),

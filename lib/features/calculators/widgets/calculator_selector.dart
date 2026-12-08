@@ -1,6 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -10,8 +9,8 @@ import '../models/calculator_type.dart';
 import 'calculator_menu_item.dart';
 import 'common/calc_accent.dart';
 
-/// Combo-box selector: a field showing the current calculator that opens a
-/// dropdown list of every calculator, anchored under it at the same width.
+/// Combo-box selector: a field showing the current calculator that opens the
+/// native iOS pull-down menu listing every calculator, at the field's width.
 class CalculatorSelector extends StatefulWidget {
   const CalculatorSelector({
     super.key,
@@ -52,37 +51,22 @@ class _CalculatorSelectorState extends State<CalculatorSelector> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;
-              return MenuAnchor(
+              return CupertinoMenuAnchor(
                 controller: _menu,
                 onOpen: () => setState(() => _open = true),
                 onClose: () => setState(() => _open = false),
-                alignmentOffset: Offset(0, AppSizes.xs.h),
-                style: MenuStyle(
-                  minimumSize: WidgetStatePropertyAll(Size(width, 0)),
-                  maximumSize: WidgetStatePropertyAll(
-                    Size(width, MediaQuery.sizeOf(context).height * 0.6),
-                  ),
-                  backgroundColor: WidgetStatePropertyAll(
-                    colors.surfaceContainerLow,
-                  ),
-                  elevation: const WidgetStatePropertyAll(6),
-                  padding: WidgetStatePropertyAll(
-                    EdgeInsets.symmetric(vertical: AppSizes.xs.h),
-                  ),
-                  shape: WidgetStatePropertyAll(
-                    RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppSizes.radiusLg.r),
-                      side: BorderSide(color: colors.outlineVariant),
-                    ),
-                  ),
+                consumeOutsideTaps: true,
+                constraints: BoxConstraints(
+                  minWidth: width,
+                  maxWidth: width,
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.6,
                 ),
                 menuChildren: [
-                  for (final (i, type) in CalculatorType.values.indexed)
-                    CalculatorMenuItem(
+                  for (final type in CalculatorType.values)
+                    calculatorMenuItem(
+                      context,
                       type: type,
-                      width: width,
                       selected: type == widget.selected,
-                      index: i,
                       onTap: () => widget.onSelected(type),
                     ),
                 ],
@@ -134,7 +118,7 @@ class _CalculatorSelectorState extends State<CalculatorSelector> {
                             children: [
                               Text(
                                 l10n.calculators,
-                                style: context.textTheme.labelSmall?.copyWith(
+                                style: context.textTheme.labelSmall.copyWith(
                                   color: colors.onSurfaceVariant,
                                 ),
                               ),
@@ -157,8 +141,9 @@ class _CalculatorSelectorState extends State<CalculatorSelector> {
                                   key: ValueKey(widget.selected),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: context.textTheme.titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.w700),
+                                  style: context.textTheme.titleMedium.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ],
@@ -169,7 +154,7 @@ class _CalculatorSelectorState extends State<CalculatorSelector> {
                           duration: AppDurations.normal,
                           curve: AppCurves.standard,
                           child: Icon(
-                            Symbols.keyboard_arrow_down_rounded,
+                            CupertinoIcons.chevron_down,
                             color: _open ? accent : colors.onSurfaceVariant,
                           ),
                         ),

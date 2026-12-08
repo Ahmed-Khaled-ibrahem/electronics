@@ -1,6 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -17,6 +16,7 @@ import '../widgets/common/result_tile.dart';
 import '../widgets/common/si_controller.dart';
 import '../widgets/common/value_field.dart';
 import '../widgets/visuals/led_view.dart';
+import '../../../core/widgets/app_icon_button.dart';
 
 enum _LedColor {
   red(Color(0xFFFF3B30), 2.0),
@@ -206,9 +206,11 @@ class _CountStepper extends StatelessWidget {
     return Row(
       children: [
         Expanded(child: Text(label, style: context.textTheme.titleSmall)),
-        IconButton.filledTonal(
+        AppIconButton(
+          filled: true,
+          size: 18,
           onPressed: value > 1 ? () => onChanged(value - 1) : null,
-          icon: const Icon(Symbols.remove_rounded),
+          icon: const Icon(CupertinoIcons.minus),
         ),
         SizedBox(
           width: 48.w,
@@ -224,9 +226,11 @@ class _CountStepper extends StatelessWidget {
             ),
           ),
         ),
-        IconButton.filledTonal(
+        AppIconButton(
+          filled: true,
+          size: 18,
           onPressed: value < 20 ? () => onChanged(value + 1) : null,
-          icon: const Icon(Symbols.add_rounded),
+          icon: const Icon(CupertinoIcons.add),
         ),
         SizedBox(width: AppSizes.xs.w),
       ],

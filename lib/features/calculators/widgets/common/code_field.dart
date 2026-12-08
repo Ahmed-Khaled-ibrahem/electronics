@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -34,49 +34,63 @@ class CodeField extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = CalcAccent.of(context);
     final colors = context.colors;
-    final borderColor = error ? colors.error : accent.withValues(alpha: 0.5);
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppSizes.radiusLg.r),
-      borderSide: BorderSide(color: borderColor, width: 1.5),
+    final field = CupertinoTextField(
+      controller: controller,
+      onChanged: onChanged,
+      keyboardType: keyboardType,
+      autocorrect: false,
+      enableSuggestions: false,
+      textAlign: TextAlign.center,
+      textCapitalization: uppercase
+          ? TextCapitalization.characters
+          : TextCapitalization.none,
+      inputFormatters: [
+        if (allowed != null) FilteringTextInputFormatter.allow(allowed!),
+        if (uppercase) const _UpperCaseFormatter(),
+      ],
+      cursorColor: accent,
+      style: monoStyle(size: 28.sp, color: accent).copyWith(letterSpacing: 4),
+      placeholder: hint,
+      placeholderStyle: monoStyle(
+        size: 28.sp,
+        color: colors.outline.withValues(alpha: 0.5),
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSizes.lg.w,
+        vertical: AppSizes.md.h,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppSizes.radiusLg.r),
+        border: Border.all(
+          color: error ? colors.error : accent.withValues(alpha: 0.4),
+          width: 1.5,
+        ),
+      ),
     );
 
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: TextField(
-        controller: controller,
-        onChanged: onChanged,
-        keyboardType: keyboardType,
-        autocorrect: false,
-        enableSuggestions: false,
-        textAlign: TextAlign.center,
-        textCapitalization: uppercase
-            ? TextCapitalization.characters
-            : TextCapitalization.none,
-        inputFormatters: [
-          if (allowed != null) FilteringTextInputFormatter.allow(allowed!),
-          if (uppercase) const _UpperCaseFormatter(),
-        ],
-        cursorColor: accent,
-        style: monoStyle(size: 28.sp, color: accent).copyWith(letterSpacing: 4),
-        decoration: InputDecoration(
-          labelText: label,
-          hintText: hint,
-          hintStyle: monoStyle(
-            size: 28.sp,
-            color: colors.outline.withValues(alpha: 0.5),
-          ),
-          filled: true,
-          fillColor: accent.withValues(alpha: 0.06),
-          border: border,
-          enabledBorder: border,
-          focusedBorder: border.copyWith(
-            borderSide: BorderSide(
-              color: error ? colors.error : accent,
-              width: 2,
+      child: label == null
+          ? field
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsetsDirectional.only(
+                    start: AppSizes.xs.w,
+                    bottom: AppSizes.xs.h,
+                  ),
+                  child: Text(
+                    label!,
+                    style: context.textTheme.labelMedium.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                field,
+              ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }

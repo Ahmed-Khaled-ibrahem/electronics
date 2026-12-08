@@ -1,7 +1,6 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -34,7 +33,7 @@ class FeaturesEmptyState extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Symbols.widgets_rounded,
+                  CupertinoIcons.square_grid_2x2,
                   fill: 1,
                   size: 36.r,
                   color: colors.onSecondaryContainer,
@@ -51,7 +50,7 @@ class FeaturesEmptyState extends StatelessWidget {
           Text(
             context.l10n.featuresEmptyTitle,
             textAlign: TextAlign.center,
-            style: context.textTheme.titleMedium?.copyWith(
+            style: context.textTheme.titleMedium.copyWith(
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -59,7 +58,7 @@ class FeaturesEmptyState extends StatelessWidget {
           Text(
             context.l10n.featuresEmptySubtitle,
             textAlign: TextAlign.center,
-            style: context.textTheme.bodyMedium?.copyWith(
+            style: context.textTheme.bodyMedium.copyWith(
               color: colors.onSurfaceVariant,
             ),
           ),

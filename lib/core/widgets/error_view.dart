@@ -1,6 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../animations/app_animations.dart';
 import '../constants/app_sizes.dart';
@@ -22,7 +21,7 @@ class ErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Symbols.error_rounded,
+              CupertinoIcons.exclamationmark_circle_fill,
               size: 56.r,
               color: context.colors.error,
             ).popIn(),
@@ -34,10 +33,16 @@ class ErrorView extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               AppSizes.xl.verticalSpace,
-              FilledButton.icon(
+              CupertinoButton.filled(
                 onPressed: onRetry,
-                icon: const Icon(Symbols.refresh_rounded),
-                label: Text(context.l10n.retry),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(CupertinoIcons.arrow_clockwise, size: 18),
+                    AppSizes.sm.horizontalSpace,
+                    Text(context.l10n.retry),
+                  ],
+                ),
               ),
             ],
           ],

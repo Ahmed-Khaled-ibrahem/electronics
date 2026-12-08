@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -54,7 +54,7 @@ class CapacitorView extends StatelessWidget {
               ),
               boxShadow: const [
                 BoxShadow(
-                  color: Colors.black38,
+                  color: Color(0x61000000),
                   blurRadius: 18,
                   offset: Offset(0, 8),
                 ),

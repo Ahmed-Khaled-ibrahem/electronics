@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:markdown/markdown.dart' as md;
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -9,6 +9,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/launcher.dart';
 import 'blocks/code_card.dart';
 import 'ref_image.dart';
+import '../../../core/widgets/app_divider.dart';
 
 /// Renders GitHub-flavored Markdown with the app's theme (no legacy
 /// flutter/material packages). Supports headings, paragraphs, bold/italic/
@@ -65,7 +66,7 @@ class _MarkdownViewState extends State<MarkdownView> {
     );
   }
 
-  TextStyle get _body => context.textTheme.bodyLarge!.copyWith(
+  TextStyle get _body => context.textTheme.bodyLarge.copyWith(
     height: 1.6,
     color: widget.textColor ?? context.colors.onSurface,
   );
@@ -97,7 +98,7 @@ class _MarkdownViewState extends State<MarkdownView> {
           'h2' => t.titleLarge,
           'h3' => t.titleMedium,
           _ => t.titleSmall,
-        }!.copyWith(fontWeight: FontWeight.w800, color: widget.textColor);
+        }.copyWith(fontWeight: FontWeight.w800, color: widget.textColor);
         return Padding(
           padding: EdgeInsets.only(top: AppSizes.sm.h),
           child: Text.rich(TextSpan(children: _inline(children, style))),
@@ -140,7 +141,7 @@ class _MarkdownViewState extends State<MarkdownView> {
       case 'table':
         return _table(context, node);
       case 'hr':
-        return const Divider();
+        return const AppDivider(height: 16);
       default:
         return Text.rich(TextSpan(children: _inline(children, _body)));
     }

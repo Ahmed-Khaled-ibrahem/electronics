@@ -1,8 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -43,8 +42,9 @@ class BandPalette extends StatelessWidget {
       alignment: WrapAlignment.center,
       children: [
         for (final (i, c) in options.indexed)
-          Tooltip(
-            message: bandColorName(context.l10n, c),
+          Semantics(
+            label: bandColorName(context.l10n, c),
+            button: true,
             child: PressableScale(
               onTap: () => onSelected(c),
               child: SizedBox(
@@ -61,7 +61,7 @@ class BandPalette extends StatelessWidget {
                         gradient: RadialGradient(
                           center: const Alignment(-0.3, -0.4),
                           colors: [
-                            Color.lerp(c.color, Colors.white, 0.35)!,
+                            Color.lerp(c.color, CupertinoColors.white, 0.35)!,
                             c.color,
                           ],
                         ),
@@ -82,11 +82,11 @@ class BandPalette extends StatelessWidget {
                       ),
                       child: c == selected
                           ? Icon(
-                              Symbols.check_rounded,
+                              CupertinoIcons.checkmark,
                               size: 20.r,
                               color: c.color.computeLuminance() > 0.5
-                                  ? Colors.black
-                                  : Colors.white,
+                                  ? CupertinoColors.black
+                                  : CupertinoColors.white,
                             ).popIn()
                           : null,
                     ),
@@ -97,7 +97,7 @@ class BandPalette extends StatelessWidget {
                         _meaning(c),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: context.textTheme.labelSmall?.copyWith(
+                        style: context.textTheme.labelSmall.copyWith(
                           fontWeight: c == selected
                               ? FontWeight.w800
                               : FontWeight.w500,

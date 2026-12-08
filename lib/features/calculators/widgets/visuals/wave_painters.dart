@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 /// Scrolling square wave with the given duty cycle (555 astable), or a
 /// trigger + one-shot output pair (555 monostable).
@@ -84,7 +84,7 @@ class SquareWavePainter extends CustomPainter {
       canvas.drawPath(
         path,
         Paint()
-          ..color = Colors.white70
+          ..color = const Color(0xB3FFFFFF)
           ..strokeWidth = 1.8
           ..style = PaintingStyle.stroke,
       );

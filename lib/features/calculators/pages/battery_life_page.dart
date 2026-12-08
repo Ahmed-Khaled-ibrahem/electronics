@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/localization/generated/app_localizations.dart';
@@ -101,7 +101,7 @@ class _BatteryLifePageState extends State<BatteryLifePage> {
                   ),
                 ],
               ),
-              Slider(
+              CupertinoSlider(
                 value: _usable,
                 min: 0.5,
                 max: 1,

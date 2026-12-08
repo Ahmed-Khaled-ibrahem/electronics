@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../core/animations/app_animations.dart';
 import '../../core/constants/app_sizes.dart';
@@ -8,6 +8,7 @@ import '../../core/extensions/context_extensions.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/widgets/async_value_view.dart';
 import '../../core/widgets/section_header.dart';
+import '../../core/widgets/sliver_auto_grid.dart';
 import 'models/reference_index.dart';
 import 'reference_providers.dart';
 import 'widgets/favorites_strip.dart';
@@ -27,9 +28,8 @@ class ReferenceScreen extends ConsumerWidget {
     );
     final padding = pageHorizontalPadding(context);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.reference)),
-      body: GestureDetector(
+    return CupertinoPageScaffold(
+      child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: AsyncValueView<ReferenceIndex>(
           value: ref.watch(referenceIndexProvider),
@@ -38,6 +38,10 @@ class ReferenceScreen extends ConsumerWidget {
           builder: (index) => CustomScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             slivers: [
+              CupertinoSliverNavigationBar(
+                largeTitle: Text(context.l10n.reference),
+                border: null,
+              ),
               SliverPadding(
                 padding: EdgeInsets.fromLTRB(
                   padding,
@@ -67,14 +71,9 @@ class ReferenceScreen extends ConsumerWidget {
                     padding,
                     AppSizes.xxxl.h,
                   ),
-                  sliver: SliverGrid.builder(
+                  sliver: SliverAutoGrid(
                     itemCount: index.folders.length,
-                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 240,
-                      mainAxisExtent: 168.h.clamp(150.0, 190.0),
-                      mainAxisSpacing: AppSizes.md.h,
-                      crossAxisSpacing: AppSizes.md.w,
-                    ),
+                    spacing: AppSizes.md.r,
                     itemBuilder: (context, i) {
                       final folder = index.folders[i];
                       return FolderCard(

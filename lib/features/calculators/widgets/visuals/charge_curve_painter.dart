@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 /// Exponential rise 1 − e^(−t/τ) over 0..5τ, drawn progressively by
 /// [progress], with markers at each τ.
@@ -27,7 +27,7 @@ class ChargeCurvePainter extends CustomPainter {
 
     // τ markers.
     final marker = Paint()
-      ..color = Colors.white.withValues(alpha: 0.25)
+      ..color = CupertinoColors.white.withValues(alpha: 0.25)
       ..strokeWidth = 1;
     for (var t = 1; t <= 5; t++) {
       final p = point(t.toDouble());
@@ -37,7 +37,7 @@ class ChargeCurvePainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: '$tτ',
-          style: const TextStyle(color: Colors.white54, fontSize: 10),
+          style: const TextStyle(color: Color(0x8AFFFFFF), fontSize: 10),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
@@ -81,7 +81,7 @@ class ChargeCurvePainter extends CustomPainter {
         ..strokeWidth = 2.5
         ..style = PaintingStyle.stroke,
     );
-    canvas.drawCircle(point(end), 5, Paint()..color = Colors.white);
+    canvas.drawCircle(point(end), 5, Paint()..color = CupertinoColors.white);
   }
 
   @override

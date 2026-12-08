@@ -1,10 +1,11 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/widgets/app_toast.dart';
+import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/pressable_scale.dart';
 import '../models/app_feature.dart';
 
@@ -27,9 +28,12 @@ class FeatureTile extends StatelessWidget {
     final colors = context.colors;
     return PressableScale(
       onTap: () => _open(context),
-      child: Card(
+      child: AppCard(
         child: Padding(
-          padding: EdgeInsets.all(AppSizes.md.r),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSizes.sm.r,
+            vertical: AppSizes.lg.r,
+          ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -49,12 +53,8 @@ class FeatureTile extends StatelessWidget {
               AppSizes.md.verticalSpace,
               Text(
                 feature.title(context.l10n),
-                maxLines: 2,
                 textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: context.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: context.textTheme.titleSmall,
               ),
             ],
           ),

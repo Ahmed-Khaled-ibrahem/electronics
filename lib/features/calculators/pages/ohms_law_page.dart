@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -128,7 +128,7 @@ class _OhmsLawPageState extends State<OhmsLawPage> {
       children: [
         Text(
           context.l10n.ohmsHint,
-          style: context.textTheme.bodyMedium?.copyWith(
+          style: context.textTheme.bodyMedium.copyWith(
             color: context.colors.onSurfaceVariant,
           ),
         ),
@@ -246,7 +246,7 @@ class _QuantityCard extends StatelessWidget {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: context.textTheme.titleSmall?.copyWith(
+                  style: context.textTheme.titleSmall.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),

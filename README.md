@@ -1,16 +1,5 @@
 # electronics
 
-
-📚 Reference
-Pinouts: Arduino Uno/Nano/Mega, ESP32, ESP8266, Raspberry Pi, common ICs
-Component library: what it is, symbol, pins, typical use
-Sensor guides: DHT22, HC-SR04, MPU6050, with wiring and code
-Schematic symbols dictionary
-Logic gates with truth tables
-Common ICs: 555, 741, LM317, 74HC595, ULN2003
-Communication protocols: I2C, SPI, UART, explained simply
-
-
 🎓 Learning
 Beginner lessons in steps (Arabic + English)
 Quizzes and flashcards
@@ -19,12 +8,9 @@ Glossary of terms
 Progress tracking and badges
 
 🛠 Tools
-Resistor scanner with the camera, using AI to read the color bands
-Component identifier from a photo
 Bluetooth/BLE terminal to talk to an ESP32 or HC-05
-Serial monitor over USB OTG (Android)
-WiFi controller: buttons and sliders that send commands to an ESP32
 MQTT dashboard
+WiFi controller: buttons and sliders that send commands to an ESP32
 Oscilloscope/plotter from serial data
 Arduino code snippets you can copy
 
@@ -37,14 +23,3 @@ Datasheet summarizer
 My components: track your parts stock
 Project notes, BOM (bill of materials) and cost calculator
 Shopping list with links to stores
-👥 Community and business
-Share projects
-Q&A forum
-Hire an engineer or freelance requests
-Store integration to buy the parts for a project
-⚙️ General
-Arabic/English + RTL
-Dark mode
-Offline mode, important for the calculators and reference pages
-Favorites and search
-Push notifications for new lessons and projects

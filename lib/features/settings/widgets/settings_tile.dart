@@ -1,10 +1,9 @@
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
-import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
+import 'settings_icon.dart';
 
-/// A tappable settings row: tinted leading icon, title/subtitle, trailing icon.
+/// An iOS settings row: tinted icon, title, optional subtitle, trailing icon.
 class SettingsTile extends StatelessWidget {
   const SettingsTile({
     super.key,
@@ -24,37 +23,21 @@ class SettingsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return ListTile(
+    return CupertinoListTile(
       onTap: onTap,
-      contentPadding: EdgeInsets.symmetric(
-        horizontal: AppSizes.lg.w,
-        vertical: AppSizes.xs.h,
-      ),
-      leading: Container(
-        padding: EdgeInsets.all(AppSizes.sm.r),
-        decoration: BoxDecoration(
-          color: colors.primaryContainer,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMd.r),
-        ),
-        child: Icon(icon, fill: 1, color: colors.onPrimaryContainer),
-      ),
-      title: Text(
-        title,
-        style: context.textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+      leading: SettingsIcon(icon: icon),
+      title: Text(title, style: context.textTheme.bodyLarge),
       subtitle: subtitle == null
           ? null
           : Text(
               subtitle!,
-              style: context.textTheme.bodySmall?.copyWith(
+              style: context.textTheme.bodySmall.copyWith(
                 color: colors.onSurfaceVariant,
               ),
             ),
       trailing: trailingIcon == null
-          ? null
-          : Icon(trailingIcon, size: AppSizes.iconSm.r, color: colors.outline),
+          ? const CupertinoListTileChevron()
+          : Icon(trailingIcon, size: 18, color: colors.outline),
     );
   }
 }
