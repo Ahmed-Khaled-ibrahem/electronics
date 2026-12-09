@@ -584,4 +584,233 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get bleTerminal => 'BLE Terminal';
+
+  @override
+  String get classicTerminal => 'Bluetooth Classic';
+
+  @override
+  String get terminalMessageHint => 'Message';
+
+  @override
+  String get terminalNotConnected => 'Not connected';
+
+  @override
+  String get terminalSend => 'Send';
+
+  @override
+  String get terminalEmptyTitle => 'No messages yet';
+
+  @override
+  String get terminalEmptyHint =>
+      'Type a command below. Whatever the device sends shows up here.';
+
+  @override
+  String get terminalOptions => 'Options';
+
+  @override
+  String get statusConnecting => 'Connecting…';
+
+  @override
+  String get statusConnected => 'Connected';
+
+  @override
+  String get statusDisconnected => 'Disconnected';
+
+  @override
+  String get statusFailed => 'Connection failed';
+
+  @override
+  String get lineEndingNone => 'No line ending';
+
+  @override
+  String get displayText => 'Show as text';
+
+  @override
+  String get displayHex => 'Show as hex';
+
+  @override
+  String get showTimestamps => 'Timestamps';
+
+  @override
+  String get clearLog => 'Clear messages';
+
+  @override
+  String get setupGuide => 'Setup guide';
+
+  @override
+  String get howToConnect => 'How to connect';
+
+  @override
+  String get reconnect => 'Reconnect';
+
+  @override
+  String get disconnect => 'Disconnect';
+
+  @override
+  String sendFailed(String error) {
+    return 'Couldn\'t send: $error';
+  }
+
+  @override
+  String connectFailed(String error) {
+    return 'Couldn\'t connect: $error';
+  }
+
+  @override
+  String connectedTo(String name) {
+    return 'Connected to $name';
+  }
+
+  @override
+  String disconnectedFrom(String name) {
+    return 'Disconnected from $name';
+  }
+
+  @override
+  String get connectionLost => 'Connection lost';
+
+  @override
+  String get scan => 'Scan';
+
+  @override
+  String get stopScan => 'Stop';
+
+  @override
+  String get scanning => 'Scanning…';
+
+  @override
+  String get nearbyDevices => 'Nearby devices';
+
+  @override
+  String get noDevicesFound => 'No devices found';
+
+  @override
+  String get noDevicesHint =>
+      'Make sure your board is powered and advertising, then scan again.';
+
+  @override
+  String get unnamedDevice => 'Unnamed device';
+
+  @override
+  String get showUnnamed => 'Show unnamed devices';
+
+  @override
+  String get hideUnnamed => 'Hide unnamed devices';
+
+  @override
+  String get uartBadge => 'UART';
+
+  @override
+  String get bluetoothOff => 'Bluetooth is off';
+
+  @override
+  String get bluetoothOffHint =>
+      'Turn on Bluetooth to find and connect to devices.';
+
+  @override
+  String get bluetoothOffHintIos =>
+      'Turn on Bluetooth in Control Center or Settings.';
+
+  @override
+  String get turnOn => 'Turn on';
+
+  @override
+  String get bluetoothDenied => 'Bluetooth access needed';
+
+  @override
+  String get bluetoothDeniedHint =>
+      'Allow this app to use Bluetooth (Nearby devices) to scan and connect.';
+
+  @override
+  String get allowAccess => 'Allow access';
+
+  @override
+  String get openSettings => 'Open Settings';
+
+  @override
+  String get bluetoothUnsupported => 'Bluetooth isn\'t available';
+
+  @override
+  String get bluetoothUnsupportedHint =>
+      'This device has no Bluetooth adapter this feature can use.';
+
+  @override
+  String get bleStep1 =>
+      'Upload the BLE UART sketch from the setup guide to your ESP32.';
+
+  @override
+  String get bleStep2 =>
+      'Tap Scan and pick your board. UART devices are marked and listed first.';
+
+  @override
+  String get bleStep3 =>
+      'Type a command and send it. Replies show up like a chat.';
+
+  @override
+  String get dataChannel => 'Data channel';
+
+  @override
+  String get chooseChannel => 'Choose data channel';
+
+  @override
+  String get chooseChannelHint =>
+      'Pick the characteristic to receive from (notify) and the one to send to (write).';
+
+  @override
+  String get receiveChannel => 'Receive';
+
+  @override
+  String get sendChannel => 'Send';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get noUartFound =>
+      'No serial characteristic found. Choose one from Options → Data channel.';
+
+  @override
+  String channelInfo(String profile, int mtu) {
+    return '$profile · MTU $mtu';
+  }
+
+  @override
+  String get customChannel => 'Custom channel';
+
+  @override
+  String get pairedDevices => 'Paired devices';
+
+  @override
+  String get noPairedDevices => 'No paired devices';
+
+  @override
+  String get noPairedDevicesHint =>
+      'Pair your HC-05 / HC-06 in Android\'s Bluetooth settings first (PIN 1234 or 0000).';
+
+  @override
+  String get pairNewDevice => 'Pair new device';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get classicStep1 =>
+      'Wire the module and power it. Its LED blinks fast while waiting.';
+
+  @override
+  String get classicStep2 =>
+      'Pair it in Android\'s Bluetooth settings with PIN 1234 or 0000.';
+
+  @override
+  String get classicStep3 => 'Pick it from the list below and start chatting.';
+
+  @override
+  String get androidOnly => 'Available on Android only';
+
+  @override
+  String get androidOnlyHint =>
+      'iPhone doesn\'t support Bluetooth Classic serial (SPP). Use the BLE Terminal with an ESP32 or an HM-10 module instead.';
 }

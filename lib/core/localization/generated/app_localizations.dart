@@ -1183,6 +1183,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear search'**
   String get clearSearch;
+
+  /// No description provided for @bleTerminal.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE Terminal'**
+  String get bleTerminal;
+
+  /// No description provided for @classicTerminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth Classic'**
+  String get classicTerminal;
+
+  /// No description provided for @terminalMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get terminalMessageHint;
+
+  /// No description provided for @terminalNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get terminalNotConnected;
+
+  /// No description provided for @terminalSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get terminalSend;
+
+  /// No description provided for @terminalEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get terminalEmptyTitle;
+
+  /// No description provided for @terminalEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a command below. Whatever the device sends shows up here.'**
+  String get terminalEmptyHint;
+
+  /// No description provided for @terminalOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get terminalOptions;
+
+  /// No description provided for @statusConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get statusConnecting;
+
+  /// No description provided for @statusConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get statusConnected;
+
+  /// No description provided for @statusDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get statusDisconnected;
+
+  /// No description provided for @statusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed'**
+  String get statusFailed;
+
+  /// No description provided for @lineEndingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No line ending'**
+  String get lineEndingNone;
+
+  /// No description provided for @displayText.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as text'**
+  String get displayText;
+
+  /// No description provided for @displayHex.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as hex'**
+  String get displayHex;
+
+  /// No description provided for @showTimestamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Timestamps'**
+  String get showTimestamps;
+
+  /// No description provided for @clearLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear messages'**
+  String get clearLog;
+
+  /// No description provided for @setupGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup guide'**
+  String get setupGuide;
+
+  /// No description provided for @howToConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'How to connect'**
+  String get howToConnect;
+
+  /// No description provided for @reconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get reconnect;
+
+  /// No description provided for @disconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get disconnect;
+
+  /// No description provided for @sendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send: {error}'**
+  String sendFailed(String error);
+
+  /// No description provided for @connectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect: {error}'**
+  String connectFailed(String error);
+
+  /// No description provided for @connectedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {name}'**
+  String connectedTo(String name);
+
+  /// No description provided for @disconnectedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected from {name}'**
+  String disconnectedFrom(String name);
+
+  /// No description provided for @connectionLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost'**
+  String get connectionLost;
+
+  /// No description provided for @scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scan;
+
+  /// No description provided for @stopScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopScan;
+
+  /// No description provided for @scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning…'**
+  String get scanning;
+
+  /// No description provided for @nearbyDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby devices'**
+  String get nearbyDevices;
+
+  /// No description provided for @noDevicesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices found'**
+  String get noDevicesFound;
+
+  /// No description provided for @noDevicesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure your board is powered and advertising, then scan again.'**
+  String get noDevicesHint;
+
+  /// No description provided for @unnamedDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed device'**
+  String get unnamedDevice;
+
+  /// No description provided for @showUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show unnamed devices'**
+  String get showUnnamed;
+
+  /// No description provided for @hideUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide unnamed devices'**
+  String get hideUnnamed;
+
+  /// No description provided for @uartBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'UART'**
+  String get uartBadge;
+
+  /// No description provided for @bluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is off'**
+  String get bluetoothOff;
+
+  /// No description provided for @bluetoothOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Bluetooth to find and connect to devices.'**
+  String get bluetoothOffHint;
+
+  /// No description provided for @bluetoothOffHintIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Bluetooth in Control Center or Settings.'**
+  String get bluetoothOffHintIos;
+
+  /// No description provided for @turnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get turnOn;
+
+  /// No description provided for @bluetoothDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth access needed'**
+  String get bluetoothDenied;
+
+  /// No description provided for @bluetoothDeniedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow this app to use Bluetooth (Nearby devices) to scan and connect.'**
+  String get bluetoothDeniedHint;
+
+  /// No description provided for @allowAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access'**
+  String get allowAccess;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get openSettings;
+
+  /// No description provided for @bluetoothUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth isn\'t available'**
+  String get bluetoothUnsupported;
+
+  /// No description provided for @bluetoothUnsupportedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no Bluetooth adapter this feature can use.'**
+  String get bluetoothUnsupportedHint;
+
+  /// No description provided for @bleStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the BLE UART sketch from the setup guide to your ESP32.'**
+  String get bleStep1;
+
+  /// No description provided for @bleStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Scan and pick your board. UART devices are marked and listed first.'**
+  String get bleStep2;
+
+  /// No description provided for @bleStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a command and send it. Replies show up like a chat.'**
+  String get bleStep3;
+
+  /// No description provided for @dataChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Data channel'**
+  String get dataChannel;
+
+  /// No description provided for @chooseChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose data channel'**
+  String get chooseChannel;
+
+  /// No description provided for @chooseChannelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the characteristic to receive from (notify) and the one to send to (write).'**
+  String get chooseChannelHint;
+
+  /// No description provided for @receiveChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get receiveChannel;
+
+  /// No description provided for @sendChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendChannel;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @noUartFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No serial characteristic found. Choose one from Options → Data channel.'**
+  String get noUartFound;
+
+  /// No description provided for @channelInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{profile} · MTU {mtu}'**
+  String channelInfo(String profile, int mtu);
+
+  /// No description provided for @customChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom channel'**
+  String get customChannel;
+
+  /// No description provided for @pairedDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired devices'**
+  String get pairedDevices;
+
+  /// No description provided for @noPairedDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No paired devices'**
+  String get noPairedDevices;
+
+  /// No description provided for @noPairedDevicesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair your HC-05 / HC-06 in Android\'s Bluetooth settings first (PIN 1234 or 0000).'**
+  String get noPairedDevicesHint;
+
+  /// No description provided for @pairNewDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair new device'**
+  String get pairNewDevice;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @classicStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Wire the module and power it. Its LED blinks fast while waiting.'**
+  String get classicStep1;
+
+  /// No description provided for @classicStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair it in Android\'s Bluetooth settings with PIN 1234 or 0000.'**
+  String get classicStep2;
+
+  /// No description provided for @classicStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick it from the list below and start chatting.'**
+  String get classicStep3;
+
+  /// No description provided for @androidOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available on Android only'**
+  String get androidOnly;
+
+  /// No description provided for @androidOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone doesn\'t support Bluetooth Classic serial (SPP). Use the BLE Terminal with an ESP32 or an HM-10 module instead.'**
+  String get androidOnlyHint;
 }
 
 class _AppLocalizationsDelegate

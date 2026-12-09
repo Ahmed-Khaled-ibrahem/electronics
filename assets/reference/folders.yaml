@@ -57,3 +57,11 @@
   description:
     en: I2C, SPI and UART explained simply
     ar: شرح مبسّط لـ I2C وSPI وUART
+
+- id: bluetooth
+  icon: bluetooth
+  order: 8
+  title: {en: Bluetooth, ar: بلوتوث}
+  description:
+    en: Set up ESP32 BLE and HC-05 / HC-06 for the terminals
+    ar: تجهيز ESP32 عبر BLE ووحدات HC-05 / HC-06 للطرفيات

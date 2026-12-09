@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import 'equal_height_row.dart';
+
 /// A grid sliver whose rows size to their content: every card in a row gets
 /// the height of the tallest one, so there is never a bottom overflow
 /// whatever the font, language, text scale or screen size.
@@ -39,20 +41,14 @@ class SliverAutoGrid extends StatelessWidget {
           itemCount: rows,
           itemBuilder: (context, row) => Padding(
             padding: EdgeInsets.only(bottom: row < rows - 1 ? spacing : 0),
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var c = 0; c < columns; c++) ...[
-                    if (c > 0) SizedBox(width: spacing),
-                    Expanded(
-                      child: row * columns + c < itemCount
-                          ? itemBuilder(context, row * columns + c)
-                          : const SizedBox.shrink(),
-                    ),
-                  ],
-                ],
-              ),
+            child: EqualHeightRow(
+              spacing: spacing,
+              children: [
+                for (var c = 0; c < columns; c++)
+                  row * columns + c < itemCount
+                      ? itemBuilder(context, row * columns + c)
+                      : const SizedBox.shrink(),
+              ],
             ),
           ),
         );

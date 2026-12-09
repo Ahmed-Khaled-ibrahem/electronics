@@ -236,5 +236,111 @@
   "truthTable": "Truth table",
   "invalidBlock": "This part of the page could not be shown",
   "notFound": "Not found",
-  "clearSearch": "Clear search"
+  "clearSearch": "Clear search",
+  "bleTerminal": "BLE Terminal",
+  "classicTerminal": "Bluetooth Classic",
+  "terminalMessageHint": "Message",
+  "terminalNotConnected": "Not connected",
+  "terminalSend": "Send",
+  "terminalEmptyTitle": "No messages yet",
+  "terminalEmptyHint": "Type a command below. Whatever the device sends shows up here.",
+  "terminalOptions": "Options",
+  "statusConnecting": "Connecting…",
+  "statusConnected": "Connected",
+  "statusDisconnected": "Disconnected",
+  "statusFailed": "Connection failed",
+  "lineEndingNone": "No line ending",
+  "displayText": "Show as text",
+  "displayHex": "Show as hex",
+  "showTimestamps": "Timestamps",
+  "clearLog": "Clear messages",
+  "setupGuide": "Setup guide",
+  "howToConnect": "How to connect",
+  "reconnect": "Reconnect",
+  "disconnect": "Disconnect",
+  "sendFailed": "Couldn't send: {error}",
+  "@sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "connectFailed": "Couldn't connect: {error}",
+  "@connectFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedTo": "Connected to {name}",
+  "@connectedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "disconnectedFrom": "Disconnected from {name}",
+  "@disconnectedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionLost": "Connection lost",
+  "scan": "Scan",
+  "stopScan": "Stop",
+  "scanning": "Scanning…",
+  "nearbyDevices": "Nearby devices",
+  "noDevicesFound": "No devices found",
+  "noDevicesHint": "Make sure your board is powered and advertising, then scan again.",
+  "unnamedDevice": "Unnamed device",
+  "showUnnamed": "Show unnamed devices",
+  "hideUnnamed": "Hide unnamed devices",
+  "uartBadge": "UART",
+  "bluetoothOff": "Bluetooth is off",
+  "bluetoothOffHint": "Turn on Bluetooth to find and connect to devices.",
+  "bluetoothOffHintIos": "Turn on Bluetooth in Control Center or Settings.",
+  "turnOn": "Turn on",
+  "bluetoothDenied": "Bluetooth access needed",
+  "bluetoothDeniedHint": "Allow this app to use Bluetooth (Nearby devices) to scan and connect.",
+  "allowAccess": "Allow access",
+  "openSettings": "Open Settings",
+  "bluetoothUnsupported": "Bluetooth isn't available",
+  "bluetoothUnsupportedHint": "This device has no Bluetooth adapter this feature can use.",
+  "bleStep1": "Upload the BLE UART sketch from the setup guide to your ESP32.",
+  "bleStep2": "Tap Scan and pick your board. UART devices are marked and listed first.",
+  "bleStep3": "Type a command and send it. Replies show up like a chat.",
+  "dataChannel": "Data channel",
+  "chooseChannel": "Choose data channel",
+  "chooseChannelHint": "Pick the characteristic to receive from (notify) and the one to send to (write).",
+  "receiveChannel": "Receive",
+  "sendChannel": "Send",
+  "done": "Done",
+  "noUartFound": "No serial characteristic found. Choose one from Options → Data channel.",
+  "channelInfo": "{profile} · MTU {mtu}",
+  "@channelInfo": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      },
+      "mtu": {
+        "type": "int"
+      }
+    }
+  },
+  "customChannel": "Custom channel",
+  "pairedDevices": "Paired devices",
+  "noPairedDevices": "No paired devices",
+  "noPairedDevicesHint": "Pair your HC-05 / HC-06 in Android's Bluetooth settings first (PIN 1234 or 0000).",
+  "pairNewDevice": "Pair new device",
+  "refresh": "Refresh",
+  "classicStep1": "Wire the module and power it. Its LED blinks fast while waiting.",
+  "classicStep2": "Pair it in Android's Bluetooth settings with PIN 1234 or 0000.",
+  "classicStep3": "Pick it from the list below and start chatting.",
+  "androidOnly": "Available on Android only",
+  "androidOnlyHint": "iPhone doesn't support Bluetooth Classic serial (SPP). Use the BLE Terminal with an ESP32 or an HM-10 module instead."
 }

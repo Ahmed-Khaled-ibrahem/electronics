@@ -11,6 +11,7 @@ Progress tracking and badges
 Bluetooth/BLE terminal to talk to an ESP32 or HC-05
 MQTT dashboard
 WiFi controller: buttons and sliders that send commands to an ESP32
+
 Oscilloscope/plotter from serial data
 Arduino code snippets you can copy
 

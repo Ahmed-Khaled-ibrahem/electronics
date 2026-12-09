@@ -4,6 +4,10 @@
 	<dict>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
+		<key>NSBluetoothAlwaysUsageDescription</key>
+		<string>Bluetooth is used to find and talk to your boards (ESP32, BLE modules) in the BLE Terminal.</string>
+		<key>NSBluetoothPeripheralUsageDescription</key>
+		<string>Bluetooth is used to find and talk to your boards (ESP32, BLE modules) in the BLE Terminal.</string>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>

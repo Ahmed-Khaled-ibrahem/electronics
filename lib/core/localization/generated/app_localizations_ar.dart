@@ -588,4 +588,230 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clearSearch => 'مسح البحث';
+
+  @override
+  String get bleTerminal => 'طرفية BLE';
+
+  @override
+  String get classicTerminal => 'بلوتوث كلاسيك';
+
+  @override
+  String get terminalMessageHint => 'رسالة';
+
+  @override
+  String get terminalNotConnected => 'غير متصل';
+
+  @override
+  String get terminalSend => 'إرسال';
+
+  @override
+  String get terminalEmptyTitle => 'لا توجد رسائل بعد';
+
+  @override
+  String get terminalEmptyHint =>
+      'اكتب أمرًا بالأسفل. كل ما يرسله الجهاز يظهر هنا.';
+
+  @override
+  String get terminalOptions => 'خيارات';
+
+  @override
+  String get statusConnecting => 'جارٍ الاتصال…';
+
+  @override
+  String get statusConnected => 'متصل';
+
+  @override
+  String get statusDisconnected => 'غير متصل';
+
+  @override
+  String get statusFailed => 'فشل الاتصال';
+
+  @override
+  String get lineEndingNone => 'بدون نهاية سطر';
+
+  @override
+  String get displayText => 'عرض كنص';
+
+  @override
+  String get displayHex => 'عرض بالست عشري';
+
+  @override
+  String get showTimestamps => 'التوقيت';
+
+  @override
+  String get clearLog => 'مسح الرسائل';
+
+  @override
+  String get setupGuide => 'دليل التجهيز';
+
+  @override
+  String get howToConnect => 'طريقة الاتصال';
+
+  @override
+  String get reconnect => 'إعادة الاتصال';
+
+  @override
+  String get disconnect => 'قطع الاتصال';
+
+  @override
+  String sendFailed(String error) {
+    return 'تعذّر الإرسال: $error';
+  }
+
+  @override
+  String connectFailed(String error) {
+    return 'تعذّر الاتصال: $error';
+  }
+
+  @override
+  String connectedTo(String name) {
+    return 'متصل بـ $name';
+  }
+
+  @override
+  String disconnectedFrom(String name) {
+    return 'انقطع الاتصال بـ $name';
+  }
+
+  @override
+  String get connectionLost => 'انقطع الاتصال';
+
+  @override
+  String get scan => 'بحث';
+
+  @override
+  String get stopScan => 'إيقاف';
+
+  @override
+  String get scanning => 'جارٍ البحث…';
+
+  @override
+  String get nearbyDevices => 'الأجهزة القريبة';
+
+  @override
+  String get noDevicesFound => 'لم يُعثر على أجهزة';
+
+  @override
+  String get noDevicesHint =>
+      'تأكد أن اللوحة تعمل وتبث إعلانها، ثم ابحث مجددًا.';
+
+  @override
+  String get unnamedDevice => 'جهاز بلا اسم';
+
+  @override
+  String get showUnnamed => 'إظهار الأجهزة بلا اسم';
+
+  @override
+  String get hideUnnamed => 'إخفاء الأجهزة بلا اسم';
+
+  @override
+  String get uartBadge => 'UART';
+
+  @override
+  String get bluetoothOff => 'البلوتوث مغلق';
+
+  @override
+  String get bluetoothOffHint =>
+      'شغّل البلوتوث للعثور على الأجهزة والاتصال بها.';
+
+  @override
+  String get bluetoothOffHintIos =>
+      'شغّل البلوتوث من مركز التحكم أو الإعدادات.';
+
+  @override
+  String get turnOn => 'تشغيل';
+
+  @override
+  String get bluetoothDenied => 'يلزم إذن البلوتوث';
+
+  @override
+  String get bluetoothDeniedHint =>
+      'اسمح للتطبيق باستخدام البلوتوث (الأجهزة القريبة) للبحث والاتصال.';
+
+  @override
+  String get allowAccess => 'السماح';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String get bluetoothUnsupported => 'البلوتوث غير متاح';
+
+  @override
+  String get bluetoothUnsupportedHint =>
+      'لا يحتوي هذا الجهاز على محوّل بلوتوث تستطيع هذه الميزة استخدامه.';
+
+  @override
+  String get bleStep1 => 'ارفع كود BLE UART من دليل التجهيز إلى ESP32.';
+
+  @override
+  String get bleStep2 => 'اضغط بحث واختر لوحتك. أجهزة UART مميزة وتظهر أولًا.';
+
+  @override
+  String get bleStep3 => 'اكتب أمرًا وأرسله. تظهر الردود كمحادثة.';
+
+  @override
+  String get dataChannel => 'قناة البيانات';
+
+  @override
+  String get chooseChannel => 'اختيار قناة البيانات';
+
+  @override
+  String get chooseChannelHint =>
+      'اختر الخاصية التي تستقبل منها (notify) والتي ترسل إليها (write).';
+
+  @override
+  String get receiveChannel => 'استقبال';
+
+  @override
+  String get sendChannel => 'إرسال';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get noUartFound =>
+      'لم يُعثر على خاصية تسلسلية. اختر واحدة من الخيارات ← قناة البيانات.';
+
+  @override
+  String channelInfo(String profile, int mtu) {
+    return '$profile · MTU $mtu';
+  }
+
+  @override
+  String get customChannel => 'قناة مخصّصة';
+
+  @override
+  String get pairedDevices => 'الأجهزة المقترنة';
+
+  @override
+  String get noPairedDevices => 'لا توجد أجهزة مقترنة';
+
+  @override
+  String get noPairedDevicesHint =>
+      'اقترن بـ HC-05 / HC-06 أولًا من إعدادات البلوتوث في أندرويد (الرمز 1234 أو 0000).';
+
+  @override
+  String get pairNewDevice => 'إقران جهاز جديد';
+
+  @override
+  String get refresh => 'تحديث';
+
+  @override
+  String get classicStep1 =>
+      'وصّل الوحدة وشغّلها. يومض الليد بسرعة أثناء الانتظار.';
+
+  @override
+  String get classicStep2 =>
+      'اقترن بها من إعدادات البلوتوث في أندرويد بالرمز 1234 أو 0000.';
+
+  @override
+  String get classicStep3 => 'اخترها من القائمة بالأسفل وابدأ المحادثة.';
+
+  @override
+  String get androidOnly => 'متاح على أندرويد فقط';
+
+  @override
+  String get androidOnlyHint =>
+      'لا يدعم الآيفون البلوتوث الكلاسيكي التسلسلي (SPP). استخدم طرفية BLE مع ESP32 أو وحدة HM-10 بدلًا منه.';
 }

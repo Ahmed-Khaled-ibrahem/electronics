@@ -20,6 +20,7 @@ abstract final class PrefsKeys {
   static const String themeMode = 'theme_mode';
   static const String language = 'language';
   static const String referenceFavorites = 'reference_favorites';
+  static const String terminalSettings = 'terminal_settings';
 }
 
 /// Hero tags shared between screens.

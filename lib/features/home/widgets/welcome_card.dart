@@ -57,16 +57,23 @@ class WelcomeCard extends StatelessWidget {
           PositionedDirectional(
             end: artSize * 0.18,
             bottom: AppSizes.md.r,
-            child: _ChipShadow(width: artSize * 0.6, color: colors.shadow)
-                .animate(onPlay: (c) => c.repeat(reverse: true))
-                .scaleX(
-                  begin: 0.8,
+            // The shadow's strength is animated through its own color, not
+            // with `.fade()`: an Opacity layer over a blurred BoxShadow trips
+            // an Impeller validation error on every frame.
+            child: Animate(onPlay: (c) => c.repeat(reverse: true))
+                .custom(
+                  begin: 0.6,
                   end: 1,
                   duration: floatDuration,
                   curve: Curves.easeInOutSine,
+                  builder: (_, strength, _) => _ChipShadow(
+                    width: artSize * 0.6,
+                    color: colors.shadow,
+                    strength: strength,
+                  ),
                 )
-                .fade(
-                  begin: 0.6,
+                .scaleX(
+                  begin: 0.8,
                   end: 1,
                   duration: floatDuration,
                   curve: Curves.easeInOutSine,
@@ -155,10 +162,17 @@ class WelcomeCard extends StatelessWidget {
 
 /// Blurred ellipse used as a ground shadow.
 class _ChipShadow extends StatelessWidget {
-  const _ChipShadow({required this.width, required this.color});
+  const _ChipShadow({
+    required this.width,
+    required this.color,
+    this.strength = 1,
+  });
 
   final double width;
   final Color color;
+
+  /// 0..1 multiplier on the shadow's alpha.
+  final double strength;
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +186,7 @@ class _ChipShadow extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: color.withValues(alpha: 0.25),
+              color: color.withValues(alpha: 0.25 * strength),
               blurRadius: width * 0.12,
               spreadRadius: width * 0.02,
             ),

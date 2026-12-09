@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../../features/ble_terminal/ble_session_screen.dart';
+import '../../features/ble_terminal/ble_terminal_screen.dart';
 import '../../features/calculators/calculators_screen.dart';
+import '../../features/classic_terminal/classic_session_screen.dart';
+import '../../features/classic_terminal/classic_terminal_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/reference/folder_screen.dart';
 import '../../features/reference/item_screen.dart';
@@ -57,6 +61,44 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 pageBuilder: (context, state) => iosPage(
                   state,
                   ItemScreen(itemId: state.pathParameters['itemId']!),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: AppRoutes.blePath,
+            name: AppRoutes.ble,
+            pageBuilder: (context, state) =>
+                iosPage(state, const BleTerminalScreen()),
+            routes: [
+              GoRoute(
+                path: AppRoutes.bleSessionPath,
+                name: AppRoutes.bleSession,
+                pageBuilder: (context, state) => iosPage(
+                  state,
+                  BleSessionScreen(
+                    deviceId: state.pathParameters['deviceId']!,
+                    name: state.uri.queryParameters['name'],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: AppRoutes.classicPath,
+            name: AppRoutes.classic,
+            pageBuilder: (context, state) =>
+                iosPage(state, const ClassicTerminalScreen()),
+            routes: [
+              GoRoute(
+                path: AppRoutes.classicSessionPath,
+                name: AppRoutes.classicSession,
+                pageBuilder: (context, state) => iosPage(
+                  state,
+                  ClassicSessionScreen(
+                    address: state.pathParameters['address']!,
+                    name: state.uri.queryParameters['name'],
+                  ),
                 ),
               ),
             ],
