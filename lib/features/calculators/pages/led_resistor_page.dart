@@ -134,24 +134,21 @@ class _LedResistorPageState extends State<LedResistorPage> {
                 onChanged: () => setState(() {}),
               ),
               const SizedBox(height: 12),
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: ValueField(
-                      controller: _vf,
-                      unit: 'V',
-                      label: l10n.forwardVoltage,
-                      onChanged: () => setState(() => _color = null),
-                    ),
+                  ValueField(
+                    controller: _vf,
+                    unit: 'V',
+                    label: l10n.forwardVoltage,
+                    onChanged: () => setState(() => _color = null),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ValueField(
-                      controller: _if,
-                      unit: 'A',
-                      label: l10n.ledCurrent,
-                      onChanged: () => setState(() {}),
-                    ),
+                  const SizedBox(height: 12),
+                  ValueField(
+                    controller: _if,
+                    unit: 'A',
+                    label: l10n.ledCurrent,
+                    onChanged: () => setState(() {}),
                   ),
                 ],
               ),

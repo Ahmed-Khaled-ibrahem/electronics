@@ -95,24 +95,21 @@ class _OpAmpPageState extends State<OpAmpPage>
         CalcSection(
           child: Column(
             children: [
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: ValueField(
-                      controller: _rin,
-                      unit: 'Ω',
-                      label: 'Rin',
-                      onChanged: update,
-                    ),
+                  ValueField(
+                    controller: _rin,
+                    unit: 'Ω',
+                    label: 'Rin',
+                    onChanged: update,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ValueField(
-                      controller: _rf,
-                      unit: 'Ω',
-                      label: 'Rf',
-                      onChanged: update,
-                    ),
+                  const SizedBox(height: 12),
+                  ValueField(
+                    controller: _rf,
+                    unit: 'Ω',
+                    label: 'Rf',
+                    onChanged: update,
                   ),
                 ],
               ),

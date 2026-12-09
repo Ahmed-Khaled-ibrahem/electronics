@@ -127,24 +127,21 @@ class _WireGaugePageState extends State<WireGaugePage> {
                 onChanged: update,
               ),
               const SizedBox(height: 12),
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: ValueField(
-                      controller: _current,
-                      unit: 'A',
-                      label: l10n.current,
-                      onChanged: update,
-                    ),
+                  ValueField(
+                    controller: _current,
+                    unit: 'A',
+                    label: l10n.current,
+                    onChanged: update,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ValueField(
-                      controller: _supply,
-                      unit: 'V',
-                      label: l10n.supplyVoltage,
-                      onChanged: update,
-                    ),
+                  const SizedBox(height: 12),
+                  ValueField(
+                    controller: _supply,
+                    unit: 'V',
+                    label: l10n.supplyVoltage,
+                    onChanged: update,
                   ),
                 ],
               ),

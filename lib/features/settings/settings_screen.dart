@@ -8,6 +8,7 @@ import 'widgets/about_links.dart';
 import 'widgets/developer_signature.dart';
 import 'widgets/language_selector.dart';
 import 'widgets/settings_header.dart';
+import '../../core/widgets/app_sliver_nav_bar.dart';
 import 'widgets/theme_selector.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -21,10 +22,7 @@ class SettingsScreen extends StatelessWidget {
     return CupertinoPageScaffold(
       child: CustomScrollView(
         slivers: [
-          CupertinoSliverNavigationBar(
-            largeTitle: Text(l10n.settings),
-            border: null,
-          ),
+          AppSliverNavBar(title: l10n.settings),
           SliverToBoxAdapter(
             child: Align(
               alignment: Alignment.topCenter,

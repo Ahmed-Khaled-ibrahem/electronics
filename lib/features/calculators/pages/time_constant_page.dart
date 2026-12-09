@@ -102,32 +102,29 @@ class _TimeConstantPageState extends State<TimeConstantPage>
           ),
         ),
         CalcSection(
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: ValueField(
-                  controller: _r,
-                  unit: 'Ω',
-                  label: l10n.resistance,
-                  onChanged: _changed,
-                ),
+              ValueField(
+                controller: _r,
+                unit: 'Ω',
+                label: l10n.resistance,
+                onChanged: _changed,
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _mode == _Mode.rc
-                    ? ValueField(
-                        controller: _c,
-                        unit: 'F',
-                        label: l10n.capacitance,
-                        onChanged: _changed,
-                      )
-                    : ValueField(
-                        controller: _l,
-                        unit: 'H',
-                        label: l10n.inductance,
-                        onChanged: _changed,
-                      ),
-              ),
+              const SizedBox(height: 12),
+              _mode == _Mode.rc
+                  ? ValueField(
+                      controller: _c,
+                      unit: 'F',
+                      label: l10n.capacitance,
+                      onChanged: _changed,
+                    )
+                  : ValueField(
+                      controller: _l,
+                      unit: 'H',
+                      label: l10n.inductance,
+                      onChanged: _changed,
+                    ),
             ],
           ),
         ),

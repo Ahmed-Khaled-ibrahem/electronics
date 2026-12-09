@@ -31,55 +31,67 @@ class FolderCard extends StatelessWidget {
       child: AppCard(
         child: Padding(
           padding: EdgeInsets.all(AppSizes.md.r),
+          // spaceBetween (not a Spacer) pins the count to the bottom when the
+          // grid stretches the card, and still measures at unbounded height.
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: EdgeInsets.all(AppSizes.sm.r),
-                    decoration: BoxDecoration(
-                      color: colors.primaryContainer,
-                      borderRadius: BorderRadius.circular(AppSizes.radiusMd.r),
-                    ),
-                    child: Icon(
-                      refIcon(folder.icon),
-                      fill: 1,
-                      size: AppSizes.iconMd.r,
-                      color: colors.onPrimaryContainer,
-                    ),
+                  Row(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(AppSizes.sm.r),
+                        decoration: BoxDecoration(
+                          color: colors.primaryContainer,
+                          borderRadius: BorderRadius.circular(
+                            AppSizes.radiusMd.r,
+                          ),
+                        ),
+                        child: Icon(
+                          refIcon(folder.icon),
+                          fill: 1,
+                          size: AppSizes.iconMd.r,
+                          color: colors.onPrimaryContainer,
+                        ),
+                      ),
+                      const Spacer(),
+                      Icon(
+                        context.isRtl
+                            ? CupertinoIcons.chevron_left
+                            : CupertinoIcons.chevron_right,
+                        size: 16,
+                        color: colors.outline,
+                      ),
+                    ],
                   ),
-                  const Spacer(),
-                  Icon(
-                    context.isRtl
-                        ? CupertinoIcons.chevron_left
-                        : CupertinoIcons.chevron_right,
-                    size: 16,
-                    color: colors.outline,
+                  AppSizes.md.verticalSpace,
+                  Text(
+                    folder.title.resolve(lang),
+                    style: context.textTheme.titleSmall,
+                  ),
+                  AppSizes.xxs.verticalSpace,
+                  Text(
+                    folder.description.resolve(lang),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.bodySmall.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),
-              AppSizes.md.verticalSpace,
-              Text(
-                folder.title.resolve(lang),
-                style: context.textTheme.titleSmall,
-              ),
-              AppSizes.xxs.verticalSpace,
-              Text(
-                folder.description.resolve(lang),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: context.textTheme.bodySmall.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
-              ),
-              const Spacer(),
-              AppSizes.sm.verticalSpace,
-              Text(
-                context.l10n.itemsCount(count),
-                style: context.textTheme.labelMedium.copyWith(
-                  color: colors.primary,
-                  fontWeight: FontWeight.w600,
+              Padding(
+                padding: EdgeInsetsDirectional.only(top: AppSizes.sm.r),
+                child: Text(
+                  context.l10n.itemsCount(count),
+                  style: context.textTheme.labelMedium.copyWith(
+                    color: colors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],

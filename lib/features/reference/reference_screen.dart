@@ -1,11 +1,12 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../core/animations/app_animations.dart';
 import '../../core/constants/app_sizes.dart';
 import '../../core/extensions/context_extensions.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/widgets/app_sliver_nav_bar.dart';
 import '../../core/widgets/async_value_view.dart';
 import '../../core/widgets/section_header.dart';
 import '../../core/widgets/sliver_auto_grid.dart';
@@ -38,10 +39,7 @@ class ReferenceScreen extends ConsumerWidget {
           builder: (index) => CustomScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             slivers: [
-              CupertinoSliverNavigationBar(
-                largeTitle: Text(context.l10n.reference),
-                border: null,
-              ),
+              AppSliverNavBar(title: context.l10n.reference),
               SliverPadding(
                 padding: EdgeInsets.fromLTRB(
                   padding,

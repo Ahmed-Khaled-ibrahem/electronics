@@ -77,24 +77,21 @@ class _VoltageDividerPageState extends State<VoltageDividerPage> {
                 onChanged: update,
               ),
               const SizedBox(height: 12),
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: ValueField(
-                      controller: _r1,
-                      unit: 'Ω',
-                      label: 'R1',
-                      onChanged: update,
-                    ),
+                  ValueField(
+                    controller: _r1,
+                    unit: 'Ω',
+                    label: 'R1',
+                    onChanged: update,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ValueField(
-                      controller: _r2,
-                      unit: 'Ω',
-                      label: 'R2',
-                      onChanged: update,
-                    ),
+                  const SizedBox(height: 12),
+                  ValueField(
+                    controller: _r2,
+                    unit: 'Ω',
+                    label: 'R2',
+                    onChanged: update,
                   ),
                 ],
               ),

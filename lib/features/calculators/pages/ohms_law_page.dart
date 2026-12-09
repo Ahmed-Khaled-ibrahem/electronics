@@ -135,7 +135,8 @@ class _OhmsLawPageState extends State<OhmsLawPage> {
         LayoutBuilder(
           builder: (context, constraints) {
             final gap = AppSizes.md.w;
-            final width = (constraints.maxWidth - gap) / 2;
+            // One card per row: inputs keep the full width for long numbers.
+            final width = constraints.maxWidth;
             return Wrap(
               spacing: gap,
               runSpacing: gap,

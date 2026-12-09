@@ -14,6 +14,7 @@ import '../../core/widgets/async_value_view.dart';
 import 'classic_bluetooth.dart';
 import 'classic_providers.dart';
 import 'models/classic_overview.dart';
+import '../../core/widgets/app_sliver_nav_bar.dart';
 import 'widgets/paired_devices_section.dart';
 
 /// Bluetooth Classic (SPP) home, Android only: paired HC-05 / HC-06 /
@@ -89,9 +90,8 @@ class _ClassicTerminalScreenState extends ConsumerState<ClassicTerminalScreen> {
     return CupertinoPageScaffold(
       child: CustomScrollView(
         slivers: [
-          CupertinoSliverNavigationBar(
-            largeTitle: Text(l10n.classicTerminal),
-            border: null,
+          AppSliverNavBar(
+            title: l10n.classicTerminal,
             trailing: _supported
                 ? AppIconButton(
                     icon: const Icon(CupertinoIcons.arrow_clockwise),

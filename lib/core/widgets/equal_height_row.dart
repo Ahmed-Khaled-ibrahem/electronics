@@ -9,7 +9,11 @@ import 'package:flutter/rendering.dart';
 /// Unlike `IntrinsicHeight` + `Row`, heights come from a real layout pass
 /// (not intrinsic estimates), so a card can never be shorter than its
 /// content, whatever the font, language or text scale. Children are laid out
-/// twice: once loosely to measure, once at the shared height.
+/// twice: once at unbounded height to measure, once at the shared height.
+///
+/// Because of that first pass, a child must not use vertical flex
+/// (`Spacer`/`Expanded` in a `Column`). To pin content to the bottom of a
+/// stretched card, use `MainAxisAlignment.spaceBetween` instead.
 class EqualHeightRow extends MultiChildRenderObjectWidget {
   const EqualHeightRow({super.key, required super.children, this.spacing = 0});
 
@@ -124,17 +128,30 @@ class RenderEqualHeightRow extends RenderBox
     }
 
     // Pass 2: stretch every child to the tallest, then position.
+    //
+    // The height is a minimum, not a tight value: tight constraints would
+    // make each child a relayout boundary, so a later change inside it (a web
+    // font finishing loading, a text-scale change) would re-lay it out alone
+    // at the stale height and overflow. With loose constraints and
+    // parentUsesSize, such changes re-run this whole layout instead.
     final rtl = _textDirection == TextDirection.rtl;
+    final stretched = BoxConstraints(
+      minWidth: columnWidth,
+      maxWidth: columnWidth,
+      minHeight: height,
+    );
     var x = 0.0;
+    var rowHeight = height;
     child = firstChild;
     while (child != null) {
-      child.layout(BoxConstraints.tightFor(width: columnWidth, height: height));
+      child.layout(stretched, parentUsesSize: true);
+      rowHeight = math.max(rowHeight, child.size.height);
       final parentData = child.parentData! as _ParentData;
       parentData.offset = Offset(rtl ? width - x - columnWidth : x, 0);
       x += columnWidth + _spacing;
       child = childAfter(child);
     }
-    size = constraints.constrain(Size(width, height));
+    size = constraints.constrain(Size(width, rowHeight));
   }
 
   @override

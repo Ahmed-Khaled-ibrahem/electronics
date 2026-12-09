@@ -71,14 +71,17 @@ class BandPalette extends StatelessWidget {
                               : context.colors.outlineVariant,
                           width: c == selected ? 3 : 1,
                         ),
-                        boxShadow: c == selected
-                            ? [
-                                BoxShadow(
-                                  color: c.color.withValues(alpha: 0.7),
-                                  blurRadius: 14,
-                                ),
-                              ]
-                            : const [],
+                        // Same shadow in both states, only its colour fades:
+                        // the overshooting curve would push an animated
+                        // blur radius below zero, which throws.
+                        boxShadow: [
+                          BoxShadow(
+                            color: c.color.withValues(
+                              alpha: c == selected ? 0.7 : 0,
+                            ),
+                            blurRadius: 14,
+                          ),
+                        ],
                       ),
                       child: c == selected
                           ? Icon(

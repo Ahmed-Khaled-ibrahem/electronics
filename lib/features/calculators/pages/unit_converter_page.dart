@@ -225,31 +225,28 @@ class _UnitConverterPageState extends State<UnitConverterPage> {
         ),
         SizedBox(height: AppSizes.lg.h),
         CalcSection(
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: ValueField(
-                  controller: _leftField,
-                  unit: isDbm ? 'W' : '×',
-                  label: isDbm ? l10n.power : l10n.ratio,
-                  onChanged: _fromLeft,
-                ),
+              ValueField(
+                controller: _leftField,
+                unit: isDbm ? 'W' : '×',
+                label: isDbm ? l10n.power : l10n.ratio,
+                onChanged: _fromLeft,
               ),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSizes.sm.w),
+                padding: EdgeInsets.symmetric(vertical: AppSizes.sm.h),
                 child: Icon(
-                  CupertinoIcons.arrow_right_arrow_left,
+                  CupertinoIcons.arrow_up_arrow_down,
                   color: CalcAccent.of(context),
                 ),
               ),
-              Expanded(
-                child: ValueField(
-                  controller: _right,
-                  unit: isDbm ? 'dBm' : 'dB',
-                  label: l10n.decibels,
-                  allowNegative: true,
-                  onChanged: _fromRight,
-                ),
+              ValueField(
+                controller: _right,
+                unit: isDbm ? 'dBm' : 'dB',
+                label: l10n.decibels,
+                allowNegative: true,
+                onChanged: _fromRight,
               ),
             ],
           ),

@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Make it electronic ⚡'**
+  /// **'Make it electronic'**
   String get welcomeSubtitle;
 
   /// No description provided for @featuresTitle.

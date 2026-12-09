@@ -1,13 +1,20 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
-import '../../../core/constants/app_constants.dart';
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
-import '../../../core/widgets/electronic_part_art.dart';
+import 'welcome_logo.dart';
 
+/// Greeting card with the logo breaking out of its top edge.
+///
+/// One [Stack], one positioned child:
+/// - the card is pushed down by [overhang] and reserves a logo-wide slot in
+///   its row, so the text never runs under the chip;
+/// - the logo is pinned to the top end and pokes [overhang] above the card;
+/// - the card's min height comes from the logo's fixed height, so the chip
+///   never hangs below it. Longer text just makes the card taller.
 class WelcomeCard extends StatelessWidget {
   const WelcomeCard({super.key});
 
@@ -15,78 +22,33 @@ class WelcomeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
-    final radius = BorderRadius.circular(AppSizes.radiusXl.r);
-    final artSize = 168.r.clamp(136.0, 200.0);
-    // How far the chip pokes out above the card.
-    final overhang = artSize * 0.38;
-    final floatDuration = 2.seconds;
+    final logoSize = 136.r.clamp(116.0, 164.0);
+    final overhang = logoSize * 0.4;
+    final endPadding = AppSizes.md.r;
+    final bottomPadding = AppSizes.lg.r;
 
     final card = Container(
-      clipBehavior: Clip.antiAlias,
       constraints: BoxConstraints(
-        minHeight: artSize - overhang + AppSizes.lg.r,
+        minHeight:
+            WelcomeLogo.heightFor(logoSize) - overhang + bottomPadding * 0.5,
+      ),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        AppSizes.lg.r,
+        AppSizes.lg.r,
+        endPadding,
+        bottomPadding,
       ),
       decoration: BoxDecoration(
-        borderRadius: radius,
+        borderRadius: BorderRadius.circular(AppSizes.radiusXl.r),
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
           colors: [colors.primaryContainer, colors.tertiaryContainer],
         ),
       ),
-      child: Stack(
+      child: Row(
         children: [
-          // Soft decorative glows.
-          PositionedDirectional(
-            top: -40.r,
-            end: -30.r,
-            child: _Glow(
-              size: 160.r,
-              color: colors.primary.withValues(alpha: 0.18),
-            ),
-          ),
-          PositionedDirectional(
-            bottom: -50.r,
-            start: -20.r,
-            child: _Glow(
-              size: 140.r,
-              color: colors.tertiary.withValues(alpha: 0.14),
-            ),
-          ),
-          // Ground shadow under the floating chip; grows as the chip sinks.
-          PositionedDirectional(
-            end: artSize * 0.18,
-            bottom: AppSizes.md.r,
-            // The shadow's strength is animated through its own color, not
-            // with `.fade()`: an Opacity layer over a blurred BoxShadow trips
-            // an Impeller validation error on every frame.
-            child: Animate(onPlay: (c) => c.repeat(reverse: true))
-                .custom(
-                  begin: 0.6,
-                  end: 1,
-                  duration: floatDuration,
-                  curve: Curves.easeInOutSine,
-                  builder: (_, strength, _) => _ChipShadow(
-                    width: artSize * 0.6,
-                    color: colors.shadow,
-                    strength: strength,
-                  ),
-                )
-                .scaleX(
-                  begin: 0.8,
-                  end: 1,
-                  duration: floatDuration,
-                  curve: Curves.easeInOutSine,
-                ),
-          ),
-          Padding(
-            // The end side is left free for the chip.
-            padding: EdgeInsetsDirectional.fromSTEB(
-              AppSizes.xl.r,
-              AppSizes.xl.r,
-              artSize * 0.85,
-              AppSizes.xl.r,
-            ),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -108,32 +70,13 @@ class WelcomeCard extends StatelessWidget {
               ],
             ),
           ),
+          AppSizes.sm.horizontalSpace,
+          // Slot the logo floats over.
+          SizedBox(width: logoSize),
         ],
       ),
     );
 
-    final art =
-        Hero(
-              tag: HeroTags.appLogo,
-              child: ElectronicPartArt(size: artSize),
-            )
-            .animate(delay: AppDurations.normal)
-            .scaleXY(
-              begin: 0.85,
-              end: 1,
-              duration: AppDurations.slow,
-              curve: AppCurves.emphasized,
-            )
-            .animate(onPlay: (c) => c.repeat(reverse: true))
-            .moveY(
-              begin: -5,
-              end: 5,
-              duration: floatDuration,
-              curve: Curves.easeInOutSine,
-            );
-
-    // The card sits [overhang] below the top so the chip can break out of it
-    // while still being inside this widget's bounds (no clipping by parents).
     return Stack(
           clipBehavior: Clip.none,
           children: [
@@ -141,7 +84,11 @@ class WelcomeCard extends StatelessWidget {
               padding: EdgeInsets.only(top: overhang),
               child: card,
             ),
-            PositionedDirectional(top: 0, end: AppSizes.xs.r, child: art),
+            PositionedDirectional(
+              top: 0,
+              end: endPadding,
+              child: WelcomeLogo(size: logoSize),
+            ),
           ],
         )
         .animate()
@@ -157,63 +104,5 @@ class WelcomeCard extends StatelessWidget {
           duration: AppDurations.slow,
           curve: AppCurves.standard,
         );
-  }
-}
-
-/// Blurred ellipse used as a ground shadow.
-class _ChipShadow extends StatelessWidget {
-  const _ChipShadow({
-    required this.width,
-    required this.color,
-    this.strength = 1,
-  });
-
-  final double width;
-  final Color color;
-
-  /// 0..1 multiplier on the shadow's alpha.
-  final double strength;
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Container(
-        width: width,
-        height: width * 0.16,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(
-            Radius.elliptical(width / 2, width * 0.08),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: color.withValues(alpha: 0.25 * strength),
-              blurRadius: width * 0.12,
-              spreadRadius: width * 0.02,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Glow extends StatelessWidget {
-  const _Glow({required this.size, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
-        ),
-      ),
-    );
   }
 }

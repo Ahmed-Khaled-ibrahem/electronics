@@ -19,7 +19,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeTitle => 'أهلًا بك 👋';
 
   @override
-  String get welcomeSubtitle => 'اجعلها إلكترونية ⚡';
+  String get welcomeSubtitle => 'اجعلها إلكترونية';
 
   @override
   String get featuresTitle => 'المميزات';

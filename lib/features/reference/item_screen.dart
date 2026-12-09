@@ -13,6 +13,7 @@ import 'widgets/favorite_button.dart';
 import 'widgets/ref_block_view.dart';
 import 'widgets/reference_message.dart';
 import 'widgets/tag_chip.dart';
+import '../../core/widgets/app_sliver_nav_bar.dart';
 import '../../core/widgets/app_divider.dart';
 
 /// One reference article: title, folder, tags, then its content blocks.
@@ -42,9 +43,8 @@ class ItemScreen extends ConsumerWidget {
     return CupertinoPageScaffold(
       child: CustomScrollView(
         slivers: [
-          CupertinoSliverNavigationBar(
-            border: null,
-            largeTitle: Text(meta?.title.resolve(lang) ?? ''),
+          AppSliverNavBar(
+            title: meta?.title.resolve(lang) ?? '',
             trailing: FavoriteButton(itemId: itemId),
           ),
           if (meta != null)

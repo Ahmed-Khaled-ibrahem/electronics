@@ -101,29 +101,21 @@ class _Timer555PageState extends State<Timer555Page>
         CalcSection(
           child: Column(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: ValueField(
-                      controller: _r1,
-                      unit: 'Ω',
-                      label: isAstable ? 'R1' : 'R',
-                      onChanged: update,
-                    ),
-                  ),
-                  if (isAstable) ...[
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ValueField(
-                        controller: _r2,
-                        unit: 'Ω',
-                        label: 'R2',
-                        onChanged: update,
-                      ),
-                    ),
-                  ],
-                ],
+              ValueField(
+                controller: _r1,
+                unit: 'Ω',
+                label: isAstable ? 'R1' : 'R',
+                onChanged: update,
               ),
+              if (isAstable) ...[
+                const SizedBox(height: 12),
+                ValueField(
+                  controller: _r2,
+                  unit: 'Ω',
+                  label: 'R2',
+                  onChanged: update,
+                ),
+              ],
               const SizedBox(height: 12),
               ValueField(
                 controller: _c,

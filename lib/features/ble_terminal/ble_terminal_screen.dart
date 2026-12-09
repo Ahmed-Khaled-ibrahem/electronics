@@ -11,6 +11,7 @@ import '../../core/utils/responsive.dart';
 import 'ble_providers.dart';
 import 'widgets/ble_availability_view.dart';
 import 'widgets/ble_device_section.dart';
+import '../../core/widgets/app_sliver_nav_bar.dart';
 import 'widgets/scan_button.dart';
 
 /// BLE Terminal home: scans for nearby devices (UART bridges first) and
@@ -56,9 +57,8 @@ class _BleTerminalScreenState extends ConsumerState<BleTerminalScreen> {
     return CupertinoPageScaffold(
       child: CustomScrollView(
         slivers: [
-          CupertinoSliverNavigationBar(
-            largeTitle: Text(l10n.bleTerminal),
-            border: null,
+          AppSliverNavBar(
+            title: l10n.bleTerminal,
             trailing: problem != null
                 ? null
                 : ScanButton(

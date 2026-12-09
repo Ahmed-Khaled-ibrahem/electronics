@@ -10,6 +10,7 @@ import '../../core/widgets/async_value_view.dart';
 import 'models/reference_index.dart';
 import 'reference_providers.dart';
 import 'widgets/item_tile.dart';
+import '../../core/widgets/app_sliver_nav_bar.dart';
 import 'widgets/reference_message.dart';
 
 /// The items of one folder.
@@ -49,10 +50,7 @@ class FolderScreen extends ConsumerWidget {
 
           return CustomScrollView(
             slivers: [
-              CupertinoSliverNavigationBar(
-                border: null,
-                largeTitle: Text(folder.title.resolve(lang)),
-              ),
+              AppSliverNavBar(title: folder.title.resolve(lang)),
               if (items.isEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
