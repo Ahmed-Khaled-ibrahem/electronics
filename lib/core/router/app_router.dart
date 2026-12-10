@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../features/ble_terminal/ble_session_screen.dart';
@@ -34,6 +35,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     navigatorKey: rootNavigatorKey,
     initialLocation: AppRoutes.homePath,
     errorBuilder: (context, state) => const NotFoundScreen(),
+    // Screen names as breadcrumbs in Sentry reports.
+    observers: [SentryNavigatorObserver()],
     routes: [
       GoRoute(
         path: AppRoutes.homePath,

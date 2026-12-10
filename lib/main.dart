@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'core/error/error_provider_observer.dart';
+import 'core/error/error_reporting.dart';
 import 'core/storage/preferences_provider.dart';
 
 Future<void> main() async {
@@ -16,10 +18,13 @@ Future<void> main() async {
 
   final prefs = await SharedPreferences.getInstance();
 
-  runApp(
-    ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-      child: const ElectronicsApp(),
+  await ErrorReporting.init(
+    () => runApp(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        observers: const [ErrorProviderObserver()],
+        child: const ElectronicsApp(),
+      ),
     ),
   );
 }
