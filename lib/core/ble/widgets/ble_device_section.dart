@@ -1,32 +1,28 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:universal_ble/universal_ble.dart';
 
-import '../../../core/animations/app_animations.dart';
-import '../../../core/constants/app_sizes.dart';
-import '../../../core/extensions/context_extensions.dart';
-import '../../../core/router/app_routes.dart';
-import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_icon_button.dart';
-import '../../../core/widgets/section_header.dart';
+import '../../animations/app_animations.dart';
+import '../../constants/app_sizes.dart';
+import '../../extensions/context_extensions.dart';
+import '../../widgets/app_card.dart';
+import '../../widgets/app_icon_button.dart';
+import '../../widgets/section_header.dart';
 import '../ble_providers.dart';
 import 'ble_device_tile.dart';
 
 /// "Nearby devices" header (with the unnamed-devices filter) and the
 /// grouped list of scan results. UART devices first, then named ones.
+/// Tapping a device stops the scan and calls [onOpen].
 class BleDeviceSection extends ConsumerWidget {
-  const BleDeviceSection({super.key});
+  const BleDeviceSection({super.key, required this.onOpen});
 
-  void _open(BuildContext context, WidgetRef ref, BleDevice device) {
+  final void Function(BleDevice device) onOpen;
+
+  void _open(WidgetRef ref, BleDevice device) {
     ref.read(bleScanProvider.notifier).stop();
-    final name = device.name;
-    context.pushNamed(
-      AppRoutes.bleSession,
-      pathParameters: {'deviceId': device.deviceId},
-      queryParameters: {if (name != null && name.isNotEmpty) 'name': name},
-    );
+    onOpen(device);
   }
 
   @override
@@ -110,7 +106,7 @@ class BleDeviceSection extends ConsumerWidget {
                 BleDeviceTile(
                   key: ValueKey(device.deviceId),
                   device: device,
-                  onTap: () => _open(context, ref, device),
+                  onTap: () => _open(ref, device),
                 ).slideIn(index: i),
             ],
           ),

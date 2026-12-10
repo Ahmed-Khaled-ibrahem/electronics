@@ -9,7 +9,7 @@ import '../../core/terminal/widgets/terminal_options_menu.dart';
 import '../../core/terminal/widgets/terminal_title.dart';
 import '../../core/terminal/widgets/terminal_view.dart';
 import 'ble_providers.dart';
-import 'widgets/channel_picker_sheet.dart';
+import '../../core/ble/widgets/channel_picker_sheet.dart';
 
 /// Chat-style terminal for one BLE device. Connecting starts when the
 /// screen opens; leaving the screen disconnects.

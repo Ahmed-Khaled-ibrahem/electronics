@@ -480,5 +480,32 @@
   "enjoyAppBody": "Rate it on the store or share it with a friend who builds electronics. It really helps.",
   "rateButton": "Rate",
   "shareWithFriends": "Share with friends",
-  "photoComingSoon": "Photo coming soon"
+  "photoComingSoon": "Photo coming soon",
+  "gamepad": "Gamepad",
+  "gamepadStep1": "Upload the gamepad sketch from the setup guide to your ESP32.",
+  "gamepadStep2": "Tap Scan and pick your board (ESP32-Gamepad).",
+  "gamepadStep3": "Use the controls. Every press and stick move is sent as a short text line your code reads.",
+  "gamepadLayout": "Layout",
+  "layoutJoystickButtons": "Joystick + buttons",
+  "layoutDpadButtons": "D-pad + buttons",
+  "layoutTwoJoysticks": "Two joysticks",
+  "gamepadSent": "Sent",
+  "gamepadReceived": "Device",
+  "gamepadSelect": "Select",
+  "gamepadStart": "Start",
+  "gamepadOptions": "Gamepad options",
+  "joystickLabel": "{side} joystick",
+  "joystickLeft": "Left",
+  "joystickRight": "Right",
+  "dpadUp": "Up",
+  "dpadDown": "Down",
+  "dpadLeft": "Left",
+  "dpadRight": "Right",
+  "@joystickLabel": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -35,6 +35,7 @@ abstract final class PrefsKeys {
   static const String terminalSettings = 'terminal_settings';
   static const String mqttDevices = 'mqtt_devices';
   static const String mqttBroker = 'mqtt_broker';
+  static const String gamepadLayout = 'gamepad_layout';
 }
 
 /// Hero tags shared between screens.

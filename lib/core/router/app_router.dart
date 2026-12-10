@@ -7,6 +7,8 @@ import '../../features/ble_terminal/ble_terminal_screen.dart';
 import '../../features/calculators/calculators_screen.dart';
 import '../../features/classic_terminal/classic_session_screen.dart';
 import '../../features/classic_terminal/classic_terminal_screen.dart';
+import '../../features/gamepad/gamepad_screen.dart';
+import '../../features/gamepad/gamepad_session_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/learn/learn_screen.dart';
 import '../../features/mqtt_terminal/mqtt_session_screen.dart';
@@ -84,6 +86,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 pageBuilder: (context, state) => iosPage(
                   state,
                   BleSessionScreen(
+                    deviceId: state.pathParameters['deviceId']!,
+                    name: state.uri.queryParameters['name'],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: AppRoutes.gamepadPath,
+            name: AppRoutes.gamepad,
+            pageBuilder: (context, state) =>
+                iosPage(state, const GamepadScreen()),
+            routes: [
+              GoRoute(
+                path: AppRoutes.gamepadSessionPath,
+                name: AppRoutes.gamepadSession,
+                pageBuilder: (context, state) => iosPage(
+                  state,
+                  GamepadSessionScreen(
                     deviceId: state.pathParameters['deviceId']!,
                     name: state.uri.queryParameters['name'],
                   ),

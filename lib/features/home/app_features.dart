@@ -34,6 +34,14 @@ final List<AppFeature> appFeatures = [
       title: (l10n) => l10n.bleTerminal,
       routeName: AppRoutes.ble,
     ),
+  // Gamepad over BLE UART: any project (robots, cars, lights, games).
+  if (!kIsWeb)
+    AppFeature(
+      id: 'gamepad',
+      icon: CupertinoIcons.gamecontroller,
+      title: (l10n) => l10n.gamepad,
+      routeName: AppRoutes.gamepad,
+    ),
   // Bluetooth Classic SPP: Android only (iOS doesn't allow SPP).
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
     AppFeature(

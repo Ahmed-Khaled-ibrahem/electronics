@@ -1163,4 +1163,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoComingSoon => 'Photo coming soon';
+
+  @override
+  String get gamepad => 'Gamepad';
+
+  @override
+  String get gamepadStep1 =>
+      'Upload the gamepad sketch from the setup guide to your ESP32.';
+
+  @override
+  String get gamepadStep2 => 'Tap Scan and pick your board (ESP32-Gamepad).';
+
+  @override
+  String get gamepadStep3 =>
+      'Use the controls. Every press and stick move is sent as a short text line your code reads.';
+
+  @override
+  String get gamepadLayout => 'Layout';
+
+  @override
+  String get layoutJoystickButtons => 'Joystick + buttons';
+
+  @override
+  String get layoutDpadButtons => 'D-pad + buttons';
+
+  @override
+  String get layoutTwoJoysticks => 'Two joysticks';
+
+  @override
+  String get gamepadSent => 'Sent';
+
+  @override
+  String get gamepadReceived => 'Device';
+
+  @override
+  String get gamepadSelect => 'Select';
+
+  @override
+  String get gamepadStart => 'Start';
+
+  @override
+  String get gamepadOptions => 'Gamepad options';
+
+  @override
+  String joystickLabel(String side) {
+    return '$side joystick';
+  }
+
+  @override
+  String get joystickLeft => 'Left';
+
+  @override
+  String get joystickRight => 'Right';
+
+  @override
+  String get dpadUp => 'Up';
+
+  @override
+  String get dpadDown => 'Down';
+
+  @override
+  String get dpadLeft => 'Left';
+
+  @override
+  String get dpadRight => 'Right';
 }

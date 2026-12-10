@@ -1,8 +1,8 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:universal_ble/universal_ble.dart';
 
-import '../../../core/extensions/context_extensions.dart';
-import '../../../core/theme/app_text_styles.dart';
+import '../../extensions/context_extensions.dart';
+import '../../theme/app_text_styles.dart';
 import '../ble_providers.dart';
 import 'signal_bars.dart';
 

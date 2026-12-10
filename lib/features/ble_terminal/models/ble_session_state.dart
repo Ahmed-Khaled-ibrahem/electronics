@@ -2,7 +2,7 @@ import 'package:universal_ble/universal_ble.dart';
 
 import '../../../core/terminal/models/terminal_message.dart';
 import '../../../core/terminal/models/terminal_status.dart';
-import 'uart_channel.dart';
+import '../../../core/ble/models/uart_channel.dart';
 
 class BleSessionState {
   const BleSessionState({

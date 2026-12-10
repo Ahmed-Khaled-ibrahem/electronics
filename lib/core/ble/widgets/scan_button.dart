@@ -1,7 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
-import '../../../core/animations/app_animations.dart';
-import '../../../core/extensions/context_extensions.dart';
+import '../../animations/app_animations.dart';
+import '../../extensions/context_extensions.dart';
 
 /// Navigation bar action: "Scan", or a spinner + "Stop" while scanning.
 class ScanButton extends StatelessWidget {

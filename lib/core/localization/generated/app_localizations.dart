@@ -2251,6 +2251,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo coming soon'**
   String get photoComingSoon;
+
+  /// No description provided for @gamepad.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamepad'**
+  String get gamepad;
+
+  /// No description provided for @gamepadStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the gamepad sketch from the setup guide to your ESP32.'**
+  String get gamepadStep1;
+
+  /// No description provided for @gamepadStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Scan and pick your board (ESP32-Gamepad).'**
+  String get gamepadStep2;
+
+  /// No description provided for @gamepadStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the controls. Every press and stick move is sent as a short text line your code reads.'**
+  String get gamepadStep3;
+
+  /// No description provided for @gamepadLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get gamepadLayout;
+
+  /// No description provided for @layoutJoystickButtons.
+  ///
+  /// In en, this message translates to:
+  /// **'Joystick + buttons'**
+  String get layoutJoystickButtons;
+
+  /// No description provided for @layoutDpadButtons.
+  ///
+  /// In en, this message translates to:
+  /// **'D-pad + buttons'**
+  String get layoutDpadButtons;
+
+  /// No description provided for @layoutTwoJoysticks.
+  ///
+  /// In en, this message translates to:
+  /// **'Two joysticks'**
+  String get layoutTwoJoysticks;
+
+  /// No description provided for @gamepadSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get gamepadSent;
+
+  /// No description provided for @gamepadReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get gamepadReceived;
+
+  /// No description provided for @gamepadSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get gamepadSelect;
+
+  /// No description provided for @gamepadStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get gamepadStart;
+
+  /// No description provided for @gamepadOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamepad options'**
+  String get gamepadOptions;
+
+  /// No description provided for @joystickLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{side} joystick'**
+  String joystickLabel(String side);
+
+  /// No description provided for @joystickLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get joystickLeft;
+
+  /// No description provided for @joystickRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get joystickRight;
+
+  /// No description provided for @dpadUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up'**
+  String get dpadUp;
+
+  /// No description provided for @dpadDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down'**
+  String get dpadDown;
+
+  /// No description provided for @dpadLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get dpadLeft;
+
+  /// No description provided for @dpadRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get dpadRight;
 }
 
 class _AppLocalizationsDelegate

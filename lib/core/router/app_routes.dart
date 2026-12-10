@@ -9,6 +9,8 @@ abstract final class AppRoutes {
   static const String contentItem = 'contentItem';
   static const String ble = 'ble';
   static const String bleSession = 'bleSession';
+  static const String gamepad = 'gamepad';
+  static const String gamepadSession = 'gamepadSession';
   static const String classic = 'classic';
   static const String classicSession = 'classicSession';
   static const String mqtt = 'mqtt';
@@ -25,6 +27,9 @@ abstract final class AppRoutes {
   static const String blePath = 'ble';
   static const String bleSessionPath =
       'device/:deviceId'; // /ble/device/<id>?name=ESP32-UART
+  static const String gamepadPath = 'gamepad';
+  static const String gamepadSessionPath =
+      'device/:deviceId'; // /gamepad/device/<id>?name=ESP32-Gamepad
   static const String classicPath = 'classic';
   static const String classicSessionPath =
       'device/:address'; // /classic/device/<mac>?name=HC-05

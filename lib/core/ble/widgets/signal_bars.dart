@@ -1,7 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
-import '../../../core/animations/app_animations.dart';
-import '../../../core/extensions/context_extensions.dart';
+import '../../animations/app_animations.dart';
+import '../../extensions/context_extensions.dart';
 
 /// Four bars showing signal strength from an RSSI in dBm. Bars light up
 /// with an animated color change as the reading moves.

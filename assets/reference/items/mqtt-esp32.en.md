@@ -3,7 +3,7 @@ folder: bluetooth
 title: ESP32 MQTT setup (internet)
 summary: Chat with your ESP32 from anywhere through a public MQTT broker
 tags: [mqtt, wifi, internet, esp32, broker, iot, terminal]
-order: 3
+order: 4
 ---
 ## How it works
 MQTT is a small messaging protocol for IoT. The ESP32 and the phone never talk directly. Both connect over the internet to a **broker** (a server that passes messages on), and they exchange messages on **topics**.

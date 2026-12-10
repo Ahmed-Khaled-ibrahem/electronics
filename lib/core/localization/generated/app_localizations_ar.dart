@@ -1164,4 +1164,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get photoComingSoon => 'الصورة قريبًا';
+
+  @override
+  String get gamepad => 'ذراع التحكم';
+
+  @override
+  String get gamepadStep1 =>
+      'ارفع برنامج ذراع التحكم من دليل الإعداد إلى لوحة ESP32.';
+
+  @override
+  String get gamepadStep2 => 'اضغط بحث واختر لوحتك (ESP32-Gamepad).';
+
+  @override
+  String get gamepadStep3 =>
+      'استخدم أزرار التحكم. كل ضغطة وكل حركة لعصا التحكم تُرسل كسطر نصي قصير يقرؤه برنامجك.';
+
+  @override
+  String get gamepadLayout => 'التخطيط';
+
+  @override
+  String get layoutJoystickButtons => 'عصا تحكم + أزرار';
+
+  @override
+  String get layoutDpadButtons => 'أسهم + أزرار';
+
+  @override
+  String get layoutTwoJoysticks => 'عصاتا تحكم';
+
+  @override
+  String get gamepadSent => 'المُرسل';
+
+  @override
+  String get gamepadReceived => 'الجهاز';
+
+  @override
+  String get gamepadSelect => 'اختيار';
+
+  @override
+  String get gamepadStart => 'بدء';
+
+  @override
+  String get gamepadOptions => 'خيارات ذراع التحكم';
+
+  @override
+  String joystickLabel(String side) {
+    return 'عصا التحكم $side';
+  }
+
+  @override
+  String get joystickLeft => 'اليسرى';
+
+  @override
+  String get joystickRight => 'اليمنى';
+
+  @override
+  String get dpadUp => 'أعلى';
+
+  @override
+  String get dpadDown => 'أسفل';
+
+  @override
+  String get dpadLeft => 'يسار';
+
+  @override
+  String get dpadRight => 'يمين';
 }

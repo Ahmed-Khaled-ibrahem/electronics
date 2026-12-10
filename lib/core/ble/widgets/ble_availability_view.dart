@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:universal_ble/universal_ble.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/extensions/context_extensions.dart';
-import '../../../core/terminal/widgets/bluetooth_state_view.dart';
+import '../../extensions/context_extensions.dart';
+import '../../terminal/widgets/bluetooth_state_view.dart';
 import '../ble_providers.dart';
 import '../models/ble_scan_state.dart';
 

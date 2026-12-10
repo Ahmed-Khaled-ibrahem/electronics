@@ -28,9 +28,10 @@ class ItemTile extends StatelessWidget {
   Future<void> _open(BuildContext context) async {
     if (item.imageExists) {
       final photo = AssetImage('${ReferenceRepository.root}/${item.image}');
-      await precacheImage(photo, context)
-          .timeout(const Duration(milliseconds: 250))
-          .catchError((_) {});
+      await precacheImage(
+        photo,
+        context,
+      ).timeout(const Duration(milliseconds: 250)).catchError((_) {});
       if (!context.mounted) return;
     }
     context.pushNamed(
