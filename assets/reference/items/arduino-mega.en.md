@@ -7,6 +7,10 @@ order: 3
 ---
 For projects that need many pins or several serial ports: 3D printers, robots, big LED matrices.
 
+![Arduino Mega 2560 pinout](images/pinout/arduino-mega.jpg)
+
+Tap the diagram to zoom in.
+
 ## Specifications
 | Item | Value |
 |---|---|

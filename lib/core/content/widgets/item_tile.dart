@@ -6,6 +6,7 @@ import '../../constants/app_sizes.dart';
 import '../../extensions/context_extensions.dart';
 import '../../router/app_routes.dart';
 import '../../widgets/pressable_scale.dart';
+import '../data/reference_repository.dart';
 import '../models/ref_item_meta.dart';
 import 'favorite_button.dart';
 import 'part_thumbnail.dart';
@@ -20,6 +21,24 @@ class ItemTile extends StatelessWidget {
   final RefItemMeta item;
   final String? folderLabel;
 
+  /// Decodes the full-size photo before opening the article, so the
+  /// article's image has its real size on the first frame and the Hero only
+  /// moves it (instead of flying an empty, still-loading box that then
+  /// grows). Capped so a slow decode never blocks the tap.
+  Future<void> _open(BuildContext context) async {
+    if (item.imageExists) {
+      final photo = AssetImage('${ReferenceRepository.root}/${item.image}');
+      await precacheImage(photo, context)
+          .timeout(const Duration(milliseconds: 250))
+          .catchError((_) {});
+      if (!context.mounted) return;
+    }
+    context.pushNamed(
+      AppRoutes.contentItem,
+      pathParameters: {'itemId': item.id},
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -27,10 +46,7 @@ class ItemTile extends StatelessWidget {
     final summary = item.summary.resolve(lang);
 
     return PressableScale(
-      onTap: () => context.pushNamed(
-        AppRoutes.contentItem,
-        pathParameters: {'itemId': item.id},
-      ),
+      onTap: () => _open(context),
       child: Container(
         padding: EdgeInsetsDirectional.fromSTEB(
           AppSizes.lg.w,

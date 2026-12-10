@@ -1,45 +1,5 @@
 # Electronics: App Review and Roadmap Report
 
-*Written on 2026-12-10 from a read of the code (about 190 Dart files, 17k lines), the content and the platform configuration. The app was not run for this report, so items marked **verify** need a quick check on a device.*
-
----
-
-## 1. Where the app stands today
-
-| Area | What exists | Quality |
-|---|---|---|
-| **Calculators** | 14 calculators (Ohm's law, LED resistor, divider, series/parallel, resistor colors, SMD and capacitor codes, 555, op-amp, RC time constant, battery life, wire gauge, number bases, unit converter) with animated part drawings | Strong. Pure math is in `logic/`, pages are built lazily and their tickers pause when hidden |
-| **Reference** | 38 articles × EN/AR: pinouts, components, sensors, symbols, logic gates, ICs, protocols, Bluetooth setup | Strong. Content-driven, offline, renders its own blocks (pinout, truth table, pins) |
-| **Learn** | 47 beginner lessons × EN/AR in 7 chapters, 90 images, offline | New. No progress tracking or lesson-to-lesson navigation yet |
-| **BLE terminal** | Scan, auto-detect UART profile, MTU chunking, channel picker | Good. Throttled scan list and log |
-| **Bluetooth Classic** | Android SPP through its own platform channel | Good. Android only, as intended |
-| **MQTT terminal** | ESP32 by MAC, presence (last will), editable broker, web support | Good. Public broker, QoS 0 |
-| **Settings** | Theme, language, version, contact | Done |
-| **Cross-cutting** | iOS design everywhere, RTL, dark mode, favorites, search, toasts, skeletons | Consistent and clean |
-
-**Architecture verdict:** the codebase is in good shape. It is modular, has consistent naming and is documented in `CLAUDE.md`. Performance-sensitive spots (terminal log, BLE scan list, calculator stack) are already throttled or cached. `flutter analyze` is clean. The biggest gaps are **release readiness** and **visibility into crashes**, not code quality.
-
----
-
-## 2. Features you can add, from easiest to hardest
-
-Estimates assume one developer who knows this codebase. **S** ≤ 1 day · **M** 2–5 days · **L** 1–2 weeks · **XL** 3+ weeks.
-
-### 2.1 Easy (S): mostly content or small UI, no new packages
-
-| # | Feature | Why it's worth it | Notes |
-|---|---|---|---|
-| 1 | **More calculators**: power and resistor wattage (P = VI, I²R), RC/RL filter cutoff, LC resonance, Zener regulator, battery pack series/parallel, wire voltage drop (reuses AWG), dB ⇄ ratio, frequency ⇄ wavelength, current divider | Each is one `CalculatorType` + one page; users come back for calculators | Follow the 3-step recipe in `CLAUDE.md` |
-| 2 | **Copy or share a calculator result** | Users paste values into notes or chats | Button in `ResultPanel` |
-| 3 | **Recent and favorite calculators** at the top of the selector | Fewer taps for daily use | Store in prefs like reference favorites |
-| 4 | **Learn: previous/next lesson buttons** at the end of each article | Turns the folders into a guided course | Use `itemsIn(folder)` order |
-| 5 | **Learn: progress tracking** (✓ on read lessons, "4/11" on folder cards) | Motivation, and users see what is left | A `Set<String>` in prefs |
-| 6 | **Terminal log actions**: copy all, share as `.txt`, clear | Debugging sessions are lost when the screen closes | `share_plus` (check it renders no Material UI) or the clipboard |
-| 7 | **Terminal quick-command buttons** (saved macros such as `LED ON`, `STATUS?`) | Much faster than typing on a phone | Per-terminal list in prefs |
-| 8 | **More Reference and Learn content**: more sensors (DS18B20, BMP280, PIR, soil moisture), displays (I2C LCD, OLED SSD1306), motor drivers (L298N, A4988), relays, RTC | No code needed: Markdown files only | The best value per hour |
-| 9 | **Haptic feedback** on presses and toggles | Feels more native on iOS | `HapticFeedback.selectionClick()` in `PressableScale` |
-| 10 | **"Rate the app" and "Share the app"** rows in Settings | Growth | `url_launcher` already exists |
-
 ### 2.2 Medium (M): new screens or modest platform work
 
 | # | Feature | Why | Notes |

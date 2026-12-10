@@ -1,7 +1,7 @@
 name: electronics
 description: "Electronics toolkit for makers: calculators, references, learning and tools."
 
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
@@ -48,3 +48,4 @@ flutter:
     - assets/reference/images/
     - assets/reference/images/learn/
     - assets/reference/images/parts/
+    - assets/reference/images/pinout/

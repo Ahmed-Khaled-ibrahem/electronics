@@ -2,45 +2,11 @@
 title: Arduino Uno R3
 summary: لوحة ATmega328P بمنطق 5 فولت و14 طرفًا رقميًا و6 أطراف تماثلية
 ---
-اللوحة الكلاسيكية للمبتدئين. اضغط على أي طرف في الرسم لمعرفة وظيفته.
+اللوحة الكلاسيكية للمبتدئين.
 
-```pinout
-name: ARDUINO UNO
-package: board
-left:
-  - "IOREF | power"
-  - "RESET | control"
-  - "3.3V | power"
-  - "5V | power"
-  - "GND | ground"
-  - "GND | ground"
-  - "VIN | power"
-  - "A0 | analog"
-  - "A1 | analog"
-  - "A2 | analog"
-  - "A3 | analog"
-  - "A4 / SDA | comm"
-  - "A5 / SCL | comm"
-right:
-  - "SCL | comm"
-  - "SDA | comm"
-  - "AREF | control"
-  - "GND | ground"
-  - "D13 / SCK | comm"
-  - "D12 / MISO | comm"
-  - "D11~ / MOSI | pwm"
-  - "D10~ / SS | pwm"
-  - "D9~ | pwm"
-  - "D8 | gpio"
-  - "D7 | gpio"
-  - "D6~ | pwm"
-  - "D5~ | pwm"
-  - "D4 | gpio"
-  - "D3~ / INT1 | pwm"
-  - "D2 / INT0 | gpio"
-  - "D1 / TX | comm"
-  - "D0 / RX | comm"
-```
+![مخطط أطراف Arduino Uno](images/pinout/arduino-uno.jpg)
+
+اضغط على المخطط لتكبيره.
 
 ## المواصفات
 | البند | القيمة |

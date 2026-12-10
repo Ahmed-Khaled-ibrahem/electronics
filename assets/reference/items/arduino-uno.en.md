@@ -5,45 +5,11 @@ summary: ATmega328P board, 5 V logic, 14 digital and 6 analog pins
 tags: [arduino, atmega328p, board, 5v]
 order: 1
 ---
-The classic beginner board. Tap any pin in the drawing to see what it does.
+The classic beginner board.
 
-```pinout
-name: ARDUINO UNO
-package: board
-left:
-  - "IOREF | power"
-  - "RESET | control"
-  - "3.3V | power"
-  - "5V | power"
-  - "GND | ground"
-  - "GND | ground"
-  - "VIN | power"
-  - "A0 | analog"
-  - "A1 | analog"
-  - "A2 | analog"
-  - "A3 | analog"
-  - "A4 / SDA | comm"
-  - "A5 / SCL | comm"
-right:
-  - "SCL | comm"
-  - "SDA | comm"
-  - "AREF | control"
-  - "GND | ground"
-  - "D13 / SCK | comm"
-  - "D12 / MISO | comm"
-  - "D11~ / MOSI | pwm"
-  - "D10~ / SS | pwm"
-  - "D9~ | pwm"
-  - "D8 | gpio"
-  - "D7 | gpio"
-  - "D6~ | pwm"
-  - "D5~ | pwm"
-  - "D4 | gpio"
-  - "D3~ / INT1 | pwm"
-  - "D2 / INT0 | gpio"
-  - "D1 / TX | comm"
-  - "D0 / RX | comm"
-```
+![Arduino Uno pinout](images/pinout/arduino-uno.jpg)
+
+Tap the diagram to zoom in.
 
 ## Specifications
 | Item | Value |
