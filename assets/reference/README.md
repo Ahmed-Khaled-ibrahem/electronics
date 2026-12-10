@@ -22,10 +22,17 @@ assets/reference/
    summary: One line shown in lists and search
    tags: [sensor, i2c]      # searchable
    order: 10                # position inside the folder
+   image: images/parts/my-part.jpg   # optional part photo
    ---
    ```
 3. Optionally add `items/my-part.ar.md` with its own `title`/`summary` and the
    translated body (`folder`, `tags`, `order` are taken from the English file).
+
+Part photos (`image:`) go in `images/parts/`. The photo shows at the top of
+the article (tap to zoom) and as a thumbnail in lists. Until the file exists
+the article shows a "Photo coming soon" placeholder (debug builds also print
+the expected path), so you can declare the image first and add it later. Use
+JPEG on a white background, about 900 px wide, under 150 KB.
 
 Remove an item by deleting its files. Add a folder by adding an entry to
 `folders.yaml` (icons: see `lib/core/content/widgets/ref_icons.dart`).

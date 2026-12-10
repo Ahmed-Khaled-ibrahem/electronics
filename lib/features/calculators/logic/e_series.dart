@@ -109,12 +109,26 @@ abstract final class ESeries {
   static double nextE12(double value) {
     if (value <= 0) return 0;
     final decade = math
-        .pow(10, (math.log(value) / math.ln10).floor())
+        .pow(10, (math.log(value) / math.ln10 + 1e-9).floor())
         .toDouble();
     for (final base in e12) {
       final candidate = base / 10 * decade;
       if (candidate >= value * (1 - 1e-9)) return candidate;
     }
     return decade * 10;
+  }
+
+  /// Largest E12 value ≤ [value] (rounding down keeps enough current
+  /// flowing, e.g. through a Zener's series resistor).
+  static double prevE12(double value) {
+    if (value <= 0) return 0;
+    final decade = math
+        .pow(10, (math.log(value) / math.ln10 + 1e-9).floor())
+        .toDouble();
+    for (final base in e12.reversed) {
+      final candidate = base / 10 * decade;
+      if (candidate <= value * (1 + 1e-9)) return candidate;
+    }
+    return decade;
   }
 }

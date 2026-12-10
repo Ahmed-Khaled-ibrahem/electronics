@@ -35,8 +35,10 @@ class ReferenceRepository {
     ]..sort((a, b) => a.order.compareTo(b.order));
 
     final manifest = await AssetManifest.loadFromAssetBundle(_bundle);
+    final assets = manifest.listAssets();
+    final assetSet = assets.toSet();
     _files.clear();
-    for (final path in manifest.listAssets()) {
+    for (final path in assets) {
       if (!path.startsWith(_itemsDir)) continue;
       final match = _itemFile.firstMatch(path.substring(_itemsDir.length));
       if (match == null) continue;
@@ -49,7 +51,7 @@ class ReferenceRepository {
     final folderIds = {for (final f in folders) f.id};
     await Future.wait([
       for (final MapEntry(key: id, value: langs) in _files.entries)
-        _loadMeta(id, langs).then((meta) {
+        _loadMeta(id, langs, assetSet).then((meta) {
           if (meta != null && folderIds.contains(meta.folder)) {
             items[id] = meta;
           }
@@ -58,7 +60,11 @@ class ReferenceRepository {
     return ReferenceIndex(folders: folders, items: items);
   }
 
-  Future<RefItemMeta?> _loadMeta(String id, Map<String, String> langs) async {
+  Future<RefItemMeta?> _loadMeta(
+    String id,
+    Map<String, String> langs,
+    Set<String> assets,
+  ) async {
     final titles = <String, String>{};
     final summaries = <String, String>{};
     final shared = <dynamic, dynamic>{};
@@ -73,6 +79,7 @@ class ReferenceRepository {
       }
     }
     if (shared['folder'] == null) return null;
+    final image = shared['image'] as String?;
     return RefItemMeta(
       id: id,
       folder: '${shared['folder']}',
@@ -80,7 +87,8 @@ class ReferenceRepository {
       title: titles.isEmpty ? LocalizedText({'en': id}) : LocalizedText(titles),
       summary: LocalizedText(summaries),
       tags: [for (final t in (shared['tags'] as List?) ?? const []) '$t'],
-      image: shared['image'] as String?,
+      image: image,
+      imageExists: image != null && assets.contains('$root/$image'),
     );
   }
 

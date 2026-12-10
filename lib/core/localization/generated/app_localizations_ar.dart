@@ -921,4 +921,247 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mqttStep3 =>
       'اضغط إضافة لوحة، الصق عنوان MAC وتحدث مع لوحتك من أي مكان.';
+
+  @override
+  String get calcPower => 'قدرة المقاومة';
+
+  @override
+  String get calcPowerDesc => 'الحرارة في المقاومة والقدرة المناسبة للشراء';
+
+  @override
+  String get calcFilter => 'مرشح RC / RL';
+
+  @override
+  String get calcFilterDesc => 'تردد القطع والاستجابة للتمرير المنخفض والعالي';
+
+  @override
+  String get calcLc => 'رنين LC';
+
+  @override
+  String get calcLcDesc => 'تردد الرنين لملف ومكثف';
+
+  @override
+  String get calcZener => 'منظم زينر';
+
+  @override
+  String get calcZenerDesc => 'مقاومة التوالي وقدرة الزينر';
+
+  @override
+  String get calcPack => 'حزمة بطاريات';
+
+  @override
+  String get calcPackDesc => 'خلايا على التوالي والتوازي';
+
+  @override
+  String get calcWireSize => 'اختيار السلك';
+
+  @override
+  String get calcWireSizeDesc => 'أرفع سلك يحقق هبوط الجهد المسموح';
+
+  @override
+  String get calcDecibel => 'الديسيبل';
+
+  @override
+  String get calcDecibelDesc => 'dB ونسب القدرة والجهد و dBm';
+
+  @override
+  String get calcWavelength => 'الطول الموجي';
+
+  @override
+  String get calcWavelengthDesc => 'التردد ⇄ الطول الموجي وطول الهوائي';
+
+  @override
+  String get calcCurrentDivider => 'مقسّم التيار';
+
+  @override
+  String get calcCurrentDividerDesc => 'كيف يتوزع التيار بين الفروع';
+
+  @override
+  String get knownValue => 'القيمة المعروفة';
+
+  @override
+  String get powerDissipated => 'القدرة المبددة';
+
+  @override
+  String get safetyMarginNote => 'اخترنا قدرة تساوي ضعف القدرة المبددة للأمان';
+
+  @override
+  String get lowPass => 'تمرير منخفض';
+
+  @override
+  String get highPass => 'تمرير عالٍ';
+
+  @override
+  String get signalFrequency => 'تردد الإشارة';
+
+  @override
+  String get phaseShift => 'إزاحة الطور';
+
+  @override
+  String get outputLevel => 'مستوى الخرج';
+
+  @override
+  String get resonantFrequency => 'تردد الرنين';
+
+  @override
+  String get angularFrequency => 'التردد الزاوي (ω)';
+
+  @override
+  String get reactanceAtResonance => 'الممانعة عند الرنين';
+
+  @override
+  String get characteristicImpedance => 'الممانعة المميزة';
+
+  @override
+  String get zenerVoltage => 'جهد الزينر';
+
+  @override
+  String get zenerMinCurrent => 'أقل تيار للزينر';
+
+  @override
+  String get seriesResistor => 'مقاومة التوالي';
+
+  @override
+  String get zenerPowerNoLoad => 'قدرة الزينر (بدون حمل)';
+
+  @override
+  String get resistorPower => 'قدرة المقاومة';
+
+  @override
+  String get zenerInputTooLow => 'يجب أن يكون جهد الدخل أعلى من جهد الزينر';
+
+  @override
+  String get zenerStandardNote =>
+      'قرّبناها لأسفل إلى قيمة E12 ليحصل الزينر دائمًا على تيار كافٍ';
+
+  @override
+  String get cellType => 'نوع الخلية';
+
+  @override
+  String get chemistryAlkaline => 'قلوية';
+
+  @override
+  String get cellCapacity => 'سعة الخلية';
+
+  @override
+  String get cellsInSeries => 'خلايا على التوالي (S)';
+
+  @override
+  String get stringsInParallel => 'صفوف على التوازي (P)';
+
+  @override
+  String get packVoltage => 'جهد الحزمة (الاسمي)';
+
+  @override
+  String get fullVoltage => 'مشحونة بالكامل';
+
+  @override
+  String get emptyVoltage => 'فارغة (القطع)';
+
+  @override
+  String get packCapacity => 'سعة الحزمة';
+
+  @override
+  String get packEnergy => 'الطاقة';
+
+  @override
+  String get cellCount => 'عدد الخلايا';
+
+  @override
+  String get maxDrop => 'الهبوط المسموح';
+
+  @override
+  String get minimumWire => 'أقل مقاس للسلك';
+
+  @override
+  String get noWireFits => 'حتى سلك 4/0 AWG رفيع جدًا لهذا الهبوط';
+
+  @override
+  String get powerRatio => 'نسبة القدرة';
+
+  @override
+  String get voltageRatio => 'نسبة الجهد';
+
+  @override
+  String get linkedFieldsHint => 'اكتب في أي خانة وستتغير البقية.';
+
+  @override
+  String get absolutePower => 'القدرة المطلقة (dBm)';
+
+  @override
+  String get rmsInto50 => 'جهد RMS على 50 Ω';
+
+  @override
+  String get peakToPeakInto50 => 'جهد قمة لقمة على 50 Ω';
+
+  @override
+  String get wavelength => 'الطول الموجي';
+
+  @override
+  String get velocityFactor => 'معامل السرعة';
+
+  @override
+  String get velocityFactorHint =>
+      '1 في الهواء، حوالي 0.66 في الكابل المحوري، 0.95 لهوائيات الأسلاك';
+
+  @override
+  String get halfWave => 'نصف موجة (λ/2)';
+
+  @override
+  String get quarterWave => 'ربع موجة (λ/4)';
+
+  @override
+  String get totalCurrent => 'التيار الكلي';
+
+  @override
+  String currentIn(String name) {
+    return 'التيار في $name';
+  }
+
+  @override
+  String get equivalentResistance => 'المقاومة المكافئة';
+
+  @override
+  String get branchVoltage => 'الجهد على الفروع';
+
+  @override
+  String get decrease => 'إنقاص';
+
+  @override
+  String get increase => 'زيادة';
+
+  @override
+  String get rateApp => 'قيّم التطبيق';
+
+  @override
+  String get rateAppSubtitle => 'أعجبك؟ تقييمك يساعدنا كثيرًا';
+
+  @override
+  String get shareApp => 'شارك التطبيق';
+
+  @override
+  String get shareAppSubtitle => 'أرسله لصديق يحب الإلكترونيات';
+
+  @override
+  String get shareAppMessage =>
+      'تطبيق Electronics: حاسبات وأطراف القطع ودروس للمبتدئين في الإلكترونيات. مجاني على أندرويد وآيفون:';
+
+  @override
+  String get linkCopied => 'تم نسخ الرابط';
+
+  @override
+  String get enjoyAppTitle => 'هل أعجبك التطبيق؟';
+
+  @override
+  String get enjoyAppBody =>
+      'قيّمه على المتجر أو شاركه مع صديق يحب الإلكترونيات، فهذا يساعدنا كثيرًا.';
+
+  @override
+  String get rateButton => 'قيّم';
+
+  @override
+  String get shareWithFriends => 'شارك مع أصدقائك';
+
+  @override
+  String get photoComingSoon => 'الصورة قريبًا';
 }

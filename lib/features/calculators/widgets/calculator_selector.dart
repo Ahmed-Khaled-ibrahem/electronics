@@ -56,6 +56,10 @@ class _CalculatorSelectorState extends State<CalculatorSelector> {
                 onOpen: () => setState(() => _open = true),
                 onClose: () => setState(() => _open = false),
                 consumeOutsideTaps: true,
+                // The list is long enough to scroll; with swipe-to-select on,
+                // a scroll drag would pick the item under the finger on
+                // release. Only taps select.
+                enableSwipe: false,
                 constraints: BoxConstraints(
                   minWidth: width,
                   maxWidth: width,

@@ -15,16 +15,31 @@ abstract final class Launcher {
 
   /// The developer's page on the App Store (Apple platforms) or Google Play.
   static Future<void> openDeveloperStorePage(AppLocalizations l10n) {
-    final isApple =
-        !kIsWeb &&
-        (defaultTargetPlatform == TargetPlatform.iOS ||
-            defaultTargetPlatform == TargetPlatform.macOS);
     return openUrl(
-      isApple
+      _isApple
           ? AppConstants.appStoreDeveloperUrl
           : AppConstants.playStoreDeveloperUrl,
       l10n,
     );
+  }
+
+  /// This app's page in the store, ready for a review: the Play Store app on
+  /// Android (falling back to the web page), the "Write a Review" sheet on
+  /// Apple platforms, and the Play Store web page elsewhere.
+  static Future<void> openRateApp(AppLocalizations l10n) async {
+    if (_isApple) {
+      return openUrl(
+        '${AppConstants.appStoreAppUrl}?action=write-review',
+        l10n,
+      );
+    }
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      final market = Uri.parse(
+        'market://details?id=${AppConstants.androidPackageId}',
+      );
+      if (await _launch(market)) return;
+    }
+    return openUrl(AppConstants.playStoreAppUrl, l10n);
   }
 
   /// Opens the mail app; if none is available, copies the address instead.
@@ -34,6 +49,11 @@ abstract final class Launcher {
     await Clipboard.setData(ClipboardData(text: email));
     AppToast.info(l10n.emailCopied);
   }
+
+  static bool get _isApple =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS);
 
   static Future<bool> _launch(Uri uri) async {
     try {

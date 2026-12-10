@@ -919,4 +919,248 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mqttStep3 =>
       'Tap Add board, paste the MAC and chat with your board from anywhere.';
+
+  @override
+  String get calcPower => 'Resistor Power';
+
+  @override
+  String get calcPowerDesc => 'Heat in a resistor and the rating to buy';
+
+  @override
+  String get calcFilter => 'RC / RL Filter';
+
+  @override
+  String get calcFilterDesc => 'Low-pass and high-pass cutoff and response';
+
+  @override
+  String get calcLc => 'LC Resonance';
+
+  @override
+  String get calcLcDesc => 'Resonant frequency of a coil and a capacitor';
+
+  @override
+  String get calcZener => 'Zener Regulator';
+
+  @override
+  String get calcZenerDesc => 'Series resistor and Zener power';
+
+  @override
+  String get calcPack => 'Battery Pack';
+
+  @override
+  String get calcPackDesc => 'Cells in series and parallel';
+
+  @override
+  String get calcWireSize => 'Wire Size';
+
+  @override
+  String get calcWireSizeDesc => 'Thinnest wire for an allowed voltage drop';
+
+  @override
+  String get calcDecibel => 'Decibels';
+
+  @override
+  String get calcDecibelDesc => 'dB, power and voltage ratios, dBm';
+
+  @override
+  String get calcWavelength => 'Wavelength';
+
+  @override
+  String get calcWavelengthDesc => 'Frequency ⇄ wavelength and antenna length';
+
+  @override
+  String get calcCurrentDivider => 'Current Divider';
+
+  @override
+  String get calcCurrentDividerDesc => 'How current splits between branches';
+
+  @override
+  String get knownValue => 'Known value';
+
+  @override
+  String get powerDissipated => 'Power dissipated';
+
+  @override
+  String get safetyMarginNote => 'Rating chosen at twice the dissipated power';
+
+  @override
+  String get lowPass => 'Low-pass';
+
+  @override
+  String get highPass => 'High-pass';
+
+  @override
+  String get signalFrequency => 'Signal frequency';
+
+  @override
+  String get phaseShift => 'Phase shift';
+
+  @override
+  String get outputLevel => 'Output level';
+
+  @override
+  String get resonantFrequency => 'Resonant frequency';
+
+  @override
+  String get angularFrequency => 'Angular frequency (ω)';
+
+  @override
+  String get reactanceAtResonance => 'Reactance at resonance';
+
+  @override
+  String get characteristicImpedance => 'Characteristic impedance';
+
+  @override
+  String get zenerVoltage => 'Zener voltage';
+
+  @override
+  String get zenerMinCurrent => 'Minimum Zener current';
+
+  @override
+  String get seriesResistor => 'Series resistor';
+
+  @override
+  String get zenerPowerNoLoad => 'Zener power (no load)';
+
+  @override
+  String get resistorPower => 'Resistor power';
+
+  @override
+  String get zenerInputTooLow =>
+      'Input voltage must be higher than the Zener voltage';
+
+  @override
+  String get zenerStandardNote =>
+      'Rounded down to E12 so the Zener always gets enough current';
+
+  @override
+  String get cellType => 'Cell type';
+
+  @override
+  String get chemistryAlkaline => 'Alkaline';
+
+  @override
+  String get cellCapacity => 'Cell capacity';
+
+  @override
+  String get cellsInSeries => 'Cells in series (S)';
+
+  @override
+  String get stringsInParallel => 'Strings in parallel (P)';
+
+  @override
+  String get packVoltage => 'Pack voltage (nominal)';
+
+  @override
+  String get fullVoltage => 'Fully charged';
+
+  @override
+  String get emptyVoltage => 'Empty (cutoff)';
+
+  @override
+  String get packCapacity => 'Pack capacity';
+
+  @override
+  String get packEnergy => 'Energy';
+
+  @override
+  String get cellCount => 'Cells';
+
+  @override
+  String get maxDrop => 'Allowed drop';
+
+  @override
+  String get minimumWire => 'Minimum wire size';
+
+  @override
+  String get noWireFits => 'Even 4/0 AWG is too thin for this drop';
+
+  @override
+  String get powerRatio => 'Power ratio';
+
+  @override
+  String get voltageRatio => 'Voltage ratio';
+
+  @override
+  String get linkedFieldsHint => 'Type in any field; the others follow.';
+
+  @override
+  String get absolutePower => 'Absolute power (dBm)';
+
+  @override
+  String get rmsInto50 => 'RMS voltage into 50 Ω';
+
+  @override
+  String get peakToPeakInto50 => 'Peak-to-peak into 50 Ω';
+
+  @override
+  String get wavelength => 'Wavelength';
+
+  @override
+  String get velocityFactor => 'Velocity factor';
+
+  @override
+  String get velocityFactorHint =>
+      '1 in air, about 0.66 in coax, 0.95 for wire antennas';
+
+  @override
+  String get halfWave => 'Half wave (λ/2)';
+
+  @override
+  String get quarterWave => 'Quarter wave (λ/4)';
+
+  @override
+  String get totalCurrent => 'Total current';
+
+  @override
+  String currentIn(String name) {
+    return 'Current in $name';
+  }
+
+  @override
+  String get equivalentResistance => 'Equivalent resistance';
+
+  @override
+  String get branchVoltage => 'Voltage across branches';
+
+  @override
+  String get decrease => 'Decrease';
+
+  @override
+  String get increase => 'Increase';
+
+  @override
+  String get rateApp => 'Rate the app';
+
+  @override
+  String get rateAppSubtitle => 'Enjoying it? A review helps a lot';
+
+  @override
+  String get shareApp => 'Share the app';
+
+  @override
+  String get shareAppSubtitle => 'Send it to a friend who builds electronics';
+
+  @override
+  String get shareAppMessage =>
+      'Electronics: calculators, pinouts and beginner lessons for makers. Free on Android and iPhone:';
+
+  @override
+  String get linkCopied => 'Link copied to clipboard';
+
+  @override
+  String get enjoyAppTitle => 'Enjoying the app?';
+
+  @override
+  String get enjoyAppBody =>
+      'Rate it on the store or share it with a friend who builds electronics. It really helps.';
+
+  @override
+  String get rateButton => 'Rate';
+
+  @override
+  String get shareWithFriends => 'Share with friends';
+
+  @override
+  String get photoComingSoon => 'Photo coming soon';
 }

@@ -11,6 +11,7 @@ class RefItemMeta {
     required this.summary,
     required this.tags,
     this.image,
+    this.imageExists = false,
   });
 
   final String id;
@@ -20,8 +21,14 @@ class RefItemMeta {
   final LocalizedText summary;
   final List<String> tags;
 
-  /// Optional image under `assets/reference/images/`, shown in lists.
+  /// Optional photo of the part, relative to `assets/reference/` (for
+  /// example `images/parts/ds18b20.jpg`). Shown at the top of the article
+  /// and as a thumbnail in lists.
   final String? image;
+
+  /// Whether [image] is actually bundled. When it isn't (yet), the article
+  /// shows a placeholder and lists show no thumbnail.
+  final bool imageExists;
 
   bool matches(String query, String languageCode) {
     final q = query.trim().toLowerCase();

@@ -11,13 +11,15 @@ import '../widgets/error_view.dart';
 import 'content_providers.dart';
 import 'widgets/credit_note.dart';
 import 'widgets/favorite_button.dart';
+import 'widgets/part_photo.dart';
 import 'widgets/ref_block_view.dart';
 import 'widgets/reference_message.dart';
 import 'widgets/tag_chip.dart';
 import '../widgets/app_sliver_nav_bar.dart';
 import '../widgets/app_divider.dart';
 
-/// One reference article: title, folder, tags, then its content blocks.
+/// One reference article: title, folder, tags, part photo, then its content
+/// blocks.
 class ItemScreen extends ConsumerWidget {
   const ItemScreen({super.key, required this.itemId});
 
@@ -85,6 +87,10 @@ class ItemScreen extends ConsumerWidget {
                           for (final t in meta.tags) TagChip(label: t),
                         ],
                       ),
+                    ],
+                    if (meta.image != null) ...[
+                      AppSizes.lg.verticalSpace,
+                      PartPhoto(item: meta),
                     ],
                     const AppDivider(height: 32),
                   ],

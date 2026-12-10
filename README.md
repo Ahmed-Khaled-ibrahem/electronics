@@ -10,3 +10,5 @@ Datasheet summarizer
 My components: track your parts stock
 Project notes, BOM (bill of materials) and cost calculator
 Shopping list with links to stores
+
+

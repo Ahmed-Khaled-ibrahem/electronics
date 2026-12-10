@@ -4,6 +4,7 @@ title: DHT22 (AM2302)
 summary: Temperature and humidity sensor on a single data wire
 tags: [sensor, temperature, humidity, dht]
 order: 1
+image: images/parts/dht22.jpg
 ---
 ## Specs
 | Item | Value |

@@ -21,14 +21,30 @@
 - id: sensors
   icon: sensors
   order: 3
-  title: {en: Sensor guides, ar: أدلة الحساسات}
+  title: {en: Sensors, ar: الحساسات}
   description:
     en: Wiring and ready-to-run code
     ar: التوصيل وكود جاهز للتشغيل
 
+- id: displays
+  icon: display
+  order: 4
+  title: {en: Displays, ar: الشاشات}
+  description:
+    en: I2C character LCDs and OLED screens, wiring and code
+    ar: شاشات LCD الحرفية عبر I2C وشاشات OLED، التوصيل والكود
+
+- id: modules
+  icon: motor
+  order: 5
+  title: {en: Modules & motors, ar: الوحدات والمحركات}
+  description:
+    en: Motor drivers, relays, real-time clocks and servos
+    ar: مشغلات المحركات والريليهات وساعات الوقت الحقيقي والسيرفو
+
 - id: symbols
   icon: schema
-  order: 4
+  order: 6
   title: {en: Schematic symbols, ar: رموز المخططات}
   description:
     en: A dictionary of circuit diagram symbols
@@ -36,7 +52,7 @@
 
 - id: logic
   icon: logic
-  order: 5
+  order: 7
   title: {en: Logic gates, ar: البوابات المنطقية}
   description:
     en: Symbols, expressions and truth tables
@@ -44,7 +60,7 @@
 
 - id: ics
   icon: chip
-  order: 6
+  order: 8
   title: {en: Common ICs, ar: دوائر متكاملة شائعة}
   description:
     en: 555, 741, LM317, 74HC595, ULN2003
@@ -52,7 +68,7 @@
 
 - id: protocols
   icon: protocol
-  order: 7
+  order: 9
   title: {en: Communication protocols, ar: بروتوكولات الاتصال}
   description:
     en: I2C, SPI and UART explained simply
@@ -60,7 +76,7 @@
 
 - id: bluetooth
   icon: bluetooth
-  order: 8
+  order: 10
   title: {en: Bluetooth & internet, ar: البلوتوث والإنترنت}
   description:
     en: Set up ESP32 BLE, HC-05 / HC-06 and ESP32 MQTT for the terminals

@@ -1777,6 +1777,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap Add board, paste the MAC and chat with your board from anywhere.'**
   String get mqttStep3;
+
+  /// No description provided for @calcPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistor Power'**
+  String get calcPower;
+
+  /// No description provided for @calcPowerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Heat in a resistor and the rating to buy'**
+  String get calcPowerDesc;
+
+  /// No description provided for @calcFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'RC / RL Filter'**
+  String get calcFilter;
+
+  /// No description provided for @calcFilterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-pass and high-pass cutoff and response'**
+  String get calcFilterDesc;
+
+  /// No description provided for @calcLc.
+  ///
+  /// In en, this message translates to:
+  /// **'LC Resonance'**
+  String get calcLc;
+
+  /// No description provided for @calcLcDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Resonant frequency of a coil and a capacitor'**
+  String get calcLcDesc;
+
+  /// No description provided for @calcZener.
+  ///
+  /// In en, this message translates to:
+  /// **'Zener Regulator'**
+  String get calcZener;
+
+  /// No description provided for @calcZenerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Series resistor and Zener power'**
+  String get calcZenerDesc;
+
+  /// No description provided for @calcPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery Pack'**
+  String get calcPack;
+
+  /// No description provided for @calcPackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cells in series and parallel'**
+  String get calcPackDesc;
+
+  /// No description provided for @calcWireSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Wire Size'**
+  String get calcWireSize;
+
+  /// No description provided for @calcWireSizeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinnest wire for an allowed voltage drop'**
+  String get calcWireSizeDesc;
+
+  /// No description provided for @calcDecibel.
+  ///
+  /// In en, this message translates to:
+  /// **'Decibels'**
+  String get calcDecibel;
+
+  /// No description provided for @calcDecibelDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'dB, power and voltage ratios, dBm'**
+  String get calcDecibelDesc;
+
+  /// No description provided for @calcWavelength.
+  ///
+  /// In en, this message translates to:
+  /// **'Wavelength'**
+  String get calcWavelength;
+
+  /// No description provided for @calcWavelengthDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency ⇄ wavelength and antenna length'**
+  String get calcWavelengthDesc;
+
+  /// No description provided for @calcCurrentDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Divider'**
+  String get calcCurrentDivider;
+
+  /// No description provided for @calcCurrentDividerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'How current splits between branches'**
+  String get calcCurrentDividerDesc;
+
+  /// No description provided for @knownValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Known value'**
+  String get knownValue;
+
+  /// No description provided for @powerDissipated.
+  ///
+  /// In en, this message translates to:
+  /// **'Power dissipated'**
+  String get powerDissipated;
+
+  /// No description provided for @safetyMarginNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating chosen at twice the dissipated power'**
+  String get safetyMarginNote;
+
+  /// No description provided for @lowPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-pass'**
+  String get lowPass;
+
+  /// No description provided for @highPass.
+  ///
+  /// In en, this message translates to:
+  /// **'High-pass'**
+  String get highPass;
+
+  /// No description provided for @signalFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal frequency'**
+  String get signalFrequency;
+
+  /// No description provided for @phaseShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase shift'**
+  String get phaseShift;
+
+  /// No description provided for @outputLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Output level'**
+  String get outputLevel;
+
+  /// No description provided for @resonantFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Resonant frequency'**
+  String get resonantFrequency;
+
+  /// No description provided for @angularFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Angular frequency (ω)'**
+  String get angularFrequency;
+
+  /// No description provided for @reactanceAtResonance.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactance at resonance'**
+  String get reactanceAtResonance;
+
+  /// No description provided for @characteristicImpedance.
+  ///
+  /// In en, this message translates to:
+  /// **'Characteristic impedance'**
+  String get characteristicImpedance;
+
+  /// No description provided for @zenerVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Zener voltage'**
+  String get zenerVoltage;
+
+  /// No description provided for @zenerMinCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum Zener current'**
+  String get zenerMinCurrent;
+
+  /// No description provided for @seriesResistor.
+  ///
+  /// In en, this message translates to:
+  /// **'Series resistor'**
+  String get seriesResistor;
+
+  /// No description provided for @zenerPowerNoLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Zener power (no load)'**
+  String get zenerPowerNoLoad;
+
+  /// No description provided for @resistorPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistor power'**
+  String get resistorPower;
+
+  /// No description provided for @zenerInputTooLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Input voltage must be higher than the Zener voltage'**
+  String get zenerInputTooLow;
+
+  /// No description provided for @zenerStandardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded down to E12 so the Zener always gets enough current'**
+  String get zenerStandardNote;
+
+  /// No description provided for @cellType.
+  ///
+  /// In en, this message translates to:
+  /// **'Cell type'**
+  String get cellType;
+
+  /// No description provided for @chemistryAlkaline.
+  ///
+  /// In en, this message translates to:
+  /// **'Alkaline'**
+  String get chemistryAlkaline;
+
+  /// No description provided for @cellCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Cell capacity'**
+  String get cellCapacity;
+
+  /// No description provided for @cellsInSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Cells in series (S)'**
+  String get cellsInSeries;
+
+  /// No description provided for @stringsInParallel.
+  ///
+  /// In en, this message translates to:
+  /// **'Strings in parallel (P)'**
+  String get stringsInParallel;
+
+  /// No description provided for @packVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack voltage (nominal)'**
+  String get packVoltage;
+
+  /// No description provided for @fullVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully charged'**
+  String get fullVoltage;
+
+  /// No description provided for @emptyVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty (cutoff)'**
+  String get emptyVoltage;
+
+  /// No description provided for @packCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack capacity'**
+  String get packCapacity;
+
+  /// No description provided for @packEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get packEnergy;
+
+  /// No description provided for @cellCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cells'**
+  String get cellCount;
+
+  /// No description provided for @maxDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed drop'**
+  String get maxDrop;
+
+  /// No description provided for @minimumWire.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum wire size'**
+  String get minimumWire;
+
+  /// No description provided for @noWireFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Even 4/0 AWG is too thin for this drop'**
+  String get noWireFits;
+
+  /// No description provided for @powerRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Power ratio'**
+  String get powerRatio;
+
+  /// No description provided for @voltageRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage ratio'**
+  String get voltageRatio;
+
+  /// No description provided for @linkedFieldsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type in any field; the others follow.'**
+  String get linkedFieldsHint;
+
+  /// No description provided for @absolutePower.
+  ///
+  /// In en, this message translates to:
+  /// **'Absolute power (dBm)'**
+  String get absolutePower;
+
+  /// No description provided for @rmsInto50.
+  ///
+  /// In en, this message translates to:
+  /// **'RMS voltage into 50 Ω'**
+  String get rmsInto50;
+
+  /// No description provided for @peakToPeakInto50.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak-to-peak into 50 Ω'**
+  String get peakToPeakInto50;
+
+  /// No description provided for @wavelength.
+  ///
+  /// In en, this message translates to:
+  /// **'Wavelength'**
+  String get wavelength;
+
+  /// No description provided for @velocityFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Velocity factor'**
+  String get velocityFactor;
+
+  /// No description provided for @velocityFactorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1 in air, about 0.66 in coax, 0.95 for wire antennas'**
+  String get velocityFactorHint;
+
+  /// No description provided for @halfWave.
+  ///
+  /// In en, this message translates to:
+  /// **'Half wave (λ/2)'**
+  String get halfWave;
+
+  /// No description provided for @quarterWave.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter wave (λ/4)'**
+  String get quarterWave;
+
+  /// No description provided for @totalCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total current'**
+  String get totalCurrent;
+
+  /// No description provided for @currentIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Current in {name}'**
+  String currentIn(String name);
+
+  /// No description provided for @equivalentResistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Equivalent resistance'**
+  String get equivalentResistance;
+
+  /// No description provided for @branchVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage across branches'**
+  String get branchVoltage;
+
+  /// No description provided for @decrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get decrease;
+
+  /// No description provided for @increase.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get increase;
+
+  /// No description provided for @rateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the app'**
+  String get rateApp;
+
+  /// No description provided for @rateAppSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying it? A review helps a lot'**
+  String get rateAppSubtitle;
+
+  /// No description provided for @shareApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the app'**
+  String get shareApp;
+
+  /// No description provided for @shareAppSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to a friend who builds electronics'**
+  String get shareAppSubtitle;
+
+  /// No description provided for @shareAppMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Electronics: calculators, pinouts and beginner lessons for makers. Free on Android and iPhone:'**
+  String get shareAppMessage;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied to clipboard'**
+  String get linkCopied;
+
+  /// No description provided for @enjoyAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying the app?'**
+  String get enjoyAppTitle;
+
+  /// No description provided for @enjoyAppBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate it on the store or share it with a friend who builds electronics. It really helps.'**
+  String get enjoyAppBody;
+
+  /// No description provided for @rateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get rateButton;
+
+  /// No description provided for @shareWithFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with friends'**
+  String get shareWithFriends;
+
+  /// No description provided for @photoComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo coming soon'**
+  String get photoComingSoon;
 }
 
 class _AppLocalizationsDelegate

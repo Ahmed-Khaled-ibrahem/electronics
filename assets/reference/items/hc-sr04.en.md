@@ -4,6 +4,7 @@ title: HC-SR04 ultrasonic
 summary: Measures distance from 2 to 400 cm with sound echoes
 tags: [sensor, distance, ultrasonic]
 order: 2
+image: images/parts/hc-sr04.jpg
 ---
 ## How it works
 A 10 µs pulse on **TRIG** sends a 40 kHz burst. **ECHO** then stays HIGH for as long as the sound takes to travel out and back:

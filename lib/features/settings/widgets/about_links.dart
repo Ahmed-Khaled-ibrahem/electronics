@@ -2,11 +2,12 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/extensions/context_extensions.dart';
+import '../../../core/utils/app_sharer.dart';
 import '../../../core/utils/launcher.dart';
 import 'settings_section.dart';
 import 'settings_tile.dart';
 
-/// Store page of the developer's other apps, and contact email.
+/// Rate and share the app, the developer's other apps, and contact email.
 class AboutLinks extends StatelessWidget {
   const AboutLinks({super.key});
 
@@ -16,6 +17,22 @@ class AboutLinks extends StatelessWidget {
     return SettingsSection(
       header: l10n.settingsAbout,
       children: [
+        SettingsTile(
+          icon: CupertinoIcons.star_fill,
+          title: l10n.rateApp,
+          subtitle: l10n.rateAppSubtitle,
+          trailingIcon: CupertinoIcons.arrow_up_right,
+          onTap: () => Launcher.openRateApp(l10n),
+        ),
+        // Builder: the share sheet anchors to this row on iPad/macOS.
+        Builder(
+          builder: (tileContext) => SettingsTile(
+            icon: CupertinoIcons.square_arrow_up,
+            title: l10n.shareApp,
+            subtitle: l10n.shareAppSubtitle,
+            onTap: () => AppSharer.shareApp(tileContext, l10n),
+          ),
+        ),
         SettingsTile(
           icon: CupertinoIcons.bag,
           title: l10n.moreApps,

@@ -8,9 +8,11 @@ import '../../router/app_routes.dart';
 import '../../widgets/pressable_scale.dart';
 import '../models/ref_item_meta.dart';
 import 'favorite_button.dart';
+import 'part_thumbnail.dart';
 import 'tag_chip.dart';
 
-/// List row for an item: title, summary, tags and a favorite toggle.
+/// List row for an item: photo thumbnail (when bundled), title, summary,
+/// tags and a favorite toggle.
 /// [folderLabel] is shown in search results to say where the item lives.
 class ItemTile extends StatelessWidget {
   const ItemTile({super.key, required this.item, this.folderLabel});
@@ -43,6 +45,10 @@ class ItemTile extends StatelessWidget {
         ),
         child: Row(
           children: [
+            if (item.imageExists) ...[
+              PartThumbnail(item: item),
+              AppSizes.md.horizontalSpace,
+            ],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
