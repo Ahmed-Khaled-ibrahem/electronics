@@ -23,7 +23,7 @@ class WelcomeCard extends StatelessWidget {
     final colors = context.colors;
     final l10n = context.l10n;
     final logoSize = 136.r.clamp(116.0, 164.0);
-    final overhang = logoSize * 0.4;
+    final overhang = logoSize * 0.22;
     final endPadding = AppSizes.md.r;
     final bottomPadding = AppSizes.lg.r;
 

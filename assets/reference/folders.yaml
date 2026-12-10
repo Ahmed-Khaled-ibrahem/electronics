@@ -1,6 +1,6 @@
 # Reference folders, shown in this order (by `order`).
 # Remove an entry to hide a folder; its items are hidden too.
-# `icon` is a key from lib/features/reference/widgets/ref_icons.dart.
+# `icon` is a key from lib/core/content/widgets/ref_icons.dart.
 
 - id: pinouts
   icon: developer_board
@@ -61,7 +61,85 @@
 - id: bluetooth
   icon: bluetooth
   order: 8
-  title: {en: Bluetooth, ar: بلوتوث}
+  title: {en: Bluetooth & internet, ar: البلوتوث والإنترنت}
   description:
-    en: Set up ESP32 BLE and HC-05 / HC-06 for the terminals
-    ar: تجهيز ESP32 عبر BLE ووحدات HC-05 / HC-06 للطرفيات
+    en: Set up ESP32 BLE, HC-05 / HC-06 and ESP32 MQTT for the terminals
+    ar: تجهيز ESP32 عبر BLE ووحدات HC-05 / HC-06 وESP32 عبر MQTT للطرفيات
+
+# ── Learn ──────────────────────────────────────────────────────────────────
+# `section: learn` puts these in the app's Learn section (not Reference).
+# Their articles are shortened and edited from the Arduino Documentation
+# (github.com/arduino/docs-content, CC BY-SA 4.0), so they stay under the same
+# license and keep the `credit` line.
+
+- id: learn-start
+  section: learn
+  icon: lightbulb
+  order: 101
+  title: {en: Start here, ar: ابدأ من هنا}
+  description:
+    en: What Arduino is, how a board works and your first upload
+    ar: ما هو Arduino، وكيف تعمل اللوحة، وأول رفع لبرنامج
+  credit: &arduino-credit
+    en: Adapted from the Arduino Documentation (docs.arduino.cc), CC BY-SA 4.0. Text shortened and edited.
+    ar: مقتبس من توثيق Arduino ‏(docs.arduino.cc)، برخصة CC BY-SA 4.0، مع اختصار النص وتعديله.
+
+- id: learn-first-sketches
+  section: learn
+  icon: book
+  order: 102
+  title: {en: First sketches, ar: البرامج الأولى}
+  description:
+    en: Blink, fade, buttons, serial and sound, step by step
+    ar: الوميض والتلاشي والأزرار والاتصال التسلسلي والصوت خطوة بخطوة
+  credit: *arduino-credit
+
+- id: learn-programming
+  section: learn
+  icon: code
+  order: 103
+  title: {en: Programming basics, ar: أساسيات البرمجة}
+  description:
+    en: Variables, functions, conditions, loops, arrays and strings
+    ar: المتغيرات والدوال والشروط والحلقات والمصفوفات والنصوص
+  credit: *arduino-credit
+
+- id: learn-analog
+  section: learn
+  icon: tune
+  order: 104
+  title: {en: Analog & sensors, ar: الإشارات التناظرية والحساسات}
+  description:
+    en: Read sensors, PWM output, calibration and smoothing
+    ar: قراءة الحساسات وخرج PWM والمعايرة وتنعيم القراءات
+  credit: *arduino-credit
+
+- id: learn-electronics
+  section: learn
+  icon: bolt
+  order: 105
+  title: {en: Electronics basics, ar: أساسيات الإلكترونيات}
+  description:
+    en: Pins, voltage levels, multimeter, soldering and motors
+    ar: الأطراف ومستويات الجهد والملتيميتر واللحام والمحركات
+  credit: *arduino-credit
+
+- id: learn-cloud
+  section: learn
+  icon: cloud
+  order: 106
+  title: {en: Arduino Cloud, ar: Arduino Cloud}
+  description:
+    en: Control and monitor your board from a dashboard
+    ar: تحكّم في لوحتك وراقبها من لوحة معلومات على الإنترنت
+  credit: *arduino-credit
+
+- id: learn-esp32
+  section: learn
+  icon: wifi
+  order: 107
+  title: {en: Nano ESP32, ar: Nano ESP32}
+  description:
+    en: Get started with the Arduino board that has Wi-Fi and Bluetooth
+    ar: ابدأ مع لوحة Arduino التي تدعم Wi-Fi والبلوتوث
+  credit: *arduino-credit

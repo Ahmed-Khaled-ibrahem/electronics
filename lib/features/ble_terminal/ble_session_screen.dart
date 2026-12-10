@@ -36,7 +36,7 @@ class BleSessionScreen extends ConsumerWidget {
           terminalId: terminalId,
           onClear: notifier.clear,
           onGuide: () => context.pushNamed(
-            AppRoutes.referenceItem,
+            AppRoutes.contentItem,
             pathParameters: {'itemId': 'ble-uart-esp32'},
           ),
           leadingItems: [

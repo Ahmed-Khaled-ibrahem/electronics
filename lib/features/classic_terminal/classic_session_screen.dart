@@ -35,7 +35,7 @@ class ClassicSessionScreen extends ConsumerWidget {
           terminalId: terminalId,
           onClear: notifier.clear,
           onGuide: () => context.pushNamed(
-            AppRoutes.referenceItem,
+            AppRoutes.contentItem,
             pathParameters: {'itemId': 'hc05-hc06'},
           ),
           leadingItems: [

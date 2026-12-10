@@ -8,8 +8,11 @@ import '../../features/calculators/calculators_screen.dart';
 import '../../features/classic_terminal/classic_session_screen.dart';
 import '../../features/classic_terminal/classic_terminal_screen.dart';
 import '../../features/home/home_screen.dart';
-import '../../features/reference/folder_screen.dart';
-import '../../features/reference/item_screen.dart';
+import '../../features/learn/learn_screen.dart';
+import '../../features/mqtt_terminal/mqtt_session_screen.dart';
+import '../../features/mqtt_terminal/mqtt_terminal_screen.dart';
+import '../content/folder_screen.dart';
+import '../content/item_screen.dart';
 import '../../features/reference/reference_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import 'app_routes.dart';
@@ -42,28 +45,32 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 iosPage(state, const CalculatorsScreen()),
           ),
           GoRoute(
+            path: AppRoutes.learnPath,
+            name: AppRoutes.learn,
+            pageBuilder: (context, state) =>
+                iosPage(state, const LearnScreen()),
+          ),
+          GoRoute(
             path: AppRoutes.referencePath,
             name: AppRoutes.reference,
             pageBuilder: (context, state) =>
                 iosPage(state, const ReferenceScreen()),
-            routes: [
-              GoRoute(
-                path: AppRoutes.referenceFolderPath,
-                name: AppRoutes.referenceFolder,
-                pageBuilder: (context, state) => iosPage(
-                  state,
-                  FolderScreen(folderId: state.pathParameters['folderId']!),
-                ),
-              ),
-              GoRoute(
-                path: AppRoutes.referenceItemPath,
-                name: AppRoutes.referenceItem,
-                pageBuilder: (context, state) => iosPage(
-                  state,
-                  ItemScreen(itemId: state.pathParameters['itemId']!),
-                ),
-              ),
-            ],
+          ),
+          GoRoute(
+            path: AppRoutes.contentFolderPath,
+            name: AppRoutes.contentFolder,
+            pageBuilder: (context, state) => iosPage(
+              state,
+              FolderScreen(folderId: state.pathParameters['folderId']!),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.contentItemPath,
+            name: AppRoutes.contentItem,
+            pageBuilder: (context, state) => iosPage(
+              state,
+              ItemScreen(itemId: state.pathParameters['itemId']!),
+            ),
           ),
           GoRoute(
             path: AppRoutes.blePath,
@@ -97,6 +104,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   state,
                   ClassicSessionScreen(
                     address: state.pathParameters['address']!,
+                    name: state.uri.queryParameters['name'],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: AppRoutes.mqttPath,
+            name: AppRoutes.mqtt,
+            pageBuilder: (context, state) =>
+                iosPage(state, const MqttTerminalScreen()),
+            routes: [
+              GoRoute(
+                path: AppRoutes.mqttSessionPath,
+                name: AppRoutes.mqttSession,
+                pageBuilder: (context, state) => iosPage(
+                  state,
+                  MqttSessionScreen(
+                    mac: state.pathParameters['mac']!.toUpperCase(),
                     name: state.uri.queryParameters['name'],
                   ),
                 ),

@@ -28,12 +28,29 @@ assets/reference/
    translated body (`folder`, `tags`, `order` are taken from the English file).
 
 Remove an item by deleting its files. Add a folder by adding an entry to
-`folders.yaml` (icons: see `lib/features/reference/widgets/ref_icons.dart`).
+`folders.yaml` (icons: see `lib/core/content/widgets/ref_icons.dart`).
+
+Folder options in `folders.yaml`:
+- `section: learn` lists the folder in the app's **Learn** section instead of
+  **Reference** (the default). Each section has its own home, search and
+  favorites; articles of both can link to each other.
+- `credit: {en, ar}` is an attribution line shown under the folder's items and
+  at the end of each of its articles (and, once per distinct line, at the bottom
+  of the section home). It is required for adapted content.
+
+## Learn content
+The `learn-*` folders are shortened and edited from the Arduino Documentation
+(github.com/arduino/docs-content, CC BY-SA 4.0). Edits to them stay under that
+license and must keep the folder's `credit` line. Their images live in
+`images/learn/` (JPEG, max 900 px wide, on white); a new subfolder of
+`images/` must also be listed in `pubspec.yaml`.
 
 ## Writing the body
 Normal Markdown works: `## headings`, **bold**, *italic*, `inline code`,
-lists, tables, `> quotes`, `---`, links and images
-(`![Resistor](images/resistor.svg)`; SVG drawings are tinted for dark mode).
+lists, tables, `> quotes`, `---`, links (`[Blink](ref:ex-blink)` opens another
+item by id) and images
+(`![Resistor](images/resistor.svg)`; SVG drawings are tinted for dark mode;
+PNG/JPEG/GIF are shown full width on white and open a zoom view when tapped).
 
 Special blocks:
 

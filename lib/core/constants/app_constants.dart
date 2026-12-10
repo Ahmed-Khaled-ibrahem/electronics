@@ -21,6 +21,8 @@ abstract final class PrefsKeys {
   static const String language = 'language';
   static const String referenceFavorites = 'reference_favorites';
   static const String terminalSettings = 'terminal_settings';
+  static const String mqttDevices = 'mqtt_devices';
+  static const String mqttBroker = 'mqtt_broker';
 }
 
 /// Hero tags shared between screens.

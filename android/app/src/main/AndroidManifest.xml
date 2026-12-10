@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Internet: MQTT terminal and Google Fonts. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Bluetooth: BLE terminal (universal_ble) and Classic SPP terminal. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission

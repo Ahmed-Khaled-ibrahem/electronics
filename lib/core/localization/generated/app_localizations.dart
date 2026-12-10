@@ -1082,6 +1082,18 @@ abstract class AppLocalizations {
   /// **'Folders'**
   String get folders;
 
+  /// No description provided for @learn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get learn;
+
+  /// No description provided for @learnSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search lessons…'**
+  String get learnSearchHint;
+
   /// No description provided for @itemsCount.
   ///
   /// In en, this message translates to:
@@ -1187,7 +1199,7 @@ abstract class AppLocalizations {
   /// No description provided for @bleTerminal.
   ///
   /// In en, this message translates to:
-  /// **'BLE Terminal'**
+  /// **'BLE'**
   String get bleTerminal;
 
   /// No description provided for @classicTerminal.
@@ -1589,8 +1601,182 @@ abstract class AppLocalizations {
   /// No description provided for @androidOnlyHint.
   ///
   /// In en, this message translates to:
-  /// **'iPhone doesn\'t support Bluetooth Classic serial (SPP). Use the BLE Terminal with an ESP32 or an HM-10 module instead.'**
+  /// **'iPhone doesn\'t support Bluetooth Classic serial (SPP). Use BLE with an ESP32 or an HM-10 module instead.'**
   String get androidOnlyHint;
+
+  /// No description provided for @mqttTerminal.
+  ///
+  /// In en, this message translates to:
+  /// **'MQTT'**
+  String get mqttTerminal;
+
+  /// No description provided for @mqttPublicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public and not secured'**
+  String get mqttPublicTitle;
+
+  /// No description provided for @mqttPublicBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages go through a public internet broker with no password or encryption. Anyone who knows your board\'s MAC address can read them and send it commands. Don\'t send passwords or control anything dangerous.'**
+  String get mqttPublicBody;
+
+  /// No description provided for @yourBoards.
+  ///
+  /// In en, this message translates to:
+  /// **'Your boards'**
+  String get yourBoards;
+
+  /// No description provided for @noBoards.
+  ///
+  /// In en, this message translates to:
+  /// **'No boards yet'**
+  String get noBoards;
+
+  /// No description provided for @noBoardsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your ESP32 by its MAC address. The sketch prints it in the Serial Monitor.'**
+  String get noBoardsHint;
+
+  /// No description provided for @addBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add board'**
+  String get addBoard;
+
+  /// No description provided for @macAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'MAC address'**
+  String get macAddress;
+
+  /// No description provided for @invalidMac.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 12 hex digits, like 24:6F:28:AB:CD:EF'**
+  String get invalidMac;
+
+  /// No description provided for @boardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get boardName;
+
+  /// No description provided for @boardNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Garage ESP32'**
+  String get boardNameHint;
+
+  /// No description provided for @saveAndConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and connect'**
+  String get saveAndConnect;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @broker.
+  ///
+  /// In en, this message translates to:
+  /// **'Broker'**
+  String get broker;
+
+  /// No description provided for @brokerHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get brokerHost;
+
+  /// No description provided for @brokerPort.
+  ///
+  /// In en, this message translates to:
+  /// **'TCP port'**
+  String get brokerPort;
+
+  /// No description provided for @brokerWsPort.
+  ///
+  /// In en, this message translates to:
+  /// **'WebSocket port (web)'**
+  String get brokerWsPort;
+
+  /// No description provided for @brokerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ESP32 sketch must use the same broker host and TCP port.'**
+  String get brokerHint;
+
+  /// No description provided for @useDefaultBroker.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the default broker'**
+  String get useDefaultBroker;
+
+  /// No description provided for @brokerValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Broker: {host}'**
+  String brokerValue(String host);
+
+  /// No description provided for @mqttConnectingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to {host}…'**
+  String mqttConnectingTo(String host);
+
+  /// No description provided for @mqttListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected. Listening to board {mac}'**
+  String mqttListening(String mac);
+
+  /// No description provided for @mqttDeviceOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Board is online'**
+  String get mqttDeviceOnline;
+
+  /// No description provided for @mqttDeviceOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Board is offline. Check its power and Wi-Fi.'**
+  String get mqttDeviceOffline;
+
+  /// No description provided for @mqttStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the MQTT sketch from the setup guide to your ESP32, with your Wi-Fi name and password.'**
+  String get mqttStep1;
+
+  /// No description provided for @mqttStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Serial Monitor at 115200 baud and copy the MAC address it prints.'**
+  String get mqttStep2;
+
+  /// No description provided for @mqttStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add board, paste the MAC and chat with your board from anywhere.'**
+  String get mqttStep3;
 }
 
 class _AppLocalizationsDelegate

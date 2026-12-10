@@ -1,92 +1,18 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../core/animations/app_animations.dart';
-import '../../core/constants/app_sizes.dart';
+import '../../core/content/content_home_view.dart';
+import '../../core/content/models/ref_folder.dart';
 import '../../core/extensions/context_extensions.dart';
-import '../../core/utils/responsive.dart';
-import '../../core/widgets/app_sliver_nav_bar.dart';
-import '../../core/widgets/async_value_view.dart';
-import '../../core/widgets/section_header.dart';
-import '../../core/widgets/sliver_auto_grid.dart';
-import 'models/reference_index.dart';
-import 'reference_providers.dart';
-import 'widgets/favorites_strip.dart';
-import 'widgets/folder_card.dart';
-import 'widgets/reference_search_bar.dart';
-import 'widgets/search_results.dart';
 
-/// Reference home: search, favorites, and the folder grid. All content comes
-/// from `assets/reference/` (see its README).
-class ReferenceScreen extends ConsumerWidget {
+/// Reference home: pinouts, components, ICs, protocols… All content comes
+/// from `assets/reference/` (see its README); Learn has its own home.
+class ReferenceScreen extends StatelessWidget {
   const ReferenceScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final searching = ref.watch(
-      referenceQueryProvider.select((q) => q.trim().isNotEmpty),
-    );
-    final padding = pageHorizontalPadding(context);
-
-    return CupertinoPageScaffold(
-      child: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: AsyncValueView<ReferenceIndex>(
-          value: ref.watch(referenceIndexProvider),
-          skeletonData: ReferenceIndex.placeholder,
-          onRetry: () => ref.invalidate(referenceIndexProvider),
-          builder: (index) => CustomScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            slivers: [
-              AppSliverNavBar(title: context.l10n.reference),
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  padding,
-                  AppSizes.sm.h,
-                  padding,
-                  AppSizes.lg.h,
-                ),
-                sliver: const SliverToBoxAdapter(child: ReferenceSearchBar()),
-              ),
-              if (searching)
-                SliverPadding(
-                  padding: EdgeInsets.symmetric(horizontal: padding),
-                  sliver: SearchResults(index: index),
-                )
-              else ...[
-                SliverToBoxAdapter(child: FavoritesStrip(index: index)),
-                SliverPadding(
-                  padding: EdgeInsets.symmetric(horizontal: padding),
-                  sliver: SliverToBoxAdapter(
-                    child: SectionHeader(title: context.l10n.folders),
-                  ),
-                ),
-                SliverPadding(
-                  padding: EdgeInsets.fromLTRB(
-                    padding,
-                    0,
-                    padding,
-                    AppSizes.xxxl.h,
-                  ),
-                  sliver: SliverAutoGrid(
-                    itemCount: index.folders.length,
-                    spacing: AppSizes.md.r,
-                    itemBuilder: (context, i) {
-                      final folder = index.folders[i];
-                      return FolderCard(
-                        key: ValueKey(folder.id),
-                        folder: folder,
-                        count: index.countIn(folder.id),
-                      ).slideIn(index: i);
-                    },
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ContentHomeView(
+    section: RefFolder.sectionReference,
+    title: context.l10n.reference,
+    searchHint: context.l10n.referenceSearchHint,
+  );
 }

@@ -1,7 +1,7 @@
 ---
 folder: bluetooth
 title: ESP32 BLE UART setup
-summary: Make an ESP32 talk to the BLE Terminal, like a wireless serial port
+summary: Make an ESP32 talk to the app over BLE, like a wireless serial port
 tags: [bluetooth, ble, esp32, uart, nus, terminal]
 order: 1
 ---
@@ -19,7 +19,7 @@ The terminal finds this service by itself. Modules such as **HM-10 / AT-09 / JDY
 ## Steps
 1. Install **Arduino IDE**, add the **esp32 by Espressif** board package, and select your board (for example *ESP32 Dev Module*).
 2. Upload the sketch below.
-3. Open the **BLE Terminal** in this app and tap **Scan**. `ESP32-UART` shows up with a *UART* badge.
+3. Open **BLE** in this app and tap **Scan**. `ESP32-UART` shows up with a *UART* badge.
 4. Tap it. When the status turns **Connected**, type `led on` and press send.
 
 ```tip

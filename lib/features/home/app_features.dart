@@ -14,6 +14,12 @@ final List<AppFeature> appFeatures = [
     routeName: AppRoutes.calculators,
   ),
   AppFeature(
+    id: 'learn',
+    icon: CupertinoIcons.lightbulb,
+    title: (l10n) => l10n.learn,
+    routeName: AppRoutes.learn,
+  ),
+  AppFeature(
     id: 'reference',
     icon: CupertinoIcons.book,
     title: (l10n) => l10n.reference,
@@ -36,4 +42,11 @@ final List<AppFeature> appFeatures = [
       title: (l10n) => l10n.classicTerminal,
       routeName: AppRoutes.classic,
     ),
+  // MQTT over the internet: TCP on devices, WebSockets on web.
+  AppFeature(
+    id: 'mqtt',
+    icon: CupertinoIcons.cloud,
+    title: (l10n) => l10n.mqttTerminal,
+    routeName: AppRoutes.mqtt,
+  ),
 ];

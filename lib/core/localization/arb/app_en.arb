@@ -206,6 +206,8 @@
   "referenceSearchHint": "Search pinouts, ICs, sensors…",
   "favorites": "Favorites",
   "folders": "Folders",
+  "learn": "Learn",
+  "learnSearchHint": "Search lessons…",
   "itemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
   "@itemsCount": {
     "placeholders": {
@@ -237,7 +239,7 @@
   "invalidBlock": "This part of the page could not be shown",
   "notFound": "Not found",
   "clearSearch": "Clear search",
-  "bleTerminal": "BLE Terminal",
+  "bleTerminal": "BLE",
   "classicTerminal": "Bluetooth Classic",
   "terminalMessageHint": "Message",
   "terminalNotConnected": "Not connected",
@@ -342,5 +344,55 @@
   "classicStep2": "Pair it in Android's Bluetooth settings with PIN 1234 or 0000.",
   "classicStep3": "Pick it from the list below and start chatting.",
   "androidOnly": "Available on Android only",
-  "androidOnlyHint": "iPhone doesn't support Bluetooth Classic serial (SPP). Use the BLE Terminal with an ESP32 or an HM-10 module instead."
+  "androidOnlyHint": "iPhone doesn't support Bluetooth Classic serial (SPP). Use BLE with an ESP32 or an HM-10 module instead.",
+  "mqttTerminal": "MQTT",
+  "mqttPublicTitle": "Public and not secured",
+  "mqttPublicBody": "Messages go through a public internet broker with no password or encryption. Anyone who knows your board's MAC address can read them and send it commands. Don't send passwords or control anything dangerous.",
+  "yourBoards": "Your boards",
+  "noBoards": "No boards yet",
+  "noBoardsHint": "Add your ESP32 by its MAC address. The sketch prints it in the Serial Monitor.",
+  "addBoard": "Add board",
+  "macAddress": "MAC address",
+  "invalidMac": "Enter 12 hex digits, like 24:6F:28:AB:CD:EF",
+  "boardName": "Name (optional)",
+  "boardNameHint": "e.g. Garage ESP32",
+  "saveAndConnect": "Save and connect",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "broker": "Broker",
+  "brokerHost": "Host",
+  "brokerPort": "TCP port",
+  "brokerWsPort": "WebSocket port (web)",
+  "brokerHint": "Your ESP32 sketch must use the same broker host and TCP port.",
+  "useDefaultBroker": "Use the default broker",
+  "brokerValue": "Broker: {host}",
+  "@brokerValue": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "mqttConnectingTo": "Connecting to {host}…",
+  "@mqttConnectingTo": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "mqttListening": "Connected. Listening to board {mac}",
+  "@mqttListening": {
+    "placeholders": {
+      "mac": {
+        "type": "String"
+      }
+    }
+  },
+  "mqttDeviceOnline": "Board is online",
+  "mqttDeviceOffline": "Board is offline. Check its power and Wi-Fi.",
+  "mqttStep1": "Upload the MQTT sketch from the setup guide to your ESP32, with your Wi-Fi name and password.",
+  "mqttStep2": "Open the Serial Monitor at 115200 baud and copy the MAC address it prints.",
+  "mqttStep3": "Tap Add board, paste the MAC and chat with your board from anywhere."
 }

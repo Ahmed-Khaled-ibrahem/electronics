@@ -517,6 +517,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get folders => 'Folders';
 
   @override
+  String get learn => 'Learn';
+
+  @override
+  String get learnSearchHint => 'Search lessons…';
+
+  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -586,7 +592,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get bleTerminal => 'BLE Terminal';
+  String get bleTerminal => 'BLE';
 
   @override
   String get classicTerminal => 'Bluetooth Classic';
@@ -812,5 +818,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get androidOnlyHint =>
-      'iPhone doesn\'t support Bluetooth Classic serial (SPP). Use the BLE Terminal with an ESP32 or an HM-10 module instead.';
+      'iPhone doesn\'t support Bluetooth Classic serial (SPP). Use BLE with an ESP32 or an HM-10 module instead.';
+
+  @override
+  String get mqttTerminal => 'MQTT';
+
+  @override
+  String get mqttPublicTitle => 'Public and not secured';
+
+  @override
+  String get mqttPublicBody =>
+      'Messages go through a public internet broker with no password or encryption. Anyone who knows your board\'s MAC address can read them and send it commands. Don\'t send passwords or control anything dangerous.';
+
+  @override
+  String get yourBoards => 'Your boards';
+
+  @override
+  String get noBoards => 'No boards yet';
+
+  @override
+  String get noBoardsHint =>
+      'Add your ESP32 by its MAC address. The sketch prints it in the Serial Monitor.';
+
+  @override
+  String get addBoard => 'Add board';
+
+  @override
+  String get macAddress => 'MAC address';
+
+  @override
+  String get invalidMac => 'Enter 12 hex digits, like 24:6F:28:AB:CD:EF';
+
+  @override
+  String get boardName => 'Name (optional)';
+
+  @override
+  String get boardNameHint => 'e.g. Garage ESP32';
+
+  @override
+  String get saveAndConnect => 'Save and connect';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get broker => 'Broker';
+
+  @override
+  String get brokerHost => 'Host';
+
+  @override
+  String get brokerPort => 'TCP port';
+
+  @override
+  String get brokerWsPort => 'WebSocket port (web)';
+
+  @override
+  String get brokerHint =>
+      'Your ESP32 sketch must use the same broker host and TCP port.';
+
+  @override
+  String get useDefaultBroker => 'Use the default broker';
+
+  @override
+  String brokerValue(String host) {
+    return 'Broker: $host';
+  }
+
+  @override
+  String mqttConnectingTo(String host) {
+    return 'Connecting to $host…';
+  }
+
+  @override
+  String mqttListening(String mac) {
+    return 'Connected. Listening to board $mac';
+  }
+
+  @override
+  String get mqttDeviceOnline => 'Board is online';
+
+  @override
+  String get mqttDeviceOffline =>
+      'Board is offline. Check its power and Wi-Fi.';
+
+  @override
+  String get mqttStep1 =>
+      'Upload the MQTT sketch from the setup guide to your ESP32, with your Wi-Fi name and password.';
+
+  @override
+  String get mqttStep2 =>
+      'Open the Serial Monitor at 115200 baud and copy the MAC address it prints.';
+
+  @override
+  String get mqttStep3 =>
+      'Tap Add board, paste the MAC and chat with your board from anywhere.';
 }

@@ -517,6 +517,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get folders => 'المجلدات';
 
   @override
+  String get learn => 'تعلّم';
+
+  @override
+  String get learnSearchHint => 'ابحث في الدروس…';
+
+  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -590,7 +596,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get clearSearch => 'مسح البحث';
 
   @override
-  String get bleTerminal => 'طرفية BLE';
+  String get bleTerminal => 'BLE';
 
   @override
   String get classicTerminal => 'بلوتوث كلاسيك';
@@ -813,5 +819,106 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get androidOnlyHint =>
-      'لا يدعم الآيفون البلوتوث الكلاسيكي التسلسلي (SPP). استخدم طرفية BLE مع ESP32 أو وحدة HM-10 بدلًا منه.';
+      'لا يدعم الآيفون البلوتوث الكلاسيكي التسلسلي (SPP). استخدم BLE مع ESP32 أو وحدة HM-10 بدلًا منه.';
+
+  @override
+  String get mqttTerminal => 'MQTT';
+
+  @override
+  String get mqttPublicTitle => 'عامة وغير مؤمّنة';
+
+  @override
+  String get mqttPublicBody =>
+      'تمر الرسائل عبر وسيط (Broker) عام على الإنترنت بلا كلمة مرور ولا تشفير. أي شخص يعرف عنوان MAC للوحتك يمكنه قراءتها وإرسال أوامر لها. لا ترسل كلمات مرور ولا تتحكم في أي شيء خطير.';
+
+  @override
+  String get yourBoards => 'لوحاتك';
+
+  @override
+  String get noBoards => 'لا توجد لوحات بعد';
+
+  @override
+  String get noBoardsHint =>
+      'أضف ESP32 بعنوان MAC الخاص به. يطبعه الكود في الشاشة التسلسلية (Serial Monitor).';
+
+  @override
+  String get addBoard => 'إضافة لوحة';
+
+  @override
+  String get macAddress => 'عنوان MAC';
+
+  @override
+  String get invalidMac =>
+      'أدخل 12 رقمًا سداسيًا عشريًا، مثل 24:6F:28:AB:CD:EF';
+
+  @override
+  String get boardName => 'الاسم (اختياري)';
+
+  @override
+  String get boardNameHint => 'مثلًا: ESP32 الجراج';
+
+  @override
+  String get saveAndConnect => 'حفظ واتصال';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get broker => 'الوسيط (Broker)';
+
+  @override
+  String get brokerHost => 'العنوان';
+
+  @override
+  String get brokerPort => 'منفذ TCP';
+
+  @override
+  String get brokerWsPort => 'منفذ WebSocket (للويب)';
+
+  @override
+  String get brokerHint =>
+      'يجب أن يستخدم كود ESP32 نفس عنوان الوسيط ومنفذ TCP.';
+
+  @override
+  String get useDefaultBroker => 'استخدام الوسيط الافتراضي';
+
+  @override
+  String brokerValue(String host) {
+    return 'الوسيط: $host';
+  }
+
+  @override
+  String mqttConnectingTo(String host) {
+    return 'جارٍ الاتصال بـ $host…';
+  }
+
+  @override
+  String mqttListening(String mac) {
+    return 'تم الاتصال. الاستماع إلى اللوحة $mac';
+  }
+
+  @override
+  String get mqttDeviceOnline => 'اللوحة متصلة';
+
+  @override
+  String get mqttDeviceOffline =>
+      'اللوحة غير متصلة. تحقق من الطاقة والواي فاي.';
+
+  @override
+  String get mqttStep1 =>
+      'ارفع كود MQTT من دليل التجهيز إلى ESP32 بعد كتابة اسم شبكة الواي فاي وكلمة مرورها.';
+
+  @override
+  String get mqttStep2 =>
+      'افتح الشاشة التسلسلية على 115200 baud وانسخ عنوان MAC الذي يطبعه.';
+
+  @override
+  String get mqttStep3 =>
+      'اضغط إضافة لوحة، الصق عنوان MAC وتحدث مع لوحتك من أي مكان.';
 }

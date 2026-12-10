@@ -61,7 +61,7 @@ class SetupStepsCard extends StatelessWidget {
           CupertinoButton.tinted(
             sizeStyle: CupertinoButtonSize.medium,
             onPressed: () => context.pushNamed(
-              AppRoutes.referenceItem,
+              AppRoutes.contentItem,
               pathParameters: {'itemId': guideItemId},
             ),
             child: Row(
