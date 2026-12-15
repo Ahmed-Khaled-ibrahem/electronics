@@ -18,8 +18,8 @@ summary: منفذ GPIO في Pi 2/3/4/5 وZero بأرقام BCM والأرقام 
 
 ```python
 # وميض ليد على GPIO17 (الطرف الفعلي 11)
-from gpiozero import LED
-from time import sleep
+  from gpiozero import LED
+  from time import sleep
 
 led = LED(17)
 while True:

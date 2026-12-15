@@ -21,8 +21,8 @@ Pins 27 and 28 (ID_SD/ID_SC) are reserved for HAT identification EEPROMs. Enable
 
 ```python
 # Blink an LED on GPIO17 (physical pin 11)
-from gpiozero import LED
-from time import sleep
+  from gpiozero import LED
+  from time import sleep
 
 led = LED(17)
 while True:
