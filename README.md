@@ -109,6 +109,10 @@ Release and profile builds send crash reports to Sentry, without personal data o
 flutter build apk --dart-define=SENTRY_DSN=<your-dsn>
 ```
 
+## Privacy
+
+See the [Privacy Policy](PRIVACY_POLICY.md).
+
 ## Credits
 
 The Learn lessons are shortened and edited from the [Arduino Documentation](https://github.com/arduino/docs-content), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adapted lessons remain under the same license.
