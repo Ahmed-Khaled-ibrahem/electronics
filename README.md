@@ -111,7 +111,7 @@ flutter build apk --dart-define=SENTRY_DSN=<your-dsn>
 
 ## Privacy
 
-See the [Privacy Policy](privacy.md).
+See the Privacy Policy in [English](docs/privacy.md) or [Arabic](docs/privacy-ar.md).
 
 ## Credits
 
