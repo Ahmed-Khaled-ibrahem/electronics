@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:yaml/yaml.dart';
@@ -9,12 +11,17 @@ import '../models/ref_item_meta.dart';
 import '../models/reference_index.dart';
 import 'block_parser.dart';
 import 'frontmatter.dart';
+import 'item_entry.dart';
 
 /// Reads the reference library from bundled assets.
 ///
 /// * folders come from `assets/reference/folders.yaml`;
 /// * items are every `assets/reference/items/<id>.<lang>.md`, discovered via
-///   the asset manifest, so adding a file needs no code or pubspec change.
+///   the asset manifest, so adding a file needs no code or pubspec change;
+/// * their frontmatter comes from `index.json` (built by
+///   `tool/build_content_index.dart`), so the first open reads one file
+///   instead of every article. Files the index doesn't cover are read
+///   directly, so a stale index only costs speed, never content.
 class ReferenceRepository {
   ReferenceRepository([AssetBundle? bundle]) : _bundle = bundle ?? rootBundle;
 
@@ -45,51 +52,111 @@ class ReferenceRepository {
       (_files[match.group(1)!] ??= {})[match.group(2)!] = path;
     }
 
-    // Frontmatter is merged across languages so each file only needs to
-    // carry its own title/summary; shared fields can live in the .en file.
-    final items = <String, RefItemMeta>{};
     final folderIds = {for (final f in folders) f.id};
+    final prebuilt = await _loadPrebuiltIndex();
+    final items = <String, RefItemMeta>{};
+    final scanned = <String, Map<String, Object?>>{};
+
     await Future.wait([
       for (final MapEntry(key: id, value: langs) in _files.entries)
-        _loadMeta(id, langs, assetSet).then((meta) {
+        () async {
+          // Release: trust the prebuilt entry when it covers the same
+          // language files. Debug always reads the files, so edits show up
+          // at once, and checks the index against them below.
+          var entry = kDebugMode ? null : prebuilt?[id];
+          if (entry == null || !_sameLangs(entry, langs)) {
+            entry = await _scanEntry(id, langs);
+            if (entry != null) scanned[id] = entry;
+          }
+          if (entry == null) return;
+          final meta = _metaFrom(id, entry, assetSet);
           if (meta != null && folderIds.contains(meta.folder)) {
             items[id] = meta;
           }
-        }),
+        }(),
     ]);
+
+    if (kDebugMode) _warnIfStale(prebuilt, scanned);
     return ReferenceIndex(folders: folders, items: items);
   }
 
-  Future<RefItemMeta?> _loadMeta(
+  /// `index.json` items, or null when it is missing, unreadable or of
+  /// another version (then every file is read, as before).
+  Future<Map<String, Map<String, Object?>>?> _loadPrebuiltIndex() async {
+    try {
+      final json = jsonDecode(await _bundle.loadString('$root/index.json'));
+      if (json is! Map || json['version'] != contentIndexVersion) return null;
+      return {
+        for (final MapEntry(:key, :value) in (json['items'] as Map).entries)
+          '$key': (value as Map).cast<String, Object?>(),
+      };
+    } on Object {
+      return null;
+    }
+  }
+
+  static bool _sameLangs(
+    Map<String, Object?> entry,
+    Map<String, String> langs,
+  ) {
+    final indexed = (entry['langs'] as List?) ?? const [];
+    return indexed.length == langs.length && indexed.every(langs.containsKey);
+  }
+
+  /// Reads the frontmatter of every language file of [id].
+  Future<Map<String, Object?>?> _scanEntry(
     String id,
     Map<String, String> langs,
-    Set<String> assets,
   ) async {
-    final titles = <String, String>{};
-    final summaries = <String, String>{};
-    final shared = <dynamic, dynamic>{};
+    final byLang = <String, Map<dynamic, dynamic>>{};
     for (final MapEntry(key: lang, value: path) in langs.entries) {
       try {
-        final meta = splitFrontmatter(await _bundle.loadString(path)).meta;
-        if (lang == 'en' || shared.isEmpty) shared.addAll(meta);
-        if (meta['title'] != null) titles[lang] = '${meta['title']}';
-        if (meta['summary'] != null) summaries[lang] = '${meta['summary']}';
+        byLang[lang] = splitFrontmatter(await _bundle.loadString(path)).meta;
       } on Object catch (e) {
         debugPrint('Reference: skipping $path ($e)');
       }
     }
-    if (shared['folder'] == null) return null;
-    final image = shared['image'] as String?;
+    return buildItemEntry(byLang);
+  }
+
+  RefItemMeta? _metaFrom(
+    String id,
+    Map<String, Object?> entry,
+    Set<String> assets,
+  ) {
+    final folder = entry['folder'];
+    if (folder == null) return null;
+    final title = LocalizedText.fromYaml(entry['title']);
+    final image = entry['image'] as String?;
     return RefItemMeta(
       id: id,
-      folder: '${shared['folder']}',
-      order: (shared['order'] as num?)?.toInt() ?? 999,
-      title: titles.isEmpty ? LocalizedText({'en': id}) : LocalizedText(titles),
-      summary: LocalizedText(summaries),
-      tags: [for (final t in (shared['tags'] as List?) ?? const []) '$t'],
+      folder: '$folder',
+      order: (entry['order'] as num?)?.toInt() ?? 999,
+      title: title.values.isEmpty ? LocalizedText({'en': id}) : title,
+      summary: LocalizedText.fromYaml(entry['summary']),
+      tags: [for (final t in (entry['tags'] as List?) ?? const []) '$t'],
       image: image,
       imageExists: image != null && assets.contains('$root/$image'),
     );
+  }
+
+  /// Debug only: says so when index.json no longer matches the files.
+  void _warnIfStale(
+    Map<String, Map<String, Object?>>? prebuilt,
+    Map<String, Map<String, Object?>> scanned,
+  ) {
+    final stale =
+        prebuilt == null ||
+        prebuilt.length != scanned.length ||
+        scanned.entries.any(
+          (e) => jsonEncode(prebuilt[e.key]) != jsonEncode(e.value),
+        );
+    if (stale) {
+      debugPrint(
+        '⚠️ assets/reference/index.json is out of date. '
+        'Run: dart run tool/build_content_index.dart',
+      );
+    }
   }
 
   /// The parsed body of [id] in [languageCode], falling back to English.

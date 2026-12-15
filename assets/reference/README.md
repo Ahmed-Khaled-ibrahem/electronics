@@ -9,7 +9,14 @@ assets/reference/
   items/<id>.en.md    one article per language (English is required)
   items/<id>.ar.md    optional Arabic version (falls back to English)
   images/             pictures and SVG drawings used by articles
+  index.json          generated: every article's frontmatter (don't edit)
 ```
+
+After adding, removing or changing the frontmatter of an article, run
+`dart run tool/build_content_index.dart` from the project root. The app reads
+`index.json` on first open instead of every Markdown file. If you forget, the
+content is still correct (files missing from the index are read directly),
+only slower, and debug runs print a warning saying the index is out of date.
 
 ## Add an item
 1. Create `items/my-part.en.md` (the file name before `.en.md` is the item id:
