@@ -1,11 +1,11 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/extensions/context_extensions.dart';
-import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/pressable_scale.dart';
 import '../models/app_feature.dart';
 
@@ -32,7 +32,7 @@ class FeatureTile extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: AppSizes.sm.r,
-            vertical: AppSizes.lg.r,
+            vertical: AppSizes.xxl.r,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

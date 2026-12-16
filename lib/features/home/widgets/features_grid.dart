@@ -3,13 +3,14 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../core/animations/app_animations.dart';
 import '../../../core/constants/app_sizes.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/sliver_auto_grid.dart';
 import '../models/app_feature.dart';
 import 'feature_tile.dart';
 import 'features_empty_state.dart';
 
-/// Sliver grid of features. Columns adapt to the width automatically
-/// (max tile extent), so it works from small phones to desktop.
+/// Sliver grid of features: 3 columns on tablets, open foldables and phones
+/// in landscape, otherwise as many as fit the width (max tile extent).
 class FeaturesGrid extends StatelessWidget {
   const FeaturesGrid({super.key, required this.features});
 
@@ -24,6 +25,7 @@ class FeaturesGrid extends StatelessWidget {
     return SliverAutoGrid(
       itemCount: features.length,
       maxItemWidth: 180,
+      columns: isWideMobileDevice(context) ? 3 : null,
       spacing: AppSizes.md.r,
       itemBuilder: (context, i) => FeatureTile(
         key: ValueKey(features[i].id),

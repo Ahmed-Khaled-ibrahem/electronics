@@ -9,7 +9,7 @@ import 'equal_height_row.dart';
 /// whatever the font, language, text scale or screen size.
 ///
 /// The column count comes from the available width and [maxItemWidth]
-/// (at least [minColumns]). Rows are built lazily.
+/// (at least [minColumns]), unless [columns] fixes it. Rows are built lazily.
 class SliverAutoGrid extends StatelessWidget {
   const SliverAutoGrid({
     super.key,
@@ -17,6 +17,7 @@ class SliverAutoGrid extends StatelessWidget {
     required this.itemBuilder,
     this.maxItemWidth = 240,
     this.minColumns = 2,
+    this.columns,
     this.spacing = 12,
   });
 
@@ -24,6 +25,9 @@ class SliverAutoGrid extends StatelessWidget {
   final IndexedWidgetBuilder itemBuilder;
   final double maxItemWidth;
   final int minColumns;
+
+  /// Exact column count; null picks it from the width.
+  final int? columns;
   final double spacing;
 
   @override
@@ -31,10 +35,12 @@ class SliverAutoGrid extends StatelessWidget {
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.crossAxisExtent;
-        final columns = math.max(
-          minColumns,
-          ((width + spacing) / (maxItemWidth + spacing)).ceil(),
-        );
+        final columns =
+            this.columns ??
+            math.max(
+              minColumns,
+              ((width + spacing) / (maxItemWidth + spacing)).ceil(),
+            );
         final rows = (itemCount / columns).ceil();
 
         return SliverList.builder(

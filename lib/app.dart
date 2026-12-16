@@ -51,10 +51,10 @@ class _ElectronicsAppState extends ConsumerState<ElectronicsApp>
     final router = ref.watch(appRouterProvider);
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
-    final screenType = ScreenType.fromWidth(MediaQuery.sizeOf(context).width);
+    final designSize = designSizeFor(MediaQuery.sizeOf(context));
 
     return ScreenUtilInit(
-      designSize: screenType.designSize,
+      designSize: designSize,
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, _) => CupertinoApp.router(

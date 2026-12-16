@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart';
 
 /// Screen-width breakpoints and the ScreenUtil design size for each.
 ///
@@ -26,6 +29,28 @@ enum ScreenType {
   static ScreenType of(BuildContext context) =>
       fromWidth(MediaQuery.sizeOf(context).width);
 }
+
+/// The ScreenUtil design size for a window of [size].
+///
+/// The phone and tablet designs are portrait. Scaling a landscape window
+/// (a rotated phone, an open or rotated foldable) against them would shrink
+/// every spacing and icon to fit the short side, so landscape uses the window
+/// itself as the design: a scale of 1. 700 is the minimum height ScreenUtil
+/// assumes in `splitScreenMode`.
+Size designSizeFor(Size size) {
+  final type = ScreenType.fromWidth(size.width);
+  if (type != ScreenType.desktop && size.width > size.height) {
+    return Size(size.width, math.max(size.height, 700));
+  }
+  return type.designSize;
+}
+
+/// True on a phone, foldable or tablet whose window is at least tablet wide:
+/// tablets, open foldables and phones in landscape. False on desktop.
+bool isWideMobileDevice(BuildContext context) =>
+    (defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.android) &&
+    ScreenType.of(context) != ScreenType.mobile;
 
 /// Picks a value per screen type, falling back to smaller types.
 T responsiveValue<T>(

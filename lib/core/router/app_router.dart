@@ -41,7 +41,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.homePath,
         name: AppRoutes.home,
-        builder: (context, state) => const HomeScreen(),
+        pageBuilder: (context, state) => iosPage(state, const HomeScreen()),
         routes: [
           GoRoute(
             path: AppRoutes.calculatorsPath,
