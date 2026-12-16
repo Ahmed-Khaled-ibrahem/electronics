@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics – Support</title>
+<meta name="description" content="Support, FAQ and contact for the Electronics app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#0A6CF0;--blue2:#0748B8;--ink:#0A1F4D;--muted:#5B6B8C;--bg:#F2F6FF;--card:#fff;--line:#E1E8F7}
+  @media (prefers-color-scheme:dark){:root{--ink:#EAF0FF;--muted:#9AA8C7;--bg:#070F24;--card:#0F1B3A;--line:#1E2D55}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  html[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+  header{background:radial-gradient(120% 120% at 85% 0%,#3D9BFF 0%,var(--blue) 45%,var(--blue2) 100%);color:#fff;padding:28px 20px 56px}
+  .wrap{max-width:820px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+  .logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px}
+  .lang{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin-top:36px;letter-spacing:-.02em}
+  html[dir=rtl] h1{letter-spacing:0;line-height:1.35}
+  header p{opacity:.9;margin-top:10px;font-size:18px;max-width:560px}
+  main{margin-top:-32px;padding:0 20px 48px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:16px}
+  h2{font-size:22px;margin-bottom:12px}
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .btn{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;text-decoration:none;font-weight:600}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.soft{background:rgba(10,108,240,.1);color:var(--blue)}
+  @media (prefers-color-scheme:dark){.btn.soft{color:#6FB0FF}}
+  details{border-top:1px solid var(--line);padding:14px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p,details ol{color:var(--muted);margin-top:8px}
+  details ol{padding-inline-start:20px}
+  .warn{background:#FFF6E5;color:#7A4B00;border-radius:12px;padding:12px 14px;margin-top:10px}
+  @media (prefers-color-scheme:dark){.warn{background:#3A2A08;color:#FFD48A}}
+  .muted{color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:14px;padding:8px 20px 32px}
+  footer a{color:var(--blue)}
+  [data-lang]{display:none}
+  html[lang=en] [data-lang=en], html[lang=ar] [data-lang=ar]{display:revert}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="logo">⚡</div><span class="app-name">Electronics</span></div>
+      <button class="lang" id="langBtn">العربية</button>
+    </div>
+    <h1 data-lang="en">How can we help?</h1>
+    <h1 data-lang="ar">كيف يمكننا مساعدتك؟</h1>
+    <p data-lang="en">Answers to common questions, and a direct line to the developer.</p>
+    <p data-lang="ar">إجابات عن الأسئلة الشائعة، وتواصل مباشر مع المطوّر.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2 data-lang="en">Contact support</h2>
+    <h2 data-lang="ar">تواصل مع الدعم</h2>
+    <p class="muted" data-lang="en">Found a bug or have an idea? Send a message and include your device model, iOS version and a screenshot if possible. We usually reply within 2 business days.</p>
+    <p class="muted" data-lang="ar">وجدت مشكلة أو لديك فكرة؟ راسلنا واذكر طراز جهازك وإصدار iOS وأرفق لقطة شاشة إن أمكن. نرد عادةً خلال يومي عمل.</p>
+    <div class="contact" style="margin-top:16px">
+      <a class="btn primary email-link" href="#">✉️ <span class="email-text"></span></a>
+      <a class="btn soft" href="https://t.me/iotwithahmed" target="_blank" rel="noopener">💬 Telegram @iotwithahmed</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-lang="en">Frequently asked questions</h2>
+    <h2 data-lang="ar">الأسئلة الشائعة</h2>
+
+    <div data-lang="en">
+      <details><summary>How do I connect my ESP32 with MQTT?</summary>
+        <ol>
+          <li>Upload the MQTT sketch from the in-app setup guide to your ESP32, with your Wi-Fi name and password.</li>
+          <li>Open the Serial Monitor at 115200 baud and copy the MAC address it prints.</li>
+          <li>In the app, open MQTT, tap <b>Add board</b> and paste the MAC address.</li>
+        </ol>
+      </details>
+      <details><summary>Is the MQTT connection secure?</summary>
+        <p>MQTT uses a public internet broker (broker.hivemq.com). Messages are not encrypted or password-protected, and anyone who knows your board's MAC address could read them and send it commands.</p>
+        <p class="warn">Don't send passwords or personal data, and don't control anything dangerous (mains power, locks, heaters) over MQTT.</p>
+      </details>
+      <details><summary>BLE can't find my device</summary>
+        <p>Make sure Bluetooth is on and the app is allowed to use it (iPhone Settings → Electronics → Bluetooth). Check that your board is powered, advertising, close to your phone, and not already connected to another phone.</p>
+      </details>
+      <details><summary>How do I change the language or switch to dark mode?</summary>
+        <p>Tap the settings icon on the home screen. Dark mode can also follow your iPhone's appearance setting.</p>
+      </details>
+      <details><summary>Do I need an account?</summary>
+        <p>No. Everything works without signing up.</p>
+      </details>
+      <details><summary>Does the app collect my data?</summary>
+        <p>No. Your favorites, settings and saved boards stay on your device. See our <a class="privacy-link" href="privacy.html">Privacy Policy</a> for details.</p>
+      </details>
+      <details><summary>A calculator result looks wrong</summary>
+        <p>Double-check the units selected next to each field (Ω / kΩ / MΩ, µF / nF / pF). If it still looks wrong, send us the inputs and a screenshot and we'll fix it.</p>
+      </details>
+    </div>
+
+    <div data-lang="ar">
+      <details><summary>كيف أربط ESP32 عبر MQTT؟</summary>
+        <ol>
+          <li>ارفع كود MQTT من دليل الإعداد داخل التطبيق إلى ESP32 بعد إضافة اسم شبكة الواي فاي وكلمة المرور.</li>
+          <li>افتح الـ Serial Monitor على سرعة 115200 وانسخ عنوان MAC الذي يظهر.</li>
+          <li>في التطبيق افتح MQTT واضغط <b>إضافة لوحة</b> ثم الصق عنوان MAC.</li>
+        </ol>
+      </details>
+      <details><summary>هل اتصال MQTT آمن؟</summary>
+        <p>يستخدم MQTT خادمًا عامًا على الإنترنت (broker.hivemq.com). الرسائل غير مشفرة وبدون كلمة مرور، ويمكن لأي شخص يعرف عنوان MAC الخاص بلوحتك قراءتها وإرسال أوامر لها.</p>
+        <p class="warn">لا ترسل كلمات مرور أو بيانات شخصية، ولا تتحكم في أي شيء خطِر (كهرباء المنزل، الأقفال، السخانات) عبر MQTT.</p>
+      </details>
+      <details><summary>البلوتوث (BLE) لا يجد جهازي</summary>
+        <p>تأكد أن البلوتوث مفعّل وأن التطبيق مسموح له باستخدامه (الإعدادات ← Electronics ← البلوتوث). وتأكد أن اللوحة تعمل وتبث، وقريبة من هاتفك، وغير متصلة بهاتف آخر.</p>
+      </details>
+      <details><summary>كيف أغيّر اللغة أو أفعّل الوضع الليلي؟</summary>
+        <p>اضغط أيقونة الإعدادات في الشاشة الرئيسية. ويمكن للوضع الليلي أن يتبع إعداد المظهر في جهازك.</p>
+      </details>
+      <details><summary>هل أحتاج إلى حساب؟</summary>
+        <p>لا. كل شيء يعمل بدون تسجيل.</p>
+      </details>
+      <details><summary>هل يجمع التطبيق بياناتي؟</summary>
+        <p>لا. المفضلة والإعدادات واللوحات المحفوظة تبقى على جهازك. اطّلع على <a class="privacy-link" href="privacy.html">سياسة الخصوصية</a> للتفاصيل.</p>
+      </details>
+      <details><summary>نتيجة إحدى الحاسبات تبدو خاطئة</summary>
+        <p>تأكد من الوحدات المختارة بجانب كل حقل (Ω / kΩ / MΩ و µF / nF / pF). وإن استمرت المشكلة أرسل لنا القيم المدخلة ولقطة شاشة وسنصلحها.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span data-lang="en">Developed by Ahmed Khaled Ibrahem · </span>
+  <span data-lang="ar">تطوير أحمد خالد إبراهيم · </span>
+  <a class="privacy-link" href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="ar">سياسة الخصوصية</span></a>
+  · <a href="https://dev-ahmed.com">dev-ahmed.com</a>
+</footer>
+
+<script>
+  // ===== EDIT THESE =====
+  const SUPPORT_EMAIL = "ahmedkhaledibrahem@gmail.com";
+  const APP_NAME = "Electronics";
+  const PRIVACY_URL = "/privacy";
+  // ======================
+  document.querySelectorAll(".email-text").forEach(e => e.textContent = SUPPORT_EMAIL);
+  document.querySelectorAll(".email-link").forEach(a => a.href = "mailto:" + SUPPORT_EMAIL + "?subject=" + encodeURIComponent(APP_NAME + " support"));
+  document.querySelectorAll(".app-name").forEach(e => e.textContent = APP_NAME);
+  document.querySelectorAll(".privacy-link").forEach(a => a.href = PRIVACY_URL);
+
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.getElementById("langBtn").textContent = l === "ar" ? "English" : "العربية";
+    document.title = APP_NAME + (l === "ar" ? " – الدعم" : " – Support");
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+  const q = new URLSearchParams(location.search).get("lang");
+  setLang(q || saved || ((navigator.language || "").startsWith("ar") ? "ar" : "en"));
+  document.getElementById("langBtn").onclick = () => setLang(document.documentElement.lang === "ar" ? "en" : "ar");
+</script>
+</body>
+</html>
