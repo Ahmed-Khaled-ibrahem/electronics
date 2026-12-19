@@ -7,11 +7,13 @@ import io.flutter.embedding.engine.FlutterEngine
 class MainActivity : FlutterActivity() {
     private var bluetoothClassic: BluetoothClassicHandler? = null
     private var share: ShareHandler? = null
+    private var permissions: PermissionsHandler? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         bluetoothClassic = BluetoothClassicHandler(this, flutterEngine.dartExecutor.binaryMessenger)
         share = ShareHandler(this, flutterEngine.dartExecutor.binaryMessenger)
+        permissions = PermissionsHandler(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
@@ -19,6 +21,8 @@ class MainActivity : FlutterActivity() {
         bluetoothClassic = null
         share?.dispose()
         share = null
+        permissions?.dispose()
+        permissions = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

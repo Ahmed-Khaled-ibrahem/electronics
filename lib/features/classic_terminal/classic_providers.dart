@@ -10,16 +10,12 @@ import 'classic_bluetooth.dart';
 import 'models/classic_overview.dart';
 import 'models/classic_session_state.dart';
 
-/// Adapter state + paired devices. Asks for the Bluetooth permission the
-/// first time; invalidate it to refresh (after pairing or turning BT on).
+/// Adapter state + paired devices. Never asks for the Bluetooth permission
+/// (the screen's button does); invalidate it to refresh (after pairing or turning BT on).
 final classicOverviewProvider = FutureProvider.autoDispose<ClassicOverview>((
   ref,
 ) async {
-  var state = await ClassicBluetooth.state();
-  if (state == ClassicState.unauthorized &&
-      await ClassicBluetooth.requestPermission()) {
-    state = await ClassicBluetooth.state();
-  }
+  final state = await ClassicBluetooth.state();
   final devices = state == ClassicState.on
       ? await ClassicBluetooth.bondedDevices()
       : const <Never>[];

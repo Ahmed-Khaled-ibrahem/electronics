@@ -2,7 +2,6 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:universal_ble/universal_ble.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../extensions/context_extensions.dart';
 import '../../terminal/widgets/bluetooth_state_view.dart';
@@ -19,14 +18,6 @@ Widget? bleAvailabilityProblem(
 }) {
   final l10n = context.l10n;
   final isIos = defaultTargetPlatform == TargetPlatform.iOS;
-
-  Future<void> allow() async {
-    if (isIos || defaultTargetPlatform == TargetPlatform.macOS) {
-      await launchUrl(Uri.parse('app-settings:'));
-    } else {
-      await ref.read(bleScanProvider.notifier).start();
-    }
-  }
 
   if (state == AvailabilityState.unsupported) {
     return BluetoothStateView(
@@ -53,8 +44,8 @@ Widget? bleAvailabilityProblem(
       icon: CupertinoIcons.lock_shield,
       title: l10n.bluetoothDenied,
       message: l10n.bluetoothDeniedHint,
-      actionLabel: isIos ? l10n.openSettings : l10n.allowAccess,
-      onAction: allow,
+      actionLabel: l10n.allowAccess,
+      onAction: ref.read(bleScanProvider.notifier).requestAccess,
     );
   }
   return null;

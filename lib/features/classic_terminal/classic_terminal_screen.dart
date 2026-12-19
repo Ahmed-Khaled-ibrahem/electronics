@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../core/animations/app_animations.dart';
 import '../../core/constants/app_sizes.dart';
 import '../../core/extensions/context_extensions.dart';
+import '../../core/permissions/bluetooth_permission.dart';
 import '../../core/terminal/widgets/bluetooth_state_view.dart';
 import '../../core/terminal/widgets/setup_steps_card.dart';
 import '../../core/utils/responsive.dart';
@@ -51,7 +52,7 @@ class _ClassicTerminalScreenState extends ConsumerState<ClassicTerminalScreen> {
     if (_supported) ref.invalidate(classicOverviewProvider);
   }
 
-  Future<void> _then(Future<bool> action) async {
+  Future<void> _then(Future<void> action) async {
     await action;
     _refresh();
   }
@@ -76,7 +77,11 @@ class _ClassicTerminalScreenState extends ConsumerState<ClassicTerminalScreen> {
         title: l10n.bluetoothDenied,
         message: l10n.bluetoothDeniedHint,
         actionLabel: l10n.allowAccess,
-        onAction: () => _then(ClassicBluetooth.requestPermission()),
+        onAction: () => _then(
+          ref
+              .read(bluetoothPermissionProvider)
+              .ask(ClassicBluetooth.requestPermission),
+        ),
       ),
       ClassicState.on => PairedDevicesSection(devices: overview.devices),
     };

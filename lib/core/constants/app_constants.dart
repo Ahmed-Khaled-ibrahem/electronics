@@ -30,10 +30,15 @@ abstract final class AppConstants {
       'https://play.google.com/store/apps/details?id=$androidPackageId';
   static const String appStoreAppUrl =
       'https://apps.apple.com/app/id$appStoreId';
+
+  /// Same page, opened directly in the App Store app (iOS only).
+  static const String appStoreReviewUrl =
+      'itms-apps://apps.apple.com/app/id$appStoreId';
 }
 
 /// Keys used for values persisted in [SharedPreferences].
 abstract final class PrefsKeys {
+  static const String bluetoothPermissionAsked = 'bluetooth_permission_asked';
   static const String themeMode = 'theme_mode';
   static const String language = 'language';
   static const String referenceFavorites = 'reference_favorites';

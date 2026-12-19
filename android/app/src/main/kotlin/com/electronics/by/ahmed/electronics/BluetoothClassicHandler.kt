@@ -28,7 +28,7 @@ import java.util.concurrent.Executors
  *
  * Method channel `electronics/bt_classic`:
  *   getState -> "unsupported" | "off" | "unauthorized" | "on"
- *   requestPermission -> Boolean     (BLUETOOTH_CONNECT on Android 12+)
+ *   requestPermission -> Boolean     ("Nearby devices" on Android 12+)
  *   requestEnable -> Boolean         (system "turn on Bluetooth" dialog)
  *   openSettings                     (system Bluetooth settings, to pair)
  *   bondedDevices -> List<{name, address}>
@@ -133,7 +133,11 @@ class BluetoothClassicHandler(
         pendingPermission?.success(false)
         pendingPermission = result
         activity.requestPermissions(
-            arrayOf(Manifest.permission.BLUETOOTH_CONNECT),
+            // SCAN too: one dialog covers both, so the BLE screens don't ask again.
+            arrayOf(
+                Manifest.permission.BLUETOOTH_CONNECT,
+                Manifest.permission.BLUETOOTH_SCAN,
+            ),
             REQUEST_PERMISSION,
         )
     }

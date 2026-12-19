@@ -24,6 +24,14 @@ abstract final class Launcher {
   /// Android (falling back to the web page), the "Write a Review" sheet on
   /// Apple platforms, and the Play Store web page elsewhere.
   static Future<void> openRateApp(AppLocalizations l10n) async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      // Straight to the App Store app: the https link can land in Safari,
+      // which fails where there is no App Store (the simulator).
+      return openUrl(
+        '${AppConstants.appStoreReviewUrl}?action=write-review',
+        l10n,
+      );
+    }
     if (_isApple) {
       return openUrl(
         '${AppConstants.appStoreAppUrl}?action=write-review',

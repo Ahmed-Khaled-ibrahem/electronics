@@ -9,6 +9,7 @@ import '../terminal/widgets/setup_steps_card.dart';
 import '../utils/responsive.dart';
 import '../widgets/app_sliver_nav_bar.dart';
 import 'ble_providers.dart';
+import 'models/ble_scan_state.dart';
 import 'widgets/ble_availability_view.dart';
 import 'widgets/ble_device_section.dart';
 import 'widgets/scan_button.dart';
@@ -38,13 +39,30 @@ class BleDevicePickerScreen extends ConsumerStatefulWidget {
 }
 
 class _BleDevicePickerScreenState extends ConsumerState<BleDevicePickerScreen> {
+  late final AppLifecycleListener _lifecycle;
+
   @override
   void initState() {
     super.initState();
-    // Start scanning right away, and again whenever Bluetooth comes on.
+    _lifecycle = AppLifecycleListener(onResume: _recheckPermission);
+    // Start scanning right away if access was granted, and again whenever Bluetooth comes on.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ref.read(bleScanProvider.notifier).start();
     });
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  /// Back from the system settings, where access may have been allowed.
+  /// Never shows the permission dialog.
+  void _recheckPermission() {
+    if (ref.read(bleScanProvider).problem == ScanProblem.permissionDenied) {
+      ref.read(bleScanProvider.notifier).start();
+    }
   }
 
   @override
