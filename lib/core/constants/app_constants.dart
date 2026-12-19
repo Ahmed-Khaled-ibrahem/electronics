@@ -10,21 +10,26 @@ abstract final class AppConstants {
 
   static const String contactEmail = 'Ahmedkhaledibrahem@gmail.com';
   static const String appStoreDeveloperUrl =
-      'https://apps.apple.com/developer/id0000000000';
+      'https://apps.apple.com/developer/id6847585819';
 
   /// This app's store identifiers, used for "Rate" and "Share".
   /// Android: the applicationId in android/app/build.gradle.kts.
-  /// Apple: the numeric App Store ID (placeholder until the app is listed).
+  /// Apple: the numeric App Store ID.
   static const String androidPackageId = 'com.electronics.by.ahmed.electronics';
-  static const String appStoreId = '0000000000';
+  static const String appStoreId = '6847585817';
+
+  /// Set to true once the app is published on Google Play: it shows "Rate"
+  /// on Android. Until then Android users get the APK from GitHub.
+  static const bool isOnPlayStore = false;
+
+  /// Where "Share" sends Android users.
+  static const String androidDownloadUrl =
+      'https://github.com/Ahmed-Khaled-ibrahem/electronics/releases/latest';
 
   static const String playStoreAppUrl =
       'https://play.google.com/store/apps/details?id=$androidPackageId';
   static const String appStoreAppUrl =
       'https://apps.apple.com/app/id$appStoreId';
-
-  static const String playStoreDeveloperUrl =
-      'https://play.google.com/store/apps/developer?id=Ahmed+Khaled';
 }
 
 /// Keys used for values persisted in [SharedPreferences].

@@ -1157,6 +1157,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'قيّمه على المتجر أو شاركه مع صديق يحب الإلكترونيات، فهذا يساعدنا كثيرًا.';
 
   @override
+  String get enjoyAppBodyShareOnly =>
+      'شاركه مع صديق يحب الإلكترونيات، فهذا يساعدنا كثيرًا.';
+
+  @override
   String get rateButton => 'قيّم';
 
   @override

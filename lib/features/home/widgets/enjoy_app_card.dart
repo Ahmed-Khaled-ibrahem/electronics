@@ -8,7 +8,8 @@ import '../../../core/utils/app_sharer.dart';
 import '../../../core/utils/launcher.dart';
 import '../../../core/widgets/app_card.dart';
 
-/// "Enjoying the app?" card at the end of Home, with Rate and Share buttons.
+/// "Enjoying the app?" card at the end of Home, with Rate (where
+/// there is a store page) and Share buttons.
 class EnjoyAppCard extends StatelessWidget {
   const EnjoyAppCard({super.key});
 
@@ -49,23 +50,27 @@ class EnjoyAppCard extends StatelessWidget {
           ),
           AppSizes.sm.verticalSpace,
           Text(
-            l10n.enjoyAppBody,
+            Launcher.canRateApp
+                ? l10n.enjoyAppBody
+                : l10n.enjoyAppBodyShareOnly,
             style: text.bodyMedium.copyWith(color: colors.onSurfaceVariant),
           ),
           AppSizes.lg.verticalSpace,
           Row(
             children: [
-              Expanded(
-                child: CupertinoButton.filled(
-                  sizeStyle: CupertinoButtonSize.medium,
-                  onPressed: () => Launcher.openRateApp(l10n),
-                  child: _Label(
-                    icon: CupertinoIcons.star_fill,
-                    text: l10n.rateButton,
+              if (Launcher.canRateApp) ...[
+                Expanded(
+                  child: CupertinoButton.filled(
+                    sizeStyle: CupertinoButtonSize.medium,
+                    onPressed: () => Launcher.openRateApp(l10n),
+                    child: _Label(
+                      icon: CupertinoIcons.star_fill,
+                      text: l10n.rateButton,
+                    ),
                   ),
                 ),
-              ),
-              AppSizes.sm.horizontalSpace,
+                AppSizes.sm.horizontalSpace,
+              ],
               Expanded(
                 // Builder: the share sheet anchors to this button on iPad/macOS.
                 child: Builder(

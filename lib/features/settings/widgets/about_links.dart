@@ -17,13 +17,14 @@ class AboutLinks extends StatelessWidget {
     return SettingsSection(
       header: l10n.settingsAbout,
       children: [
-        SettingsTile(
-          icon: CupertinoIcons.star_fill,
-          title: l10n.rateApp,
-          subtitle: l10n.rateAppSubtitle,
-          trailingIcon: CupertinoIcons.arrow_up_right,
-          onTap: () => Launcher.openRateApp(l10n),
-        ),
+        if (Launcher.canRateApp)
+          SettingsTile(
+            icon: CupertinoIcons.star_fill,
+            title: l10n.rateApp,
+            subtitle: l10n.rateAppSubtitle,
+            trailingIcon: CupertinoIcons.arrow_up_right,
+            onTap: () => Launcher.openRateApp(l10n),
+          ),
         // Builder: the share sheet anchors to this row on iPad/macOS.
         Builder(
           builder: (tileContext) => SettingsTile(

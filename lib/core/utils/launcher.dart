@@ -13,15 +13,12 @@ abstract final class Launcher {
     if (!ok) AppToast.error(l10n.couldNotOpenLink);
   }
 
-  /// The developer's page on the App Store (Apple platforms) or Google Play.
-  static Future<void> openDeveloperStorePage(AppLocalizations l10n) {
-    return openUrl(
-      _isApple
-          ? AppConstants.appStoreDeveloperUrl
-          : AppConstants.playStoreDeveloperUrl,
-      l10n,
-    );
-  }
+  /// The developer's App Store page, on every platform.
+  static Future<void> openDeveloperStorePage(AppLocalizations l10n) =>
+      openUrl(AppConstants.appStoreDeveloperUrl, l10n);
+
+  /// Whether this platform has a store page to rate. Hide "Rate" when false.
+  static bool get canRateApp => _isApple || AppConstants.isOnPlayStore;
 
   /// This app's page in the store, ready for a review: the Play Store app on
   /// Android (falling back to the web page), the "Write a Review" sheet on

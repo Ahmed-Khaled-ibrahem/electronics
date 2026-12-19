@@ -2234,6 +2234,12 @@ abstract class AppLocalizations {
   /// **'Rate it on the store or share it with a friend who builds electronics. It really helps.'**
   String get enjoyAppBody;
 
+  /// No description provided for @enjoyAppBodyShareOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Share it with a friend who builds electronics. It really helps.'**
+  String get enjoyAppBodyShareOnly;
+
   /// No description provided for @rateButton.
   ///
   /// In en, this message translates to:

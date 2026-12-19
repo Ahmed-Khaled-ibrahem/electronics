@@ -1156,6 +1156,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rate it on the store or share it with a friend who builds electronics. It really helps.';
 
   @override
+  String get enjoyAppBodyShareOnly =>
+      'Share it with a friend who builds electronics. It really helps.';
+
+  @override
   String get rateButton => 'Rate';
 
   @override
